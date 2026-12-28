@@ -1,0 +1,9 @@
+test,pareto_size_base,pareto_size_lemonade,gain,iso_delay_area_reduction_pct,iso_area_delay_reduction_pct
+poly gemm,0.55,0.85,1.6,48.6,33.0
+poly mtx-vec,0.71,0.96,1.4,45.5,54.8
+poly datamining,0.70,0.78,1.1,11.5,4.1
+MLP activations,0.21,0.88,4.3,64.7,96.8
+flow-gnn linear,0.26,0.77,3.0,83.4,54.3
+encoder,0.24,0.53,2.2,24.1,60.6
+geomean (6 groups),,,,52.8,65.6
+geomean gain (6 groups),,,2.01,,

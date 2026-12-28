@@ -1,0 +1,654 @@
+
+
+================================================================
+== Synthesis Summary Report of 'top'
+================================================================
++ General Information: 
+    * Date:           Thu Dec 24 13:07:14 2026
+    * Version:        2024.1.2 (Build 5096458 on Sep  5 2024)
+    * Project:        project_1
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu9eg-ffvb1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------------------------------------------------------------------+------+------+---------+-----------+----------+---------+-------+----------+------+----------+------------+------------+-----+
+    |                                       Modules                                      | Issue|      | Latency |  Latency  | Iteration|         |  Trip |          |      |          |            |            |     |
+    |                                       & Loops                                      | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count | Pipelined| BRAM |    DSP   |     FF     |     LUT    | URAM|
+    +------------------------------------------------------------------------------------+------+------+---------+-----------+----------+---------+-------+----------+------+----------+------------+------------+-----+
+    |+ top                                                                               |     -|  0.02|    45484|  4.548e+05|         -|    45485|      -|        no|     -|  24 (~0%)|  2614 (~0%)|   7800 (2%)|    -|
+    | + single_head_attn_1                                                               |     -|  0.39|    45223|  4.522e+05|         -|    45223|      -|        no|     -|   8 (~0%)|   862 (~0%)|  2427 (~0%)|    -|
+    |  + single_head_attn_1_Pipeline_VITIS_LOOP_268_1_VITIS_LOOP_270_2_VITIS_LOOP_272_3  |     -|  0.39|    32770|  3.277e+05|         -|    32770|      -|        no|     -|   3 (~0%)|    94 (~0%)|   408 (~0%)|    -|
+    |   o VITIS_LOOP_268_1_VITIS_LOOP_270_2_VITIS_LOOP_272_3                             |     -|  7.30|    32768|  3.277e+05|         2|        1|  32768|       yes|     -|         -|           -|           -|    -|
+    |  + single_head_attn_1_Pipeline_VITIS_LOOP_284_4_VITIS_LOOP_286_5_VITIS_LOOP_288_6  |     -|  0.39|     8194|  8.194e+04|         -|     8194|      -|        no|     -|   3 (~0%)|    86 (~0%)|   390 (~0%)|    -|
+    |   o VITIS_LOOP_284_4_VITIS_LOOP_286_5_VITIS_LOOP_288_6                             |     -|  7.30|     8192|  8.192e+04|         2|        1|   8192|       yes|     -|         -|           -|           -|    -|
+    |  o VITIS_LOOP_58_2                                                                 |     -|  7.30|     4256|  4.256e+04|       133|        -|     32|        no|     -|         -|           -|           -|    -|
+    |   + single_head_attn_1_Pipeline_VITIS_LOOP_63_3                                    |     -|  4.17|       34|    340.000|         -|       34|      -|        no|     -|         -|    41 (~0%)|   162 (~0%)|    -|
+    |    o VITIS_LOOP_63_3                                                               |     -|  7.30|       32|    320.000|         2|        1|     32|       yes|     -|         -|           -|           -|    -|
+    |   + single_head_attn_1_Pipeline_VITIS_LOOP_74_4                                    |     -|  0.68|       35|    350.000|         -|       35|      -|        no|     -|         -|    97 (~0%)|   723 (~0%)|    -|
+    |    o VITIS_LOOP_74_4                                                               |     -|  7.30|       33|    330.000|         3|        1|     32|       yes|     -|         -|           -|           -|    -|
+    |   + single_head_attn_1_Pipeline_VITIS_LOOP_99_5                                    |     -|  1.41|       34|    340.000|         -|       34|      -|        no|     -|   2 (~0%)|    51 (~0%)|   102 (~0%)|    -|
+    |    o VITIS_LOOP_99_5                                                               |     -|  7.30|       32|    320.000|         2|        1|     32|       yes|     -|         -|           -|           -|    -|
+    | + single_head_attn_2                                                               |     -|  0.02|     7511|  7.511e+04|         -|     7511|      -|        no|     -|   8 (~0%)|   826 (~0%)|  2161 (~0%)|    -|
+    |  + single_head_attn_2_Pipeline_VITIS_LOOP_318_1_VITIS_LOOP_320_2_VITIS_LOOP_322_3  |     -|  0.39|     4098|  4.098e+04|         -|     4098|      -|        no|     -|   3 (~0%)|    84 (~0%)|   381 (~0%)|    -|
+    |   o VITIS_LOOP_318_1_VITIS_LOOP_320_2_VITIS_LOOP_322_3                             |     -|  7.30|     4096|  4.096e+04|         2|        1|   4096|       yes|     -|         -|           -|           -|    -|
+    |  + single_head_attn_2_Pipeline_VITIS_LOOP_334_4_VITIS_LOOP_336_5_VITIS_LOOP_338_6  |     -|  0.39|     2050|  2.050e+04|         -|     2050|      -|        no|     -|   3 (~0%)|    80 (~0%)|   372 (~0%)|    -|
+    |   o VITIS_LOOP_334_4_VITIS_LOOP_336_5_VITIS_LOOP_338_6                             |     -|  7.30|     2048|  2.048e+04|         2|        1|   2048|       yes|     -|         -|           -|           -|    -|
+    |  o VITIS_LOOP_129_2                                                                |     -|  7.30|     1360|  1.360e+04|        85|        -|     16|        no|     -|         -|           -|           -|    -|
+    |   + single_head_attn_2_Pipeline_VITIS_LOOP_134_3                                   |     -|  4.17|       18|    180.000|         -|       18|      -|        no|     -|         -|    40 (~0%)|   158 (~0%)|    -|
+    |    o VITIS_LOOP_134_3                                                              |     -|  7.30|       16|    160.000|         2|        1|     16|       yes|     -|         -|           -|           -|    -|
+    |   + single_head_attn_2_Pipeline_VITIS_LOOP_145_4                                   |     -|  0.02|       19|    190.000|         -|       19|      -|        no|     -|         -|    83 (~0%)|   512 (~0%)|    -|
+    |    o VITIS_LOOP_145_4                                                              |     -|  7.30|       17|    170.000|         3|        1|     16|       yes|     -|         -|           -|           -|    -|
+    |   + single_head_attn_2_Pipeline_VITIS_LOOP_170_5                                   |     -|  1.41|       18|    180.000|         -|       18|      -|        no|     -|   2 (~0%)|    48 (~0%)|    98 (~0%)|    -|
+    |    o VITIS_LOOP_170_5                                                              |     -|  7.30|       16|    160.000|         2|        1|     16|       yes|     -|         -|           -|           -|    -|
+    | + single_head_attn_3                                                               |     -|  0.03|     1519|  1.519e+04|         -|     1519|      -|        no|     -|   8 (~0%)|   799 (~0%)|  2187 (~0%)|    -|
+    |  + single_head_attn_3_Pipeline_VITIS_LOOP_368_1_VITIS_LOOP_370_2_VITIS_LOOP_372_3  |     -|  0.39|      514|  5.140e+03|         -|      514|      -|        no|     -|   3 (~0%)|    73 (~0%)|   395 (~0%)|    -|
+    |   o VITIS_LOOP_368_1_VITIS_LOOP_370_2_VITIS_LOOP_372_3                             |     -|  7.30|      512|  5.120e+03|         2|        1|    512|       yes|     -|         -|           -|           -|    -|
+    |  + single_head_attn_3_Pipeline_VITIS_LOOP_384_4_VITIS_LOOP_386_5_VITIS_LOOP_388_6  |     -|  0.39|      514|  5.140e+03|         -|      514|      -|        no|     -|   3 (~0%)|    73 (~0%)|   395 (~0%)|    -|
+    |   o VITIS_LOOP_384_4_VITIS_LOOP_386_5_VITIS_LOOP_388_6                             |     -|  7.30|      512|  5.120e+03|         2|        1|    512|       yes|     -|         -|           -|           -|    -|
+    |  o VITIS_LOOP_200_2                                                                |     -|  7.30|      488|  4.880e+03|        61|        -|      8|        no|     -|         -|           -|           -|    -|
+    |   + single_head_attn_3_Pipeline_VITIS_LOOP_205_3                                   |     -|  4.17|       10|    100.000|         -|       10|      -|        no|     -|         -|    39 (~0%)|   155 (~0%)|    -|
+    |    o VITIS_LOOP_205_3                                                              |     -|  7.30|        8|     80.000|         2|        1|      8|       yes|     -|         -|           -|           -|    -|
+    |   + single_head_attn_3_Pipeline_VITIS_LOOP_216_4                                   |     -|  0.03|       11|    110.000|         -|       11|      -|        no|     -|         -|    80 (~0%)|   508 (~0%)|    -|
+    |    o VITIS_LOOP_216_4                                                              |     -|  7.30|        9|     90.000|         3|        1|      8|       yes|     -|         -|           -|           -|    -|
+    |   + single_head_attn_3_Pipeline_VITIS_LOOP_241_5                                   |     -|  1.41|       10|    100.000|         -|       10|      -|        no|     -|   2 (~0%)|    45 (~0%)|    95 (~0%)|    -|
+    |    o VITIS_LOOP_241_5                                                              |     -|  7.30|        8|     80.000|         2|        1|      8|       yes|     -|         -|           -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_409_1_VITIS_LOOP_411_2                                   |     -|  3.39|      258|  2.580e+03|         -|      258|      -|        no|     -|         -|    30 (~0%)|   239 (~0%)|    -|
+    |  o VITIS_LOOP_409_1_VITIS_LOOP_411_2                                               |     -|  7.30|      256|  2.560e+03|         2|        1|    256|       yes|     -|         -|           -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_429_1_VITIS_LOOP_431_2                                   |     -|  3.39|      130|  1.300e+03|         -|      130|      -|        no|     -|         -|    27 (~0%)|   234 (~0%)|    -|
+    |  o VITIS_LOOP_429_1_VITIS_LOOP_431_2                                               |     -|  7.30|      128|  1.280e+03|         2|        1|    128|       yes|     -|         -|           -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_449_1_VITIS_LOOP_451_2                                   |     -|  3.39|       66|    660.000|         -|       66|      -|        no|     -|         -|    24 (~0%)|   230 (~0%)|    -|
+    |  o VITIS_LOOP_449_1_VITIS_LOOP_451_2                                               |     -|  7.30|       64|    640.000|         2|        1|     64|       yes|     -|         -|           -|           -|    -|
+    +------------------------------------------------------------------------------------+------+------+---------+-----------+----------+---------+-------+----------+------+----------+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+
+| Interface  | Data Width | Address Width |
++------------+------------+---------------+
+| s_axi_ctrl | 32         | 4             |
++------------+------------+---------------+
+
+* S_AXILITE Registers
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_ctrl | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_ctrl | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_ctrl | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_ctrl | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AP_MEMORY
++---------------+-----------+----------+
+| Port          | Direction | Bitwidth |
++---------------+-----------+----------+
+| v210_address0 | out       | 10       |
+| v210_q0       | in        | 32       |
+| v211_address0 | out       | 10       |
+| v211_q0       | in        | 32       |
+| v212_address0 | out       | 8        |
+| v212_q0       | in        | 32       |
+| v213_address0 | out       | 10       |
+| v213_address1 | out       | 10       |
+| v213_d0       | out       | 32       |
+| v213_q0       | in        | 32       |
+| v213_q1       | in        | 32       |
+| v214_address0 | out       | 8        |
+| v214_address1 | out       | 8        |
+| v214_d0       | out       | 32       |
+| v214_q1       | in        | 32       |
+| v215_address0 | out       | 8        |
+| v215_q0       | in        | 32       |
+| v216_address0 | out       | 8        |
+| v216_q0       | in        | 32       |
+| v217_address0 | out       | 7        |
+| v217_q0       | in        | 32       |
+| v218_address0 | out       | 8        |
+| v218_address1 | out       | 8        |
+| v218_d0       | out       | 32       |
+| v218_q0       | in        | 32       |
+| v218_q1       | in        | 32       |
+| v219_address0 | out       | 7        |
+| v219_address1 | out       | 7        |
+| v219_d0       | out       | 32       |
+| v219_q1       | in        | 32       |
+| v220_address0 | out       | 6        |
+| v220_q0       | in        | 32       |
+| v221_address0 | out       | 6        |
+| v221_q0       | in        | 32       |
+| v222_address0 | out       | 6        |
+| v222_q0       | in        | 32       |
+| v223_address0 | out       | 6        |
+| v223_address1 | out       | 6        |
+| v223_d0       | out       | 32       |
+| v223_q0       | in        | 32       |
+| v223_q1       | in        | 32       |
+| v224_address0 | out       | 6        |
+| v224_address1 | out       | 6        |
+| v224_d0       | out       | 32       |
+| v224_q1       | in        | 32       |
++---------------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-------------+
+| Argument | Direction | Datatype    |
++----------+-----------+-------------+
+| v210     | in        | ap_int<32>* |
+| v211     | in        | ap_int<32>* |
+| v212     | in        | ap_int<32>* |
+| v213     | inout     | ap_int<32>* |
+| v214     | inout     | ap_int<32>* |
+| v215     | in        | ap_int<32>* |
+| v216     | in        | ap_int<32>* |
+| v217     | in        | ap_int<32>* |
+| v218     | inout     | ap_int<32>* |
+| v219     | inout     | ap_int<32>* |
+| v220     | in        | ap_int<32>* |
+| v221     | in        | ap_int<32>* |
+| v222     | in        | ap_int<32>* |
+| v223     | inout     | ap_int<32>* |
+| v224     | inout     | ap_int<32>* |
++----------+-----------+-------------+
+
+* SW-to-HW Mapping
++----------+---------------+---------+----------+
+| Argument | HW Interface  | HW Type | HW Usage |
++----------+---------------+---------+----------+
+| v210     | v210_address0 | port    | offset   |
+| v210     | v210_ce0      | port    |          |
+| v210     | v210_q0       | port    |          |
+| v211     | v211_address0 | port    | offset   |
+| v211     | v211_ce0      | port    |          |
+| v211     | v211_q0       | port    |          |
+| v212     | v212_address0 | port    | offset   |
+| v212     | v212_ce0      | port    |          |
+| v212     | v212_q0       | port    |          |
+| v213     | v213_address0 | port    | offset   |
+| v213     | v213_ce0      | port    |          |
+| v213     | v213_we0      | port    |          |
+| v213     | v213_d0       | port    |          |
+| v213     | v213_q0       | port    |          |
+| v213     | v213_address1 | port    | offset   |
+| v213     | v213_ce1      | port    |          |
+| v213     | v213_q1       | port    |          |
+| v214     | v214_address0 | port    | offset   |
+| v214     | v214_ce0      | port    |          |
+| v214     | v214_we0      | port    |          |
+| v214     | v214_d0       | port    |          |
+| v214     | v214_address1 | port    | offset   |
+| v214     | v214_ce1      | port    |          |
+| v214     | v214_q1       | port    |          |
+| v215     | v215_address0 | port    | offset   |
+| v215     | v215_ce0      | port    |          |
+| v215     | v215_q0       | port    |          |
+| v216     | v216_address0 | port    | offset   |
+| v216     | v216_ce0      | port    |          |
+| v216     | v216_q0       | port    |          |
+| v217     | v217_address0 | port    | offset   |
+| v217     | v217_ce0      | port    |          |
+| v217     | v217_q0       | port    |          |
+| v218     | v218_address0 | port    | offset   |
+| v218     | v218_ce0      | port    |          |
+| v218     | v218_we0      | port    |          |
+| v218     | v218_d0       | port    |          |
+| v218     | v218_q0       | port    |          |
+| v218     | v218_address1 | port    | offset   |
+| v218     | v218_ce1      | port    |          |
+| v218     | v218_q1       | port    |          |
+| v219     | v219_address0 | port    | offset   |
+| v219     | v219_ce0      | port    |          |
+| v219     | v219_we0      | port    |          |
+| v219     | v219_d0       | port    |          |
+| v219     | v219_address1 | port    | offset   |
+| v219     | v219_ce1      | port    |          |
+| v219     | v219_q1       | port    |          |
+| v220     | v220_address0 | port    | offset   |
+| v220     | v220_ce0      | port    |          |
+| v220     | v220_q0       | port    |          |
+| v221     | v221_address0 | port    | offset   |
+| v221     | v221_ce0      | port    |          |
+| v221     | v221_q0       | port    |          |
+| v222     | v222_address0 | port    | offset   |
+| v222     | v222_ce0      | port    |          |
+| v222     | v222_q0       | port    |          |
+| v223     | v223_address0 | port    | offset   |
+| v223     | v223_ce0      | port    |          |
+| v223     | v223_we0      | port    |          |
+| v223     | v223_d0       | port    |          |
+| v223     | v223_q0       | port    |          |
+| v223     | v223_address1 | port    | offset   |
+| v223     | v223_ce1      | port    |          |
+| v223     | v223_q1       | port    |          |
+| v224     | v224_address0 | port    | offset   |
+| v224     | v224_ce0      | port    |          |
+| v224     | v224_we0      | port    |          |
+| v224     | v224_d0       | port    |          |
+| v224     | v224_address1 | port    | offset   |
+| v224     | v224_ce1      | port    |          |
+| v224     | v224_q1       | port    |          |
++----------+---------------+---------+----------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------------------------------------------------------------+-----+--------+----------------+--------+-----------+---------+
+| Name                                                                               | DSP | Pragma | Variable       | Op     | Impl      | Latency |
++------------------------------------------------------------------------------------+-----+--------+----------------+--------+-----------+---------+
+| + top                                                                              | 24  |        |                |        |           |         |
+|  + single_head_attn_1                                                              | 8   |        |                |        |           |         |
+|    icmp_ln58_fu_135_p2                                                             |     |        | icmp_ln58      | seteq  | auto      | 0       |
+|    add_ln58_fu_141_p2                                                              |     |        | add_ln58       | add    | fabric    | 0       |
+|    v35_fu_176_p2                                                                   |     |        | v35            | seteq  | auto      | 0       |
+|    grp_fu_190_p1                                                                   |     |        | v36            | select | auto_sel  | 0       |
+|    sdiv_19ns_32ns_18_23_seq_1_U23                                                  |     |        | v37            | sdiv   | auto_seq  | 22      |
+|   + single_head_attn_1_Pipeline_VITIS_LOOP_268_1_VITIS_LOOP_270_2_VITIS_LOOP_272_3 | 3   |        |                |        |           |         |
+|     icmp_ln268_fu_158_p2                                                           |     |        | icmp_ln268     | seteq  | auto      | 0       |
+|     add_ln268_1_fu_164_p2                                                          |     |        | add_ln268_1    | add    | fabric    | 0       |
+|     add_ln268_fu_179_p2                                                            |     |        | add_ln268      | add    | fabric    | 0       |
+|     icmp_ln270_fu_185_p2                                                           |     |        | icmp_ln270     | seteq  | auto      | 0       |
+|     select_ln268_fu_191_p3                                                         |     |        | select_ln268   | select | auto_sel  | 0       |
+|     xor_ln268_fu_199_p2                                                            |     |        | xor_ln268      | xor    | auto      | 0       |
+|     icmp_ln272_fu_205_p2                                                           |     |        | icmp_ln272     | seteq  | auto      | 0       |
+|     and_ln268_fu_211_p2                                                            |     |        | and_ln268      | and    | auto      | 0       |
+|     select_ln268_1_fu_217_p3                                                       |     |        | select_ln268_1 | select | auto_sel  | 0       |
+|     add_ln270_fu_229_p2                                                            |     |        | add_ln270      | add    | fabric    | 0       |
+|     empty_fu_235_p2                                                                |     |        | empty          | or     | auto      | 0       |
+|     v133_mid2_fu_241_p3                                                            |     |        | v133_mid2      | select | auto_sel  | 0       |
+|     select_ln270_fu_253_p3                                                         |     |        | select_ln270   | select | auto_sel  | 0       |
+|     first_iter_0_fu_261_p2                                                         |     |        | first_iter_0   | seteq  | auto      | 0       |
+|     add_ln274_fu_279_p2                                                            |     |        | add_ln274      | add    | fabric    | 0       |
+|     add_ln275_fu_294_p2                                                            |     |        | add_ln275      | add    | fabric    | 0       |
+|     add_ln276_fu_313_p2                                                            |     |        | add_ln276      | add    | fabric    | 0       |
+|     mul_32s_32s_32_1_1_U1                                                          | 3   |        | v137           | mul    | auto      | 0       |
+|     v138_fu_383_p2                                                                 |     |        | v138           | add    | fabric    | 0       |
+|     add_ln272_fu_324_p2                                                            |     |        | add_ln272      | add    | fabric    | 0       |
+|     icmp_ln272_1_fu_330_p2                                                         |     |        | icmp_ln272_1   | seteq  | auto      | 0       |
+|     add_ln270_1_fu_336_p2                                                          |     |        | add_ln270_1    | add    | fabric    | 0       |
+|     select_ln270_1_fu_342_p3                                                       |     |        | select_ln270_1 | select | auto_sel  | 0       |
+|   + single_head_attn_1_Pipeline_VITIS_LOOP_284_4_VITIS_LOOP_286_5_VITIS_LOOP_288_6 | 3   |        |                |        |           |         |
+|     icmp_ln284_fu_166_p2                                                           |     |        | icmp_ln284     | seteq  | auto      | 0       |
+|     add_ln284_1_fu_172_p2                                                          |     |        | add_ln284_1    | add    | fabric    | 0       |
+|     add_ln284_fu_187_p2                                                            |     |        | add_ln284      | add    | fabric    | 0       |
+|     icmp_ln286_fu_193_p2                                                           |     |        | icmp_ln286     | seteq  | auto      | 0       |
+|     select_ln284_fu_199_p3                                                         |     |        | select_ln284   | select | auto_sel  | 0       |
+|     xor_ln284_fu_207_p2                                                            |     |        | xor_ln284      | xor    | auto      | 0       |
+|     icmp_ln288_fu_213_p2                                                           |     |        | icmp_ln288     | seteq  | auto      | 0       |
+|     and_ln284_fu_219_p2                                                            |     |        | and_ln284      | and    | auto      | 0       |
+|     select_ln284_1_fu_225_p3                                                       |     |        | select_ln284_1 | select | auto_sel  | 0       |
+|     add_ln286_fu_237_p2                                                            |     |        | add_ln286      | add    | fabric    | 0       |
+|     empty_fu_243_p2                                                                |     |        | empty          | or     | auto      | 0       |
+|     v141_mid2_fu_249_p3                                                            |     |        | v141_mid2      | select | auto_sel  | 0       |
+|     select_ln286_fu_261_p3                                                         |     |        | select_ln286   | select | auto_sel  | 0       |
+|     first_iter_2_fu_269_p2                                                         |     |        | first_iter_2   | seteq  | auto      | 0       |
+|     add_ln290_fu_295_p2                                                            |     |        | add_ln290      | add    | fabric    | 0       |
+|     add_ln292_fu_318_p2                                                            |     |        | add_ln292      | add    | fabric    | 0       |
+|     add_ln291_fu_329_p2                                                            |     |        | add_ln291      | add    | fabric    | 0       |
+|     mul_32s_32s_32_1_1_U19                                                         | 3   |        | v145           | mul    | auto      | 0       |
+|     v146_fu_399_p2                                                                 |     |        | v146           | add    | fabric    | 0       |
+|     add_ln288_fu_340_p2                                                            |     |        | add_ln288      | add    | fabric    | 0       |
+|     icmp_ln288_1_fu_346_p2                                                         |     |        | icmp_ln288_1   | seteq  | auto      | 0       |
+|     add_ln286_1_fu_352_p2                                                          |     |        | add_ln286_1    | add    | fabric    | 0       |
+|     select_ln286_1_fu_358_p3                                                       |     |        | select_ln286_1 | select | auto_sel  | 0       |
+|   + single_head_attn_1_Pipeline_VITIS_LOOP_63_3                                    | 0   |        |                |        |           |         |
+|     icmp_ln63_fu_97_p2                                                             |     |        | icmp_ln63      | seteq  | auto      | 0       |
+|     add_ln63_fu_103_p2                                                             |     |        | add_ln63       | add    | fabric    | 0       |
+|     add_ln66_fu_113_p2                                                             |     |        | add_ln66       | add    | fabric    | 0       |
+|     v18_fu_132_p2                                                                  |     |        | v18            | setgt  | auto      | 0       |
+|     v14_1_fu_138_p3                                                                |     |        | v14_1          | select | auto_sel  | 0       |
+|   + single_head_attn_1_Pipeline_VITIS_LOOP_74_4                                    | 0   |        |                |        |           |         |
+|     icmp_ln74_fu_135_p2                                                            |     |        | icmp_ln74      | seteq  | auto      | 0       |
+|     add_ln74_fu_141_p2                                                             |     |        | add_ln74       | add    | fabric    | 0       |
+|     add_ln77_fu_151_p2                                                             |     |        | add_ln77       | add    | fabric    | 0       |
+|     v25_fu_167_p2                                                                  |     |        | v25            | sub    | fabric    | 0       |
+|     v26_fu_182_p2                                                                  |     |        | v26            | setlt  | auto      | 0       |
+|     v28_fu_262_p3                                                                  |     |        | v28            | select | auto_sel  | 0       |
+|     v30_fu_287_p2                                                                  |     |        | v30            | setlt  | auto      | 0       |
+|     sub_ln86_fu_301_p2                                                             |     |        | sub_ln86       | sub    | fabric    | 0       |
+|     v32_fu_311_p2                                                                  |     |        | v32            | shl    | auto_pipe | 0       |
+|     v32_1_fu_317_p2                                                                |     |        | v32_1          | lshr   | auto_pipe | 0       |
+|     v32_3_fu_323_p3                                                                |     |        | v32_3          | select | auto_sel  | 0       |
+|     v31_1_fu_331_p3                                                                |     |        | v31_1          | select | auto_sel  | 0       |
+|     v33_fu_340_p2                                                                  |     |        | v33            | add    | fabric    | 0       |
+|   + single_head_attn_1_Pipeline_VITIS_LOOP_99_5                                    | 2   |        |                |        |           |         |
+|     icmp_ln99_fu_96_p2                                                             |     |        | icmp_ln99      | seteq  | auto      | 0       |
+|     add_ln99_fu_102_p2                                                             |     |        | add_ln99       | add    | fabric    | 0       |
+|     add_ln101_fu_112_p2                                                            |     |        | add_ln101      | add    | fabric    | 0       |
+|     mul_32s_18s_32_1_1_U14                                                         | 2   |        | v40            | mul    | auto      | 0       |
+|  + single_head_attn_2                                                              | 8   |        |                |        |           |         |
+|    icmp_ln129_fu_135_p2                                                            |     |        | icmp_ln129     | seteq  | auto      | 0       |
+|    add_ln129_fu_141_p2                                                             |     |        | add_ln129      | add    | fabric    | 0       |
+|    v77_fu_176_p2                                                                   |     |        | v77            | seteq  | auto      | 0       |
+|    grp_fu_190_p1                                                                   |     |        | v78            | select | auto_sel  | 0       |
+|    sdiv_19ns_32ns_18_23_seq_1_U51                                                  |     |        | v79            | sdiv   | auto_seq  | 22      |
+|   + single_head_attn_2_Pipeline_VITIS_LOOP_318_1_VITIS_LOOP_320_2_VITIS_LOOP_322_3 | 3   |        |                |        |           |         |
+|     icmp_ln318_fu_158_p2                                                           |     |        | icmp_ln318     | seteq  | auto      | 0       |
+|     add_ln318_1_fu_164_p2                                                          |     |        | add_ln318_1    | add    | fabric    | 0       |
+|     add_ln318_fu_179_p2                                                            |     |        | add_ln318      | add    | fabric    | 0       |
+|     icmp_ln320_fu_185_p2                                                           |     |        | icmp_ln320     | seteq  | auto      | 0       |
+|     select_ln318_fu_191_p3                                                         |     |        | select_ln318   | select | auto_sel  | 0       |
+|     xor_ln318_fu_199_p2                                                            |     |        | xor_ln318      | xor    | auto      | 0       |
+|     icmp_ln322_fu_205_p2                                                           |     |        | icmp_ln322     | seteq  | auto      | 0       |
+|     and_ln318_fu_211_p2                                                            |     |        | and_ln318      | and    | auto      | 0       |
+|     select_ln318_1_fu_217_p3                                                       |     |        | select_ln318_1 | select | auto_sel  | 0       |
+|     add_ln320_fu_229_p2                                                            |     |        | add_ln320      | add    | fabric    | 0       |
+|     empty_fu_235_p2                                                                |     |        | empty          | or     | auto      | 0       |
+|     v154_mid2_fu_241_p3                                                            |     |        | v154_mid2      | select | auto_sel  | 0       |
+|     select_ln320_fu_253_p3                                                         |     |        | select_ln320   | select | auto_sel  | 0       |
+|     first_iter_0_fu_261_p2                                                         |     |        | first_iter_0   | seteq  | auto      | 0       |
+|     add_ln324_fu_279_p2                                                            |     |        | add_ln324      | add    | fabric    | 0       |
+|     add_ln325_fu_294_p2                                                            |     |        | add_ln325      | add    | fabric    | 0       |
+|     add_ln326_fu_313_p2                                                            |     |        | add_ln326      | add    | fabric    | 0       |
+|     mul_32s_32s_32_1_1_U31                                                         | 3   |        | v158           | mul    | auto      | 0       |
+|     v159_fu_383_p2                                                                 |     |        | v159           | add    | fabric    | 0       |
+|     add_ln322_fu_324_p2                                                            |     |        | add_ln322      | add    | fabric    | 0       |
+|     icmp_ln322_1_fu_330_p2                                                         |     |        | icmp_ln322_1   | seteq  | auto      | 0       |
+|     add_ln320_1_fu_336_p2                                                          |     |        | add_ln320_1    | add    | fabric    | 0       |
+|     select_ln320_1_fu_342_p3                                                       |     |        | select_ln320_1 | select | auto_sel  | 0       |
+|   + single_head_attn_2_Pipeline_VITIS_LOOP_334_4_VITIS_LOOP_336_5_VITIS_LOOP_338_6 | 3   |        |                |        |           |         |
+|     icmp_ln334_fu_164_p2                                                           |     |        | icmp_ln334     | seteq  | auto      | 0       |
+|     add_ln334_1_fu_170_p2                                                          |     |        | add_ln334_1    | add    | fabric    | 0       |
+|     add_ln334_fu_185_p2                                                            |     |        | add_ln334      | add    | fabric    | 0       |
+|     icmp_ln336_fu_191_p2                                                           |     |        | icmp_ln336     | seteq  | auto      | 0       |
+|     select_ln334_fu_197_p3                                                         |     |        | select_ln334   | select | auto_sel  | 0       |
+|     xor_ln334_fu_205_p2                                                            |     |        | xor_ln334      | xor    | auto      | 0       |
+|     icmp_ln338_fu_211_p2                                                           |     |        | icmp_ln338     | seteq  | auto      | 0       |
+|     and_ln334_fu_217_p2                                                            |     |        | and_ln334      | and    | auto      | 0       |
+|     select_ln334_1_fu_223_p3                                                       |     |        | select_ln334_1 | select | auto_sel  | 0       |
+|     add_ln336_fu_235_p2                                                            |     |        | add_ln336      | add    | fabric    | 0       |
+|     empty_fu_241_p2                                                                |     |        | empty          | or     | auto      | 0       |
+|     v162_mid2_fu_247_p3                                                            |     |        | v162_mid2      | select | auto_sel  | 0       |
+|     select_ln336_fu_259_p3                                                         |     |        | select_ln336   | select | auto_sel  | 0       |
+|     first_iter_2_fu_267_p2                                                         |     |        | first_iter_2   | seteq  | auto      | 0       |
+|     add_ln340_fu_293_p2                                                            |     |        | add_ln340      | add    | fabric    | 0       |
+|     add_ln342_fu_316_p2                                                            |     |        | add_ln342      | add    | fabric    | 0       |
+|     add_ln341_fu_327_p2                                                            |     |        | add_ln341      | add    | fabric    | 0       |
+|     mul_32s_32s_32_1_1_U47                                                         | 3   |        | v166           | mul    | auto      | 0       |
+|     v167_fu_397_p2                                                                 |     |        | v167           | add    | fabric    | 0       |
+|     add_ln338_fu_338_p2                                                            |     |        | add_ln338      | add    | fabric    | 0       |
+|     icmp_ln338_1_fu_344_p2                                                         |     |        | icmp_ln338_1   | seteq  | auto      | 0       |
+|     add_ln336_1_fu_350_p2                                                          |     |        | add_ln336_1    | add    | fabric    | 0       |
+|     select_ln336_1_fu_356_p3                                                       |     |        | select_ln336_1 | select | auto_sel  | 0       |
+|   + single_head_attn_2_Pipeline_VITIS_LOOP_134_3                                   | 0   |        |                |        |           |         |
+|     icmp_ln134_fu_97_p2                                                            |     |        | icmp_ln134     | seteq  | auto      | 0       |
+|     add_ln134_fu_103_p2                                                            |     |        | add_ln134      | add    | fabric    | 0       |
+|     add_ln137_fu_113_p2                                                            |     |        | add_ln137      | add    | fabric    | 0       |
+|     v60_fu_132_p2                                                                  |     |        | v60            | setgt  | auto      | 0       |
+|     v56_1_fu_138_p3                                                                |     |        | v56_1          | select | auto_sel  | 0       |
+|   + single_head_attn_2_Pipeline_VITIS_LOOP_145_4                                   | 0   |        |                |        |           |         |
+|     icmp_ln145_fu_125_p2                                                           |     |        | icmp_ln145     | seteq  | auto      | 0       |
+|     add_ln145_fu_131_p2                                                            |     |        | add_ln145      | add    | fabric    | 0       |
+|     add_ln148_fu_141_p2                                                            |     |        | add_ln148      | add    | fabric    | 0       |
+|     v67_fu_157_p2                                                                  |     |        | v67            | sub    | fabric    | 0       |
+|     v68_fu_176_p2                                                                  |     |        | v68            | setlt  | auto      | 0       |
+|     v69_1_fu_182_p3                                                                |     |        | v69_1          | select | auto_sel  | 0       |
+|     v72_fu_208_p2                                                                  |     |        | v72            | setlt  | auto      | 0       |
+|     sub_ln157_fu_222_p2                                                            |     |        | sub_ln157      | sub    | fabric    | 0       |
+|     v74_fu_232_p2                                                                  |     |        | v74            | shl    | auto_pipe | 0       |
+|     v74_1_fu_238_p2                                                                |     |        | v74_1          | lshr   | auto_pipe | 0       |
+|     v74_3_fu_244_p3                                                                |     |        | v74_3          | select | auto_sel  | 0       |
+|     v73_1_fu_252_p3                                                                |     |        | v73_1          | select | auto_sel  | 0       |
+|     v75_fu_264_p2                                                                  |     |        | v75            | add    | fabric    | 0       |
+|   + single_head_attn_2_Pipeline_VITIS_LOOP_170_5                                   | 2   |        |                |        |           |         |
+|     icmp_ln170_fu_96_p2                                                            |     |        | icmp_ln170     | seteq  | auto      | 0       |
+|     add_ln170_fu_102_p2                                                            |     |        | add_ln170      | add    | fabric    | 0       |
+|     add_ln172_fu_112_p2                                                            |     |        | add_ln172      | add    | fabric    | 0       |
+|     mul_32s_18s_32_1_1_U43                                                         | 2   |        | v82            | mul    | auto      | 0       |
+|  + single_head_attn_3                                                              | 8   |        |                |        |           |         |
+|    icmp_ln200_fu_135_p2                                                            |     |        | icmp_ln200     | seteq  | auto      | 0       |
+|    add_ln200_fu_141_p2                                                             |     |        | add_ln200      | add    | fabric    | 0       |
+|    v119_fu_176_p2                                                                  |     |        | v119           | seteq  | auto      | 0       |
+|    grp_fu_190_p1                                                                   |     |        | v120           | select | auto_sel  | 0       |
+|    sdiv_19ns_32ns_18_23_seq_1_U78                                                  |     |        | v121           | sdiv   | auto_seq  | 22      |
+|   + single_head_attn_3_Pipeline_VITIS_LOOP_368_1_VITIS_LOOP_370_2_VITIS_LOOP_372_3 | 3   |        |                |        |           |         |
+|     icmp_ln368_fu_158_p2                                                           |     |        | icmp_ln368     | seteq  | auto      | 0       |
+|     add_ln368_1_fu_164_p2                                                          |     |        | add_ln368_1    | add    | fabric    | 0       |
+|     add_ln368_fu_179_p2                                                            |     |        | add_ln368      | add    | fabric    | 0       |
+|     icmp_ln370_fu_185_p2                                                           |     |        | icmp_ln370     | seteq  | auto      | 0       |
+|     select_ln368_fu_191_p3                                                         |     |        | select_ln368   | select | auto_sel  | 0       |
+|     xor_ln368_fu_199_p2                                                            |     |        | xor_ln368      | xor    | auto      | 0       |
+|     icmp_ln372_fu_205_p2                                                           |     |        | icmp_ln372     | seteq  | auto      | 0       |
+|     and_ln368_fu_211_p2                                                            |     |        | and_ln368      | and    | auto      | 0       |
+|     select_ln368_1_fu_217_p3                                                       |     |        | select_ln368_1 | select | auto_sel  | 0       |
+|     add_ln370_fu_229_p2                                                            |     |        | add_ln370      | add    | fabric    | 0       |
+|     empty_fu_235_p2                                                                |     |        | empty          | or     | auto      | 0       |
+|     v175_mid2_fu_241_p3                                                            |     |        | v175_mid2      | select | auto_sel  | 0       |
+|     select_ln370_fu_253_p3                                                         |     |        | select_ln370   | select | auto_sel  | 0       |
+|     first_iter_0_fu_261_p2                                                         |     |        | first_iter_0   | seteq  | auto      | 0       |
+|     add_ln374_fu_279_p2                                                            |     |        | add_ln374      | add    | fabric    | 0       |
+|     add_ln375_fu_294_p2                                                            |     |        | add_ln375      | add    | fabric    | 0       |
+|     add_ln376_fu_313_p2                                                            |     |        | add_ln376      | add    | fabric    | 0       |
+|     mul_32s_32s_32_1_1_U58                                                         | 3   |        | v179           | mul    | auto      | 0       |
+|     v180_fu_383_p2                                                                 |     |        | v180           | add    | fabric    | 0       |
+|     add_ln372_fu_324_p2                                                            |     |        | add_ln372      | add    | fabric    | 0       |
+|     icmp_ln372_1_fu_330_p2                                                         |     |        | icmp_ln372_1   | seteq  | auto      | 0       |
+|     add_ln370_1_fu_336_p2                                                          |     |        | add_ln370_1    | add    | fabric    | 0       |
+|     select_ln370_1_fu_342_p3                                                       |     |        | select_ln370_1 | select | auto_sel  | 0       |
+|   + single_head_attn_3_Pipeline_VITIS_LOOP_384_4_VITIS_LOOP_386_5_VITIS_LOOP_388_6 | 3   |        |                |        |           |         |
+|     icmp_ln384_fu_158_p2                                                           |     |        | icmp_ln384     | seteq  | auto      | 0       |
+|     add_ln384_1_fu_164_p2                                                          |     |        | add_ln384_1    | add    | fabric    | 0       |
+|     add_ln384_fu_179_p2                                                            |     |        | add_ln384      | add    | fabric    | 0       |
+|     icmp_ln386_fu_185_p2                                                           |     |        | icmp_ln386     | seteq  | auto      | 0       |
+|     select_ln384_fu_191_p3                                                         |     |        | select_ln384   | select | auto_sel  | 0       |
+|     xor_ln384_fu_199_p2                                                            |     |        | xor_ln384      | xor    | auto      | 0       |
+|     icmp_ln388_fu_205_p2                                                           |     |        | icmp_ln388     | seteq  | auto      | 0       |
+|     and_ln384_fu_211_p2                                                            |     |        | and_ln384      | and    | auto      | 0       |
+|     select_ln384_1_fu_217_p3                                                       |     |        | select_ln384_1 | select | auto_sel  | 0       |
+|     add_ln386_fu_229_p2                                                            |     |        | add_ln386      | add    | fabric    | 0       |
+|     empty_fu_235_p2                                                                |     |        | empty          | or     | auto      | 0       |
+|     v183_mid2_fu_241_p3                                                            |     |        | v183_mid2      | select | auto_sel  | 0       |
+|     select_ln386_fu_253_p3                                                         |     |        | select_ln386   | select | auto_sel  | 0       |
+|     first_iter_2_fu_261_p2                                                         |     |        | first_iter_2   | seteq  | auto      | 0       |
+|     add_ln390_fu_279_p2                                                            |     |        | add_ln390      | add    | fabric    | 0       |
+|     add_ln392_fu_302_p2                                                            |     |        | add_ln392      | add    | fabric    | 0       |
+|     add_ln391_fu_313_p2                                                            |     |        | add_ln391      | add    | fabric    | 0       |
+|     mul_32s_32s_32_1_1_U74                                                         | 3   |        | v187           | mul    | auto      | 0       |
+|     v188_fu_383_p2                                                                 |     |        | v188           | add    | fabric    | 0       |
+|     add_ln388_fu_324_p2                                                            |     |        | add_ln388      | add    | fabric    | 0       |
+|     icmp_ln388_1_fu_330_p2                                                         |     |        | icmp_ln388_1   | seteq  | auto      | 0       |
+|     add_ln386_1_fu_336_p2                                                          |     |        | add_ln386_1    | add    | fabric    | 0       |
+|     select_ln386_1_fu_342_p3                                                       |     |        | select_ln386_1 | select | auto_sel  | 0       |
+|   + single_head_attn_3_Pipeline_VITIS_LOOP_205_3                                   | 0   |        |                |        |           |         |
+|     icmp_ln205_fu_97_p2                                                            |     |        | icmp_ln205     | seteq  | auto      | 0       |
+|     add_ln205_fu_103_p2                                                            |     |        | add_ln205      | add    | fabric    | 0       |
+|     add_ln208_fu_113_p2                                                            |     |        | add_ln208      | add    | fabric    | 0       |
+|     v102_fu_132_p2                                                                 |     |        | v102           | setgt  | auto      | 0       |
+|     v98_1_fu_138_p3                                                                |     |        | v98_1          | select | auto_sel  | 0       |
+|   + single_head_attn_3_Pipeline_VITIS_LOOP_216_4                                   | 0   |        |                |        |           |         |
+|     icmp_ln216_fu_123_p2                                                           |     |        | icmp_ln216     | seteq  | auto      | 0       |
+|     add_ln216_fu_129_p2                                                            |     |        | add_ln216      | add    | fabric    | 0       |
+|     add_ln219_fu_139_p2                                                            |     |        | add_ln219      | add    | fabric    | 0       |
+|     v109_fu_155_p2                                                                 |     |        | v109           | sub    | fabric    | 0       |
+|     v110_fu_174_p2                                                                 |     |        | v110           | setlt  | auto      | 0       |
+|     v111_1_fu_180_p3                                                               |     |        | v111_1         | select | auto_sel  | 0       |
+|     v114_fu_206_p2                                                                 |     |        | v114           | setlt  | auto      | 0       |
+|     sub_ln228_fu_220_p2                                                            |     |        | sub_ln228      | sub    | fabric    | 0       |
+|     v116_fu_230_p2                                                                 |     |        | v116           | shl    | auto_pipe | 0       |
+|     v116_1_fu_236_p2                                                               |     |        | v116_1         | lshr   | auto_pipe | 0       |
+|     v116_3_fu_242_p3                                                               |     |        | v116_3         | select | auto_sel  | 0       |
+|     v115_1_fu_250_p3                                                               |     |        | v115_1         | select | auto_sel  | 0       |
+|     v117_fu_262_p2                                                                 |     |        | v117           | add    | fabric    | 0       |
+|   + single_head_attn_3_Pipeline_VITIS_LOOP_241_5                                   | 2   |        |                |        |           |         |
+|     icmp_ln241_fu_96_p2                                                            |     |        | icmp_ln241     | seteq  | auto      | 0       |
+|     add_ln241_fu_102_p2                                                            |     |        | add_ln241      | add    | fabric    | 0       |
+|     add_ln243_fu_112_p2                                                            |     |        | add_ln243      | add    | fabric    | 0       |
+|     mul_32s_18s_32_1_1_U70                                                         | 2   |        | v124           | mul    | auto      | 0       |
+|  + top_Pipeline_VITIS_LOOP_409_1_VITIS_LOOP_411_2                                  | 0   |        |                |        |           |         |
+|    icmp_ln409_fu_95_p2                                                             |     |        | icmp_ln409     | seteq  | auto      | 0       |
+|    add_ln409_1_fu_101_p2                                                           |     |        | add_ln409_1    | add    | fabric    | 0       |
+|    add_ln409_fu_113_p2                                                             |     |        | add_ln409      | add    | fabric    | 0       |
+|    icmp_ln411_fu_119_p2                                                            |     |        | icmp_ln411     | seteq  | auto      | 0       |
+|    select_ln409_fu_125_p3                                                          |     |        | select_ln409   | select | auto_sel  | 0       |
+|    select_ln409_1_fu_133_p3                                                        |     |        | select_ln409_1 | select | auto_sel  | 0       |
+|    add_ln413_fu_157_p2                                                             |     |        | add_ln413      | add    | fabric    | 0       |
+|    v194_fu_193_p2                                                                  |     |        | v194           | setgt  | auto      | 0       |
+|    v195_1_fu_199_p3                                                                |     |        | v195_1         | select | auto_sel  | 0       |
+|    add_ln411_fu_168_p2                                                             |     |        | add_ln411      | add    | fabric    | 0       |
+|  + top_Pipeline_VITIS_LOOP_429_1_VITIS_LOOP_431_2                                  | 0   |        |                |        |           |         |
+|    icmp_ln429_fu_95_p2                                                             |     |        | icmp_ln429     | seteq  | auto      | 0       |
+|    add_ln429_1_fu_101_p2                                                           |     |        | add_ln429_1    | add    | fabric    | 0       |
+|    add_ln429_fu_113_p2                                                             |     |        | add_ln429      | add    | fabric    | 0       |
+|    icmp_ln431_fu_119_p2                                                            |     |        | icmp_ln431     | seteq  | auto      | 0       |
+|    select_ln429_fu_125_p3                                                          |     |        | select_ln429   | select | auto_sel  | 0       |
+|    select_ln429_1_fu_133_p3                                                        |     |        | select_ln429_1 | select | auto_sel  | 0       |
+|    add_ln433_fu_157_p2                                                             |     |        | add_ln433      | add    | fabric    | 0       |
+|    v201_fu_193_p2                                                                  |     |        | v201           | setgt  | auto      | 0       |
+|    v202_1_fu_199_p3                                                                |     |        | v202_1         | select | auto_sel  | 0       |
+|    add_ln431_fu_168_p2                                                             |     |        | add_ln431      | add    | fabric    | 0       |
+|  + top_Pipeline_VITIS_LOOP_449_1_VITIS_LOOP_451_2                                  | 0   |        |                |        |           |         |
+|    icmp_ln449_fu_91_p2                                                             |     |        | icmp_ln449     | seteq  | auto      | 0       |
+|    add_ln449_1_fu_97_p2                                                            |     |        | add_ln449_1    | add    | fabric    | 0       |
+|    add_ln449_fu_109_p2                                                             |     |        | add_ln449      | add    | fabric    | 0       |
+|    icmp_ln451_fu_115_p2                                                            |     |        | icmp_ln451     | seteq  | auto      | 0       |
+|    select_ln449_fu_121_p3                                                          |     |        | select_ln449   | select | auto_sel  | 0       |
+|    select_ln449_1_fu_129_p3                                                        |     |        | select_ln449_1 | select | auto_sel  | 0       |
+|    add_ln453_fu_153_p2                                                             |     |        | add_ln453      | add    | fabric    | 0       |
+|    v208_fu_189_p2                                                                  |     |        | v208           | setgt  | auto      | 0       |
+|    v209_1_fu_195_p3                                                                |     |        | v209_1         | select | auto_sel  | 0       |
+|    add_ln451_fu_164_p2                                                             |     |        | add_ln451      | add    | fabric    | 0       |
++------------------------------------------------------------------------------------+-----+--------+----------------+--------+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name           | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                |           |           |      |      |        |          |      |         | Banks            |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + top          |           |           | 0    | 0    |        |          |      |         |                  |
+|   ctrl_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++----------+---------------------------------+-----------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| Type     | Options                         | Location                                | Messages                                                                                                                         |
++----------+---------------------------------+-----------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| resource | variable=v0 core=ram_t2p_bram   | top.cpp:42 in softmax_1, v0             | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v42 core=ram_t2p_bram  | top.cpp:113 in softmax_2, v42           | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v84 core=ram_t2p_bram  | top.cpp:184 in softmax_3, v84           | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v126 core=ram_t2p_bram | top.cpp:258 in single_head_attn_1, v126 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v127 core=ram_t2p_bram | top.cpp:260 in single_head_attn_1, v127 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v128 core=ram_t2p_bram | top.cpp:262 in single_head_attn_1, v128 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v129 core=ram_t2p_bram | top.cpp:264 in single_head_attn_1, v129 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v130 core=ram_t2p_bram | top.cpp:266 in single_head_attn_1, v130 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v147 core=ram_t2p_bram | top.cpp:308 in single_head_attn_2, v147 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v148 core=ram_t2p_bram | top.cpp:310 in single_head_attn_2, v148 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v149 core=ram_t2p_bram | top.cpp:312 in single_head_attn_2, v149 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v150 core=ram_t2p_bram | top.cpp:314 in single_head_attn_2, v150 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v151 core=ram_t2p_bram | top.cpp:316 in single_head_attn_2, v151 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v168 core=ram_t2p_bram | top.cpp:358 in single_head_attn_3, v168 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v169 core=ram_t2p_bram | top.cpp:360 in single_head_attn_3, v169 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v170 core=ram_t2p_bram | top.cpp:362 in single_head_attn_3, v170 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v171 core=ram_t2p_bram | top.cpp:364 in single_head_attn_3, v171 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v172 core=ram_t2p_bram | top.cpp:366 in single_head_attn_3, v172 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v189 core=ram_t2p_bram | top.cpp:405 in relu_1, v189             | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v190 core=ram_t2p_bram | top.cpp:407 in relu_1, v190             | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v196 core=ram_t2p_bram | top.cpp:425 in relu_2, v196             | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v197 core=ram_t2p_bram | top.cpp:427 in relu_2, v197             | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v203 core=ram_t2p_bram | top.cpp:445 in relu_3, v203             | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v204 core=ram_t2p_bram | top.cpp:447 in relu_3, v204             | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v210 core=ram_t2p_bram | top.cpp:480 in top, v210                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v211 core=ram_t2p_bram | top.cpp:482 in top, v211                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v212 core=ram_t2p_bram | top.cpp:484 in top, v212                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v213 core=ram_t2p_bram | top.cpp:486 in top, v213                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v214 core=ram_t2p_bram | top.cpp:488 in top, v214                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v215 core=ram_t2p_bram | top.cpp:490 in top, v215                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v216 core=ram_t2p_bram | top.cpp:492 in top, v216                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v217 core=ram_t2p_bram | top.cpp:494 in top, v217                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v218 core=ram_t2p_bram | top.cpp:496 in top, v218                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v219 core=ram_t2p_bram | top.cpp:498 in top, v219                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v220 core=ram_t2p_bram | top.cpp:500 in top, v220                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v221 core=ram_t2p_bram | top.cpp:502 in top, v221                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v222 core=ram_t2p_bram | top.cpp:504 in top, v222                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v223 core=ram_t2p_bram | top.cpp:506 in top, v223                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v224 core=ram_t2p_bram | top.cpp:508 in top, v224                | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                 |                                         | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
++----------+---------------------------------+-----------------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------+-----------------------------------+-----------------------------------+
+| Type      | Options                           | Location                          |
++-----------+-----------------------------------+-----------------------------------+
+| unroll    | off=true                          | top.cpp:47 in softmax_1           |
+| unroll    | off=true                          | top.cpp:59 in softmax_1           |
+| unroll    | off=true                          | top.cpp:64 in softmax_1           |
+| unroll    | off=true                          | top.cpp:75 in softmax_1           |
+| unroll    | off=true                          | top.cpp:100 in softmax_1          |
+| unroll    | off=true                          | top.cpp:118 in softmax_2          |
+| unroll    | off=true                          | top.cpp:130 in softmax_2          |
+| unroll    | off=true                          | top.cpp:135 in softmax_2          |
+| unroll    | off=true                          | top.cpp:146 in softmax_2          |
+| unroll    | off=true                          | top.cpp:171 in softmax_2          |
+| unroll    | off=true                          | top.cpp:189 in softmax_3          |
+| unroll    | off=true                          | top.cpp:201 in softmax_3          |
+| unroll    | off=true                          | top.cpp:206 in softmax_3          |
+| unroll    | off=true                          | top.cpp:217 in softmax_3          |
+| unroll    | off=true                          | top.cpp:242 in softmax_3          |
+| unroll    | off=true                          | top.cpp:269 in single_head_attn_1 |
+| unroll    | off=true                          | top.cpp:271 in single_head_attn_1 |
+| unroll    | off=true                          | top.cpp:273 in single_head_attn_1 |
+| unroll    | off=true                          | top.cpp:285 in single_head_attn_1 |
+| unroll    | off=true                          | top.cpp:287 in single_head_attn_1 |
+| unroll    | off=true                          | top.cpp:289 in single_head_attn_1 |
+| unroll    | off=true                          | top.cpp:319 in single_head_attn_2 |
+| unroll    | off=true                          | top.cpp:321 in single_head_attn_2 |
+| unroll    | off=true                          | top.cpp:323 in single_head_attn_2 |
+| unroll    | off=true                          | top.cpp:335 in single_head_attn_2 |
+| unroll    | off=true                          | top.cpp:337 in single_head_attn_2 |
+| unroll    | off=true                          | top.cpp:339 in single_head_attn_2 |
+| unroll    | off=true                          | top.cpp:369 in single_head_attn_3 |
+| unroll    | off=true                          | top.cpp:371 in single_head_attn_3 |
+| unroll    | off=true                          | top.cpp:373 in single_head_attn_3 |
+| unroll    | off=true                          | top.cpp:385 in single_head_attn_3 |
+| unroll    | off=true                          | top.cpp:387 in single_head_attn_3 |
+| unroll    | off=true                          | top.cpp:389 in single_head_attn_3 |
+| unroll    | off=true                          | top.cpp:410 in relu_1             |
+| unroll    | off=true                          | top.cpp:412 in relu_1             |
+| unroll    | off=true                          | top.cpp:430 in relu_2             |
+| unroll    | off=true                          | top.cpp:432 in relu_2             |
+| unroll    | off=true                          | top.cpp:450 in relu_3             |
+| unroll    | off=true                          | top.cpp:452 in relu_3             |
+| interface | s_axilite port=return bundle=ctrl | top.cpp:479 in top, return        |
++-----------+-----------------------------------+-----------------------------------+
+
+

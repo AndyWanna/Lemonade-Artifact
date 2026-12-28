@@ -1,0 +1,70 @@
+{
+  "funcs": [
+    {
+      "tag": "f_0_p0",
+      "source": "pre_opt_mlir/polyhedral_loop_1.mlir",
+      "name": "@_Z17polyhedral_loop_aPA192_iPA128_iS0_",
+      "args": [
+        "memref<96x192xi32>",
+        "memref<96x128xi32>",
+        "memref<128x192xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/polyhedral_loop_1.mlir",
+      "name": "@_Z3topPA192_iPA128_iS0_",
+      "args": [
+        "memref<96x192xi32>",
+        "memref<96x128xi32>",
+        "memref<128x192xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p1",
+      "source": "pre_opt_mlir/polyhedral_loop_2.mlir",
+      "name": "@_Z17polyhedral_loop_bPA256_iPA96_iS0_",
+      "args": [
+        "memref<128x256xi32>",
+        "memref<128x96xi32>",
+        "memref<96x256xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p1",
+      "source": "pre_opt_mlir/polyhedral_loop_2.mlir",
+      "name": "@_Z3topPA256_iPA96_iS0_",
+      "args": [
+        "memref<128x256xi32>",
+        "memref<128x96xi32>",
+        "memref<96x256xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p2",
+      "source": "pre_opt_mlir/polyhedral_loop_3.mlir",
+      "name": "@_Z17polyhedral_loop_cPA128_iPA192_iS0_",
+      "args": [
+        "memref<256x128xi32>",
+        "memref<256x192xi32>",
+        "memref<192x128xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p2",
+      "source": "pre_opt_mlir/polyhedral_loop_3.mlir",
+      "name": "@_Z3topPA128_iPA192_iS0_",
+      "args": [
+        "memref<256x128xi32>",
+        "memref<256x192xi32>",
+        "memref<192x128xi32>"
+      ],
+      "allocas": []
+    }
+  ]
+}

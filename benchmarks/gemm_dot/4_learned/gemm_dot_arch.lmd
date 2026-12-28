@@ -1,0 +1,15 @@
+lib l74 =
+  λx1 x2 x3 x4 x5 x6 x7 -> For:x7 (x6=0..6; 1) { (x5[x4] <- (x5[x4] + (x3[(x2 + x6)] * x1[(x2 + x6)]))) }
+in
+  lib l0 =
+    λx2 x3 x4 -> [For:loop-0_p0 (%arg3_f_0_p0=0..32; 1) { (For:loop-1_p0 (%arg4_f_0_p0=0..8; 1) { (For:loop-2_p0 (%arg5_f_0_p0=0..24; 6) { (l74 ((x2)^T[%arg4_f_0_p0]) %arg5_f_0_p0 (x3[%arg3_f_0_p0]) %arg4_f_0_p0 (x4[%arg3_f_0_p0]) i_tile_6_21 inner_tiled_loop_6_21) }) }) },
+      Return()]
+  in
+    lib l2 =
+      λx3 x4 x5 -> [l74 x3 0 x4 0 x5 %arg3_f_0_p1 loop-0_p1,
+        Return()]
+    in
+      [λx3 x4 x5 -> [l0 x5 x4 x3,
+          Return()],
+        λx3 x4 x5 -> [l2 x5 x4 x3,
+          Return()]]

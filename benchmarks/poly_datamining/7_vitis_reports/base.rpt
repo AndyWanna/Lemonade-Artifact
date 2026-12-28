@@ -1,0 +1,368 @@
+
+
+================================================================
+== Synthesis Summary Report of 'top'
+================================================================
++ General Information: 
+    * Date:           Thu Dec 24 12:58:21 2026
+    * Version:        2024.1.2 (Build 5096458 on Sep  5 2024)
+    * Project:        project_1
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu9eg-ffvb1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------------------------------------------------------------+------+------+---------+-----------+----------+---------+--------+----------+------+----------+------------+------------+-----+
+    |                                Modules                                | Issue|      | Latency |  Latency  | Iteration|         |  Trip  |          |      |          |            |            |     |
+    |                                & Loops                                | Type | Slack| (cycles)|    (ns)   |  Latency | Interval|  Count | Pipelined| BRAM |    DSP   |     FF     |     LUT    | URAM|
+    +-----------------------------------------------------------------------+------+------+---------+-----------+----------+---------+--------+----------+------+----------+------------+------------+-----+
+    |+ top                                                                  |     -|  0.18|   567461|  5.675e+06|         -|   567462|       -|        no|     -|  15 (~0%)|   8536 (1%)|   9336 (3%)|    -|
+    | + d0_top                                                              |     -|  0.18|   122780|  1.228e+06|         -|   122780|       -|        no|     -|  12 (~0%)|   5691 (1%)|   5936 (2%)|    -|
+    |  + d0_top_Pipeline_VITIS_LOOP_81_1_VITIS_LOOP_83_2                    |     -|  3.17|    80643|  8.064e+05|         -|    80643|       -|        no|     -|         -|  2427 (~0%)|  2291 (~0%)|    -|
+    |   o VITIS_LOOP_81_1_VITIS_LOOP_83_2                                   |    II|  7.30|    80641|  8.064e+05|        37|       35|    2304|       yes|     -|         -|           -|           -|    -|
+    |  + d0_top_Pipeline_VITIS_LOOP_125_5_VITIS_LOOP_127_6_VITIS_LOOP_44_1  |     -|  0.33|    36902|  3.690e+05|         -|    36902|       -|        no|     -|   6 (~0%)|  2659 (~0%)|  2493 (~0%)|    -|
+    |   o VITIS_LOOP_125_5_VITIS_LOOP_127_6_VITIS_LOOP_44_1                 |     -|  7.30|    36900|  3.690e+05|        38|        1|   36864|       yes|     -|         -|           -|           -|    -|
+    |  o VITIS_LOOP_101_3                                                   |     -|  7.30|     5232|  5.232e+04|       109|        -|      48|        no|     -|         -|           -|           -|    -|
+    |   + d0_top_Pipeline_VITIS_LOOP_104_4                                  |     -|  0.18|       50|    500.000|         -|       50|       -|        no|     -|   3 (~0%)|    41 (~0%)|   205 (~0%)|    -|
+    |    o VITIS_LOOP_104_4                                                 |     -|  7.30|       48|    480.000|         2|        1|      48|       yes|     -|         -|           -|           -|    -|
+    |   + d0_top_Pipeline_VITIS_LOOP_44_1                                   |     -|  1.18|       18|    180.000|         -|       18|       -|        no|     -|   3 (~0%)|    40 (~0%)|   282 (~0%)|    -|
+    |    o VITIS_LOOP_44_1                                                  |     -|  7.30|       16|    160.000|         1|        1|      16|       yes|     -|         -|           -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_157_1_VITIS_LOOP_159_2                      |     -|  3.17|    80643|  8.064e+05|         -|    80643|       -|        no|     -|         -|  2427 (~0%)|  2291 (~0%)|    -|
+    |  o VITIS_LOOP_157_1_VITIS_LOOP_159_2                                  |    II|  7.30|    80641|  8.064e+05|        37|       35|    2304|       yes|     -|         -|           -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_177_3_VITIS_LOOP_179_4                      |     -|  3.60|     2306|  2.306e+04|         -|     2306|       -|        no|     -|         -|    39 (~0%)|   236 (~0%)|    -|
+    |  o VITIS_LOOP_177_3_VITIS_LOOP_179_4                                  |     -|  7.30|     2304|  2.304e+04|         2|        1|    2304|       yes|     -|         -|           -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_187_5_VITIS_LOOP_189_6_VITIS_LOOP_191_7     |     -|  2.64|   442370|  4.424e+06|         -|   442370|       -|        no|     -|   3 (~0%)|   193 (~0%)|   552 (~0%)|    -|
+    |  o VITIS_LOOP_187_5_VITIS_LOOP_189_6_VITIS_LOOP_191_7                 |    II|  7.30|   442368|  4.424e+06|         4|        4|  110592|       yes|     -|         -|           -|           -|    -|
+    +-----------------------------------------------------------------------+------+------+---------+-----------+----------+---------+--------+----------+------+----------+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_ctrl | 32         | 5             | 16     | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_ctrl | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_ctrl | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_ctrl | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_ctrl | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_ctrl | v82      | 0x10   | 32    | W      | Data signal of v82               |                                                                      |
+| s_axi_ctrl | v87      | 0x18   | 32    | W      | Data signal of v87               |                                                                      |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AP_MEMORY
++--------------+-----------+----------+
+| Port         | Direction | Bitwidth |
++--------------+-----------+----------+
+| v83_address0 | out       | 12       |
+| v83_address1 | out       | 12       |
+| v83_d0       | out       | 32       |
+| v83_q0       | in        | 32       |
+| v83_q1       | in        | 32       |
+| v84_address0 | out       | 12       |
+| v84_d0       | out       | 32       |
+| v85_address0 | out       | 6        |
+| v85_d0       | out       | 32       |
+| v85_q0       | in        | 32       |
+| v86_address0 | out       | 6        |
+| v86_d0       | out       | 32       |
+| v86_q0       | in        | 32       |
+| v88_address0 | out       | 12       |
+| v88_address1 | out       | 12       |
+| v88_d0       | out       | 32       |
+| v88_q0       | in        | 32       |
+| v88_q1       | in        | 32       |
+| v89_address0 | out       | 12       |
+| v89_d0       | out       | 32       |
+| v89_q0       | in        | 32       |
+| v90_address0 | out       | 6        |
+| v90_d0       | out       | 32       |
+| v90_q0       | in        | 32       |
++--------------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-------------+
+| Argument | Direction | Datatype    |
++----------+-----------+-------------+
+| v82      | in        | ap_int<32>  |
+| v83      | inout     | ap_int<32>* |
+| v84      | out       | ap_int<32>* |
+| v85      | inout     | ap_int<32>* |
+| v86      | inout     | ap_int<32>* |
+| v87      | in        | ap_int<32>  |
+| v88      | inout     | ap_int<32>* |
+| v89      | inout     | ap_int<32>* |
+| v90      | inout     | ap_int<32>* |
++----------+-----------+-------------+
+
+* SW-to-HW Mapping
++----------+--------------+----------+----------+-------------------------------+
+| Argument | HW Interface | HW Type  | HW Usage | HW Info                       |
++----------+--------------+----------+----------+-------------------------------+
+| v82      | s_axi_ctrl   | register |          | name=v82 offset=0x10 range=32 |
+| v83      | v83_address0 | port     | offset   |                               |
+| v83      | v83_ce0      | port     |          |                               |
+| v83      | v83_we0      | port     |          |                               |
+| v83      | v83_d0       | port     |          |                               |
+| v83      | v83_q0       | port     |          |                               |
+| v83      | v83_address1 | port     | offset   |                               |
+| v83      | v83_ce1      | port     |          |                               |
+| v83      | v83_q1       | port     |          |                               |
+| v84      | v84_address0 | port     | offset   |                               |
+| v84      | v84_ce0      | port     |          |                               |
+| v84      | v84_we0      | port     |          |                               |
+| v84      | v84_d0       | port     |          |                               |
+| v85      | v85_address0 | port     | offset   |                               |
+| v85      | v85_ce0      | port     |          |                               |
+| v85      | v85_we0      | port     |          |                               |
+| v85      | v85_d0       | port     |          |                               |
+| v85      | v85_q0       | port     |          |                               |
+| v86      | v86_address0 | port     | offset   |                               |
+| v86      | v86_ce0      | port     |          |                               |
+| v86      | v86_we0      | port     |          |                               |
+| v86      | v86_d0       | port     |          |                               |
+| v86      | v86_q0       | port     |          |                               |
+| v87      | s_axi_ctrl   | register |          | name=v87 offset=0x18 range=32 |
+| v88      | v88_address0 | port     | offset   |                               |
+| v88      | v88_ce0      | port     |          |                               |
+| v88      | v88_we0      | port     |          |                               |
+| v88      | v88_d0       | port     |          |                               |
+| v88      | v88_q0       | port     |          |                               |
+| v88      | v88_address1 | port     | offset   |                               |
+| v88      | v88_ce1      | port     |          |                               |
+| v88      | v88_q1       | port     |          |                               |
+| v89      | v89_address0 | port     | offset   |                               |
+| v89      | v89_ce0      | port     |          |                               |
+| v89      | v89_we0      | port     |          |                               |
+| v89      | v89_d0       | port     |          |                               |
+| v89      | v89_q0       | port     |          |                               |
+| v90      | v90_address0 | port     | offset   |                               |
+| v90      | v90_ce0      | port     |          |                               |
+| v90      | v90_we0      | port     |          |                               |
+| v90      | v90_d0       | port     |          |                               |
+| v90      | v90_q0       | port     |          |                               |
++----------+--------------+----------+----------+-------------------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++-----------------------------------------------------------------------+-----+--------+----------------+--------+-----------+---------+
+| Name                                                                  | DSP | Pragma | Variable       | Op     | Impl      | Latency |
++-----------------------------------------------------------------------+-----+--------+----------------+--------+-----------+---------+
+| + top                                                                 | 15  |        |                |        |           |         |
+|  + d0_top                                                             | 12  |        |                |        |           |         |
+|    icmp_ln101_fu_157_p2                                               |     |        | icmp_ln101     | seteq  | auto      | 0       |
+|    add_ln101_fu_163_p2                                                |     |        | add_ln101      | add    | fabric    | 0       |
+|    sdiv_32ns_32ns_32_36_seq_1_U22                                     |     |        | v37            | sdiv   | auto_seq  | 35      |
+|    v39_fu_195_p2                                                      |     |        | v39            | setlt  | auto      | 0       |
+|    select_ln121_fu_201_p3                                             |     |        | select_ln121   | select | auto_sel  | 0       |
+|   + d0_top_Pipeline_VITIS_LOOP_81_1_VITIS_LOOP_83_2                   | 0   |        |                |        |           |         |
+|     icmp_ln81_fu_118_p2                                               |     |        | icmp_ln81      | seteq  | auto      | 0       |
+|     add_ln81_1_fu_124_p2                                              |     |        | add_ln81_1     | add    | fabric    | 0       |
+|     add_ln81_fu_136_p2                                                |     |        | add_ln81       | add    | fabric    | 0       |
+|     icmp_ln83_fu_142_p2                                               |     |        | icmp_ln83      | seteq  | auto      | 0       |
+|     select_ln81_fu_148_p3                                             |     |        | select_ln81    | select | auto_sel  | 0       |
+|     select_ln81_1_fu_156_p3                                           |     |        | select_ln81_1  | select | auto_sel  | 0       |
+|     v21_fu_164_p2                                                     |     |        | v21            | seteq  | auto      | 0       |
+|     v22_fu_257_p3                                                     |     |        | v22            | select | auto_sel  | 0       |
+|     v24_fu_264_p2                                                     |     |        | v24            | add    | fabric    | 0       |
+|     sdiv_32ns_32ns_32_36_1_U1                                         |     |        | v25            | sdiv   | auto      | 35      |
+|     v27_fu_216_p2                                                     |     |        | v27            | seteq  | auto      | 0       |
+|     select_ln96_fu_275_p3                                             |     |        | select_ln96    | select | auto_sel  | 0       |
+|     add_ln83_fu_222_p2                                                |     |        | add_ln83       | add    | fabric    | 0       |
+|     icmp_ln83_1_fu_228_p2                                             |     |        | icmp_ln83_1    | seteq  | auto      | 0       |
+|   + d0_top_Pipeline_VITIS_LOOP_125_5_VITIS_LOOP_127_6_VITIS_LOOP_44_1 | 6   |        |                |        |           |         |
+|     icmp_ln125_fu_193_p2                                              |     |        | icmp_ln125     | seteq  | auto      | 0       |
+|     add_ln125_1_fu_199_p2                                             |     |        | add_ln125_1    | add    | fabric    | 0       |
+|     add_ln125_fu_328_p2                                               |     |        | add_ln125      | add    | fabric    | 0       |
+|     icmp_ln127_fu_211_p2                                              |     |        | icmp_ln127     | seteq  | auto      | 0       |
+|     select_ln125_fu_217_p3                                            |     |        | select_ln125   | select | auto_sel  | 0       |
+|     xor_ln125_fu_225_p2                                               |     |        | xor_ln125      | xor    | auto      | 0       |
+|     icmp_ln44_fu_231_p2                                               |     |        | icmp_ln44      | seteq  | auto      | 0       |
+|     and_ln125_fu_237_p2                                               |     |        | and_ln125      | and    | auto      | 0       |
+|     select_ln125_1_fu_334_p3                                          |     |        | select_ln125_1 | select | auto_sel  | 0       |
+|     add_ln127_fu_243_p2                                               |     |        | add_ln127      | add    | fabric    | 0       |
+|     empty_fu_249_p2                                                   |     |        | empty          | or     | auto      | 0       |
+|     v3_5_mid2_fu_255_p3                                               |     |        | v3_5_mid2      | select | auto_sel  | 0       |
+|     v2_mid2_fu_341_p3                                                 |     |        | v2_mid2        | select | auto_sel  | 0       |
+|     select_ln127_fu_263_p3                                            |     |        | select_ln127   | select | auto_sel  | 0       |
+|     v6_fu_388_p2                                                      |     |        | v6             | sub    | fabric    | 0       |
+|     v7_fu_397_p2                                                      |     |        | v7             | shl    | auto_pipe | 0       |
+|     or_ln50_fu_407_p2                                                 |     |        | or_ln50        | or     | auto      | 0       |
+|     v9_fu_433_p2                                                      |     |        | v9             | setlt  | auto      | 0       |
+|     mul_32s_32s_32_1_1_U15                                            | 3   |        | v11            | mul    | auto      | 0       |
+|     icmp_ln55_fu_439_p2                                               |     |        | icmp_ln55      | setlt  | auto      | 0       |
+|     v12_fu_444_p2                                                     |     |        | v12            | xor    | auto      | 0       |
+|     select_ln56_fu_450_p3                                             |     |        | select_ln56    | select | auto_sel  | 0       |
+|     v42_fu_458_p3                                                     |     |        | v42            | select | auto_sel  | 0       |
+|     v3_fu_276_p2                                                      |     |        | v3             | add    | fabric    | 0       |
+|     icmp_ln44_1_fu_282_p2                                             |     |        | icmp_ln44_1    | seteq  | auto      | 0       |
+|     mul_32s_32s_32_1_1_U16                                            | 3   |        | v44            | mul    | auto      | 0       |
+|     v45_fu_476_p2                                                     |     |        | v45            | seteq  | auto      | 0       |
+|     grp_fu_496_p1                                                     |     |        | v46            | select | auto_sel  | 0       |
+|     grp_fu_496_p0                                                     |     |        | v49            | sub    | fabric    | 0       |
+|     sdiv_32ns_32ns_32_36_1_U17                                        |     |        | v50            | sdiv   | auto      | 35      |
+|     add_ln127_1_fu_288_p2                                             |     |        | add_ln127_1    | add    | fabric    | 0       |
+|     select_ln127_1_fu_294_p3                                          |     |        | select_ln127_1 | select | auto_sel  | 0       |
+|   + d0_top_Pipeline_VITIS_LOOP_104_4                                  | 3   |        |                |        |           |         |
+|     icmp_ln104_fu_111_p2                                              |     |        | icmp_ln104     | seteq  | auto      | 0       |
+|     add_ln104_fu_117_p2                                               |     |        | add_ln104      | add    | fabric    | 0       |
+|     v32_fu_168_p2                                                     |     |        | v32            | sub    | fabric    | 0       |
+|     mul_32s_32s_32_1_1_U6                                             | 3   |        | v34            | mul    | auto      | 0       |
+|     v35_fu_175_p2                                                     |     |        | v35            | add    | fabric    | 0       |
+|   + d0_top_Pipeline_VITIS_LOOP_44_1                                   | 3   |        |                |        |           |         |
+|     icmp_ln44_fu_86_p2                                                |     |        | icmp_ln44      | seteq  | auto      | 0       |
+|     v3_fu_92_p2                                                       |     |        | v3             | add    | fabric    | 0       |
+|     v6_fu_105_p2                                                      |     |        | v6             | xor    | auto      | 0       |
+|     v7_fu_115_p2                                                      |     |        | v7             | shl    | auto_pipe | 0       |
+|     or_ln50_fu_125_p2                                                 |     |        | or_ln50        | or     | auto      | 0       |
+|     v9_fu_151_p2                                                      |     |        | v9             | setlt  | auto      | 0       |
+|     mul_32s_32s_32_1_1_U12                                            | 3   |        | v11            | mul    | auto      | 0       |
+|     icmp_ln55_fu_157_p2                                               |     |        | icmp_ln55      | setlt  | auto      | 0       |
+|     v12_fu_162_p2                                                     |     |        | v12            | xor    | auto      | 0       |
+|     select_ln56_fu_168_p3                                             |     |        | select_ln56    | select | auto_sel  | 0       |
+|     v10_fu_176_p3                                                     |     |        | v10            | select | auto_sel  | 0       |
+|  + top_Pipeline_VITIS_LOOP_157_1_VITIS_LOOP_159_2                     | 0   |        |                |        |           |         |
+|    icmp_ln157_fu_118_p2                                               |     |        | icmp_ln157     | seteq  | auto      | 0       |
+|    add_ln157_1_fu_124_p2                                              |     |        | add_ln157_1    | add    | fabric    | 0       |
+|    add_ln157_fu_136_p2                                                |     |        | add_ln157      | add    | fabric    | 0       |
+|    icmp_ln159_fu_142_p2                                               |     |        | icmp_ln159     | seteq  | auto      | 0       |
+|    select_ln157_fu_148_p3                                             |     |        | select_ln157   | select | auto_sel  | 0       |
+|    select_ln157_1_fu_156_p3                                           |     |        | select_ln157_1 | select | auto_sel  | 0       |
+|    v57_fu_164_p2                                                      |     |        | v57            | seteq  | auto      | 0       |
+|    v58_fu_257_p3                                                      |     |        | v58            | select | auto_sel  | 0       |
+|    v60_fu_264_p2                                                      |     |        | v60            | add    | fabric    | 0       |
+|    sdiv_32ns_32ns_32_36_1_U29                                         |     |        | v61            | sdiv   | auto      | 35      |
+|    v63_fu_216_p2                                                      |     |        | v63            | seteq  | auto      | 0       |
+|    select_ln172_fu_275_p3                                             |     |        | select_ln172   | select | auto_sel  | 0       |
+|    add_ln159_fu_222_p2                                                |     |        | add_ln159      | add    | fabric    | 0       |
+|    icmp_ln159_1_fu_228_p2                                             |     |        | icmp_ln159_1   | seteq  | auto      | 0       |
+|  + top_Pipeline_VITIS_LOOP_177_3_VITIS_LOOP_179_4                     | 0   |        |                |        |           |         |
+|    icmp_ln177_fu_106_p2                                               |     |        | icmp_ln177     | seteq  | auto      | 0       |
+|    add_ln177_1_fu_112_p2                                              |     |        | add_ln177_1    | add    | fabric    | 0       |
+|    add_ln177_fu_124_p2                                                |     |        | add_ln177      | add    | fabric    | 0       |
+|    icmp_ln179_fu_130_p2                                               |     |        | icmp_ln179     | seteq  | auto      | 0       |
+|    select_ln177_fu_136_p3                                             |     |        | select_ln177   | select | auto_sel  | 0       |
+|    select_ln177_1_fu_144_p3                                           |     |        | select_ln177_1 | select | auto_sel  | 0       |
+|    v68_fu_219_p2                                                      |     |        | v68            | sub    | fabric    | 0       |
+|    add_ln179_fu_198_p2                                                |     |        | add_ln179      | add    | fabric    | 0       |
+|  + top_Pipeline_VITIS_LOOP_187_5_VITIS_LOOP_189_6_VITIS_LOOP_191_7    | 3   |        |                |        |           |         |
+|    icmp_ln187_fu_163_p2                                               |     |        | icmp_ln187     | seteq  | auto      | 0       |
+|    add_ln187_1_fu_169_p2                                              |     |        | add_ln187_1    | add    | fabric    | 0       |
+|    add_ln187_fu_184_p2                                                |     |        | add_ln187      | add    | fabric    | 0       |
+|    icmp_ln189_fu_190_p2                                               |     |        | icmp_ln189     | seteq  | auto      | 0       |
+|    select_ln187_fu_196_p3                                             |     |        | select_ln187   | select | auto_sel  | 0       |
+|    xor_ln187_fu_204_p2                                                |     |        | xor_ln187      | xor    | auto      | 0       |
+|    icmp_ln191_fu_210_p2                                               |     |        | icmp_ln191     | seteq  | auto      | 0       |
+|    and_ln187_fu_216_p2                                                |     |        | and_ln187      | and    | auto      | 0       |
+|    select_ln187_1_fu_222_p3                                           |     |        | select_ln187_1 | select | auto_sel  | 0       |
+|    add_ln189_fu_230_p2                                                |     |        | add_ln189      | add    | fabric    | 0       |
+|    empty_fu_236_p2                                                    |     |        | empty          | or     | auto      | 0       |
+|    v71_mid2_fu_242_p3                                                 |     |        | v71_mid2       | select | auto_sel  | 0       |
+|    select_ln189_fu_250_p3                                             |     |        | select_ln189   | select | auto_sel  | 0       |
+|    empty_20_fu_348_p2                                                 |     |        | empty_20       | sub    | fabric    | 0       |
+|    sub_ln201_fu_382_p2                                                |     |        | sub_ln201      | sub    | fabric    | 0       |
+|    add_ln201_fu_388_p2                                                |     |        | add_ln201      | add    | fabric    | 0       |
+|    add_ln202_fu_399_p2                                                |     |        | add_ln202      | add    | fabric    | 0       |
+|    v74_fu_410_p2                                                      |     |        | v74            | seteq  | auto      | 0       |
+|    mul_32s_32s_32_1_1_U35                                             | 3   |        | v78            | mul    | auto      | 0       |
+|    v79_fu_416_p2                                                      |     |        | v79            | add    | fabric    | 0       |
+|    v81_fu_422_p2                                                      |     |        | v81            | seteq  | auto      | 0       |
+|    add_ln191_fu_427_p2                                                |     |        | add_ln191      | add    | fabric    | 0       |
+|    add_ln189_1_fu_432_p2                                              |     |        | add_ln189_1    | add    | fabric    | 0       |
+|    select_ln189_1_fu_437_p3                                           |     |        | select_ln189_1 | select | auto_sel  | 0       |
++-----------------------------------------------------------------------+-----+--------+----------------+--------+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name           | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                |           |           |      |      |        |          |      |         | Banks            |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + top          |           |           | 0    | 0    |        |          |      |         |                  |
+|   ctrl_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++----------+--------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| Type     | Options                        | Location                   | Messages                                                                                                                         |
++----------+--------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| resource | variable=v15 core=ram_t2p_bram | top.cpp:73 in d0_top, v15  | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v16 core=ram_t2p_bram | top.cpp:75 in d0_top, v16  | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v17 core=ram_t2p_bram | top.cpp:77 in d0_top, v17  | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v18 core=ram_t2p_bram | top.cpp:79 in d0_top, v18  | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v52 core=ram_t2p_bram | top.cpp:151 in d1_top, v52 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v53 core=ram_t2p_bram | top.cpp:153 in d1_top, v53 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v54 core=ram_t2p_bram | top.cpp:155 in d1_top, v54 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v83 core=ram_t2p_bram | top.cpp:232 in top, v83    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v84 core=ram_t2p_bram | top.cpp:234 in top, v84    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v85 core=ram_t2p_bram | top.cpp:236 in top, v85    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v86 core=ram_t2p_bram | top.cpp:238 in top, v86    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v88 core=ram_t2p_bram | top.cpp:240 in top, v88    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v89 core=ram_t2p_bram | top.cpp:242 in top, v89    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v90 core=ram_t2p_bram | top.cpp:244 in top, v90    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
++----------+--------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------+-----------------------------------+----------------------------------+
+| Type      | Options                           | Location                         |
++-----------+-----------------------------------+----------------------------------+
+| unroll    | off=true                          | top.cpp:45 in d0_polybench_isqrt |
+| unroll    | off=true                          | top.cpp:82 in d0_top             |
+| unroll    | off=true                          | top.cpp:84 in d0_top             |
+| unroll    | off=true                          | top.cpp:102 in d0_top            |
+| unroll    | off=true                          | top.cpp:105 in d0_top            |
+| unroll    | off=true                          | top.cpp:126 in d0_top            |
+| unroll    | off=true                          | top.cpp:128 in d0_top            |
+| unroll    | off=true                          | top.cpp:158 in d1_top            |
+| unroll    | off=true                          | top.cpp:160 in d1_top            |
+| unroll    | off=true                          | top.cpp:178 in d1_top            |
+| unroll    | off=true                          | top.cpp:180 in d1_top            |
+| unroll    | off=true                          | top.cpp:188 in d1_top            |
+| unroll    | off=true                          | top.cpp:190 in d1_top            |
+| unroll    | off=true                          | top.cpp:192 in d1_top            |
+| interface | s_axilite port=return bundle=ctrl | top.cpp:229 in top, return       |
+| interface | s_axilite port=v82 bundle=ctrl    | top.cpp:230 in top, v82          |
+| interface | s_axilite port=v87 bundle=ctrl    | top.cpp:231 in top, v87          |
++-----------+-----------------------------------+----------------------------------+
+
+

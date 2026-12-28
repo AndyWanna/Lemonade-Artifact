@@ -1,0 +1,96 @@
+//===------------------------------------------------------------*- C++ -*-===//
+//
+// Automatically generated file for High-level Synthesis (HLS).
+//
+//===----------------------------------------------------------------------===//
+
+#include <algorithm>
+#include <ap_axi_sdata.h>
+#include <ap_fixed.h>
+#include <ap_int.h>
+#include <hls_math.h>
+#include <hls_stream.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+
+using namespace std;
+
+
+//===------------------------------------------------------------*- C++ -*-===//
+//
+// Automatically generated file for High-level Synthesis (HLS).
+//
+//===----------------------------------------------------------------------===//
+
+#include <algorithm>
+#include <ap_axi_sdata.h>
+#include <ap_fixed.h>
+#include <ap_int.h>
+#include <hls_math.h>
+#include <hls_stream.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+
+using namespace std;
+
+void kernel_atax(
+  ap_int<32> v0[64][64],
+  ap_int<32> v1[64],
+  ap_int<32> v2[64],
+  ap_int<32> v3[64]
+) {	// L2
+  #pragma HLS resource variable=v0 core=ram_t2p_bram
+
+  #pragma HLS resource variable=v1 core=ram_t2p_bram
+
+  #pragma HLS resource variable=v2 core=ram_t2p_bram
+
+  #pragma HLS resource variable=v3 core=ram_t2p_bram
+
+  for (int v4 = 0; v4 < 64; v4 += 1) {	// L3
+    #pragma HLS unroll off=true
+    for (int v5 = 0; v5 < 64; v5 += 1) {	// L4
+      #pragma HLS unroll off=true
+      ap_int<32> v6 = v3[v4];	// L5
+      ap_int<32> v7 = v0[v4][v5];	// L6
+      ap_int<32> v8 = v1[v5];	// L7
+      ap_int<32> v9 = v7 * v8;	// L8
+      ap_int<32> v10 = v6 + v9;	// L9
+      v3[v4] = v10;	// L10
+    }
+  }
+  for (int v11 = 0; v11 < 64; v11 += 1) {	// L13
+    #pragma HLS unroll off=true
+    for (int v12 = 0; v12 < 64; v12 += 1) {	// L14
+      #pragma HLS unroll off=true
+      ap_int<32> v13 = v2[v12];	// L15
+      ap_int<32> v14 = v0[v11][v12];	// L16
+      ap_int<32> v15 = v3[v11];	// L17
+      ap_int<32> v16 = v14 * v15;	// L18
+      ap_int<32> v17 = v13 + v16;	// L19
+      v2[v12] = v17;	// L20
+    }
+  }
+}
+
+/// This is top function.
+void top(
+  ap_int<32> v18[64][64],
+  ap_int<32> v19[64],
+  ap_int<32> v20[64],
+  ap_int<32> v21[64]
+) {	// L25
+  #pragma HLS interface s_axilite port=return bundle=ctrl
+  #pragma HLS resource variable=v18 core=ram_t2p_bram
+
+  #pragma HLS resource variable=v19 core=ram_t2p_bram
+
+  #pragma HLS resource variable=v20 core=ram_t2p_bram
+
+  #pragma HLS resource variable=v21 core=ram_t2p_bram
+
+  kernel_atax(v18, v19, v20, v21);	// L26
+}
+

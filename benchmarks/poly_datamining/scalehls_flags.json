@@ -1,0 +1,10 @@
+{
+  "no_arch_split": false,
+  "propagate_shared_partitioning": false,
+  "config": {
+    "max_loop_parallel": 8,
+    "max_expl_parallel": 64,
+    "max_init_parallel": 16
+  },
+  "roll_all": true
+}

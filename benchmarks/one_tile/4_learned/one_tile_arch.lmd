@@ -1,0 +1,15 @@
+lib l13 =
+  λx1 x2 x3 x4 x5 x6 x7 -> For:x7 (x6=0..8; 1) { (x5[x4] <- (x5[x4] + (x3[x4][(x2 + x6)] * x1[(x2 + x6)][x4]))) }
+in
+  lib l0 =
+    λx2 x3 x4 -> [For:loop-0_p0 (%arg3_f_0_p0=0..8; 1) { (For:loop-1_p0 (%arg4_f_0_p0=0..24; 8) { (l13 x2 %arg4_f_0_p0 x3 %arg3_f_0_p0 x4 i_tile_8_18 inner_tiled_loop_8_18) }) },
+      Return()]
+  in
+    lib l2 =
+      λx3 x4 x5 -> [For:loop-1_p1 (%arg4_f_0_p1=0..15; 1) { (l13 x3 0 x4 %arg4_f_0_p1 x5 %arg3_f_0_p1 loop-0_p1) },
+        Return()]
+    in
+      [λx3 x4 x5 -> [l0 x5 x4 x3,
+          Return()],
+        λx3 x4 x5 -> [l2 x5 x4 x3,
+          Return()]]

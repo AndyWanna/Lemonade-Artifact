@@ -1,0 +1,415 @@
+
+
+================================================================
+== Synthesis Summary Report of 'top'
+================================================================
++ General Information: 
+    * Date:           Sat Dec 26 11:56:18 2026
+    * Version:        2024.1.2 (Build 5096458 on Sep  5 2024)
+    * Project:        project_1
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu9eg-ffvb1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+-----------+------------+-----+
+    |               Modules               | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |      |          |           |            |     |
+    |               & Loops               | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined| BRAM |    DSP   |     FF    |     LUT    | URAM|
+    +-------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+-----------+------------+-----+
+    |+ top                                |     -|  0.97|     7323|  7.323e+04|         -|     7324|     -|        no|     -|  12 (~0%)|  784 (~0%)|  1695 (~0%)|    -|
+    | + top_Pipeline_VITIS_LOOP_123_1     |     -|  1.76|       18|    180.000|         -|       18|     -|        no|     -|   3 (~0%)|   40 (~0%)|   131 (~0%)|    -|
+    |  o VITIS_LOOP_123_1                 |     -|  7.30|       16|    160.000|         2|        1|    16|       yes|     -|         -|          -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_151_2     |     -|  4.83|      259|  2.590e+03|         -|      259|     -|        no|     -|         -|   37 (~0%)|    92 (~0%)|    -|
+    |  o VITIS_LOOP_151_2                 |    II|  7.30|      257|  2.570e+03|         4|        2|   128|       yes|     -|         -|          -|           -|    -|
+    | o VITIS_LOOP_148_1                  |     -|  7.30|     7040|  7.040e+04|        55|        -|   128|        no|     -|         -|          -|           -|    -|
+    |  + fn_43                            |     -|  0.97|       53|    530.000|         -|       53|     -|        no|     -|   9 (~0%)|  574 (~0%)|   606 (~0%)|    -|
+    |   + fn_43_Pipeline_VITIS_LOOP_55_1  |     -|  0.97|       50|    500.000|         -|       50|     -|        no|     -|   9 (~0%)|  523 (~0%)|   566 (~0%)|    -|
+    |    o VITIS_LOOP_55_1                |     -|  7.30|       48|    480.000|         4|        3|    16|       yes|     -|         -|          -|           -|    -|
+    +-------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+-----------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_ctrl | 32         | 5             | 16     | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_ctrl | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_ctrl | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_ctrl | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_ctrl | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_ctrl | v45      | 0x10   | 32    | W      | Data signal of v45               |                                                                      |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AP_MEMORY
++----------------+-----------+----------+
+| Port           | Direction | Bitwidth |
++----------------+-----------+----------+
+| v37_address0   | out       | 4        |
+| v37_q0         | in        | 32       |
+| v38_address0   | out       | 4        |
+| v38_q0         | in        | 32       |
+| v41_0_address0 | out       | 4        |
+| v41_0_q0       | in        | 32       |
+| v41_1_address0 | out       | 4        |
+| v41_1_q0       | in        | 32       |
+| v41_2_address0 | out       | 4        |
+| v41_2_q0       | in        | 32       |
+| v41_3_address0 | out       | 4        |
+| v41_3_q0       | in        | 32       |
+| v41_4_address0 | out       | 4        |
+| v41_4_q0       | in        | 32       |
+| v41_5_address0 | out       | 4        |
+| v41_5_q0       | in        | 32       |
+| v41_6_address0 | out       | 4        |
+| v41_6_q0       | in        | 32       |
+| v41_7_address0 | out       | 4        |
+| v41_7_q0       | in        | 32       |
+| v42_0_address0 | out       | 11       |
+| v42_0_q0       | in        | 32       |
+| v42_1_address0 | out       | 11       |
+| v42_1_q0       | in        | 32       |
+| v42_2_address0 | out       | 11       |
+| v42_2_q0       | in        | 32       |
+| v42_3_address0 | out       | 11       |
+| v42_3_q0       | in        | 32       |
+| v42_4_address0 | out       | 11       |
+| v42_4_q0       | in        | 32       |
+| v42_5_address0 | out       | 11       |
+| v42_5_q0       | in        | 32       |
+| v42_6_address0 | out       | 11       |
+| v42_6_q0       | in        | 32       |
+| v42_7_address0 | out       | 11       |
+| v42_7_q0       | in        | 32       |
+| v43_address0   | out       | 7        |
+| v43_address1   | out       | 7        |
+| v43_d0         | out       | 32       |
+| v43_q0         | in        | 32       |
+| v43_q1         | in        | 32       |
+| v44_address0   | out       | 7        |
+| v44_d0         | out       | 32       |
+| v46_0_address0 | out       | 4        |
+| v46_0_q0       | in        | 32       |
+| v46_1_address0 | out       | 4        |
+| v46_1_q0       | in        | 32       |
+| v46_2_address0 | out       | 4        |
+| v46_2_q0       | in        | 32       |
+| v46_3_address0 | out       | 4        |
+| v46_3_q0       | in        | 32       |
+| v46_4_address0 | out       | 4        |
+| v46_4_q0       | in        | 32       |
+| v46_5_address0 | out       | 4        |
+| v46_5_q0       | in        | 32       |
+| v46_6_address0 | out       | 4        |
+| v46_6_q0       | in        | 32       |
+| v46_7_address0 | out       | 4        |
+| v46_7_q0       | in        | 32       |
+| v47_0_address0 | out       | 11       |
+| v47_0_q0       | in        | 32       |
+| v47_1_address0 | out       | 11       |
+| v47_1_q0       | in        | 32       |
+| v47_2_address0 | out       | 11       |
+| v47_2_q0       | in        | 32       |
+| v47_3_address0 | out       | 11       |
+| v47_3_q0       | in        | 32       |
+| v47_4_address0 | out       | 11       |
+| v47_4_q0       | in        | 32       |
+| v47_5_address0 | out       | 11       |
+| v47_5_q0       | in        | 32       |
+| v47_6_address0 | out       | 11       |
+| v47_6_q0       | in        | 32       |
+| v47_7_address0 | out       | 11       |
+| v47_7_q0       | in        | 32       |
+| v48_address0   | out       | 7        |
+| v48_d0         | out       | 32       |
+| v48_q0         | in        | 32       |
++----------------+-----------+----------+
+
+* Other Ports
++------+---------+-----------+----------+
+| Port | Mode    | Direction | Bitwidth |
++------+---------+-----------+----------+
+| v39  | ap_none | in        | 32       |
+| v40  | ap_vld  | out       | 32       |
+| v49  | ap_vld  | out       | 32       |
++------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-------------+
+| Argument | Direction | Datatype    |
++----------+-----------+-------------+
+| v37      | in        | ap_int<32>* |
+| v38      | in        | ap_int<32>* |
+| v39      | in        | ap_int<32>* |
+| v40      | out       | ap_int<32>* |
+| v41      | in        | ap_int<32>* |
+| v42      | in        | ap_int<32>* |
+| v43      | inout     | ap_int<32>* |
+| v44      | out       | ap_int<32>* |
+| v45      | in        | ap_int<32>  |
+| v46      | in        | ap_int<32>* |
+| v47      | in        | ap_int<32>* |
+| v48      | inout     | ap_int<32>* |
+| v49      | out       | ap_int<32>* |
++----------+-----------+-------------+
+
+* SW-to-HW Mapping
++----------+----------------+----------+----------+-------------------------------+
+| Argument | HW Interface   | HW Type  | HW Usage | HW Info                       |
++----------+----------------+----------+----------+-------------------------------+
+| v37      | v37_address0   | port     | offset   |                               |
+| v37      | v37_ce0        | port     |          |                               |
+| v37      | v37_q0         | port     |          |                               |
+| v38      | v38_address0   | port     | offset   |                               |
+| v38      | v38_ce0        | port     |          |                               |
+| v38      | v38_q0         | port     |          |                               |
+| v39      | v39            | port     |          |                               |
+| v40      | v40            | port     |          |                               |
+| v40      | v40_ap_vld     | port     |          |                               |
+| v41      | v41_0_address0 | port     | offset   |                               |
+| v41      | v41_0_ce0      | port     |          |                               |
+| v41      | v41_0_q0       | port     |          |                               |
+| v41      | v41_1_address0 | port     | offset   |                               |
+| v41      | v41_1_ce0      | port     |          |                               |
+| v41      | v41_1_q0       | port     |          |                               |
+| v41      | v41_2_address0 | port     | offset   |                               |
+| v41      | v41_2_ce0      | port     |          |                               |
+| v41      | v41_2_q0       | port     |          |                               |
+| v41      | v41_3_address0 | port     | offset   |                               |
+| v41      | v41_3_ce0      | port     |          |                               |
+| v41      | v41_3_q0       | port     |          |                               |
+| v41      | v41_4_address0 | port     | offset   |                               |
+| v41      | v41_4_ce0      | port     |          |                               |
+| v41      | v41_4_q0       | port     |          |                               |
+| v41      | v41_5_address0 | port     | offset   |                               |
+| v41      | v41_5_ce0      | port     |          |                               |
+| v41      | v41_5_q0       | port     |          |                               |
+| v41      | v41_6_address0 | port     | offset   |                               |
+| v41      | v41_6_ce0      | port     |          |                               |
+| v41      | v41_6_q0       | port     |          |                               |
+| v41      | v41_7_address0 | port     | offset   |                               |
+| v41      | v41_7_ce0      | port     |          |                               |
+| v41      | v41_7_q0       | port     |          |                               |
+| v42      | v42_0_address0 | port     | offset   |                               |
+| v42      | v42_0_ce0      | port     |          |                               |
+| v42      | v42_0_q0       | port     |          |                               |
+| v42      | v42_1_address0 | port     | offset   |                               |
+| v42      | v42_1_ce0      | port     |          |                               |
+| v42      | v42_1_q0       | port     |          |                               |
+| v42      | v42_2_address0 | port     | offset   |                               |
+| v42      | v42_2_ce0      | port     |          |                               |
+| v42      | v42_2_q0       | port     |          |                               |
+| v42      | v42_3_address0 | port     | offset   |                               |
+| v42      | v42_3_ce0      | port     |          |                               |
+| v42      | v42_3_q0       | port     |          |                               |
+| v42      | v42_4_address0 | port     | offset   |                               |
+| v42      | v42_4_ce0      | port     |          |                               |
+| v42      | v42_4_q0       | port     |          |                               |
+| v42      | v42_5_address0 | port     | offset   |                               |
+| v42      | v42_5_ce0      | port     |          |                               |
+| v42      | v42_5_q0       | port     |          |                               |
+| v42      | v42_6_address0 | port     | offset   |                               |
+| v42      | v42_6_ce0      | port     |          |                               |
+| v42      | v42_6_q0       | port     |          |                               |
+| v42      | v42_7_address0 | port     | offset   |                               |
+| v42      | v42_7_ce0      | port     |          |                               |
+| v42      | v42_7_q0       | port     |          |                               |
+| v43      | v43_address0   | port     | offset   |                               |
+| v43      | v43_ce0        | port     |          |                               |
+| v43      | v43_we0        | port     |          |                               |
+| v43      | v43_d0         | port     |          |                               |
+| v43      | v43_q0         | port     |          |                               |
+| v43      | v43_address1   | port     | offset   |                               |
+| v43      | v43_ce1        | port     |          |                               |
+| v43      | v43_q1         | port     |          |                               |
+| v44      | v44_address0   | port     | offset   |                               |
+| v44      | v44_ce0        | port     |          |                               |
+| v44      | v44_we0        | port     |          |                               |
+| v44      | v44_d0         | port     |          |                               |
+| v45      | s_axi_ctrl     | register |          | name=v45 offset=0x10 range=32 |
+| v46      | v46_0_address0 | port     | offset   |                               |
+| v46      | v46_0_ce0      | port     |          |                               |
+| v46      | v46_0_q0       | port     |          |                               |
+| v46      | v46_1_address0 | port     | offset   |                               |
+| v46      | v46_1_ce0      | port     |          |                               |
+| v46      | v46_1_q0       | port     |          |                               |
+| v46      | v46_2_address0 | port     | offset   |                               |
+| v46      | v46_2_ce0      | port     |          |                               |
+| v46      | v46_2_q0       | port     |          |                               |
+| v46      | v46_3_address0 | port     | offset   |                               |
+| v46      | v46_3_ce0      | port     |          |                               |
+| v46      | v46_3_q0       | port     |          |                               |
+| v46      | v46_4_address0 | port     | offset   |                               |
+| v46      | v46_4_ce0      | port     |          |                               |
+| v46      | v46_4_q0       | port     |          |                               |
+| v46      | v46_5_address0 | port     | offset   |                               |
+| v46      | v46_5_ce0      | port     |          |                               |
+| v46      | v46_5_q0       | port     |          |                               |
+| v46      | v46_6_address0 | port     | offset   |                               |
+| v46      | v46_6_ce0      | port     |          |                               |
+| v46      | v46_6_q0       | port     |          |                               |
+| v46      | v46_7_address0 | port     | offset   |                               |
+| v46      | v46_7_ce0      | port     |          |                               |
+| v46      | v46_7_q0       | port     |          |                               |
+| v47      | v47_0_address0 | port     | offset   |                               |
+| v47      | v47_0_ce0      | port     |          |                               |
+| v47      | v47_0_q0       | port     |          |                               |
+| v47      | v47_1_address0 | port     | offset   |                               |
+| v47      | v47_1_ce0      | port     |          |                               |
+| v47      | v47_1_q0       | port     |          |                               |
+| v47      | v47_2_address0 | port     | offset   |                               |
+| v47      | v47_2_ce0      | port     |          |                               |
+| v47      | v47_2_q0       | port     |          |                               |
+| v47      | v47_3_address0 | port     | offset   |                               |
+| v47      | v47_3_ce0      | port     |          |                               |
+| v47      | v47_3_q0       | port     |          |                               |
+| v47      | v47_4_address0 | port     | offset   |                               |
+| v47      | v47_4_ce0      | port     |          |                               |
+| v47      | v47_4_q0       | port     |          |                               |
+| v47      | v47_5_address0 | port     | offset   |                               |
+| v47      | v47_5_ce0      | port     |          |                               |
+| v47      | v47_5_q0       | port     |          |                               |
+| v47      | v47_6_address0 | port     | offset   |                               |
+| v47      | v47_6_ce0      | port     |          |                               |
+| v47      | v47_6_q0       | port     |          |                               |
+| v47      | v47_7_address0 | port     | offset   |                               |
+| v47      | v47_7_ce0      | port     |          |                               |
+| v47      | v47_7_q0       | port     |          |                               |
+| v48      | v48_address0   | port     | offset   |                               |
+| v48      | v48_ce0        | port     |          |                               |
+| v48      | v48_we0        | port     |          |                               |
+| v48      | v48_d0         | port     |          |                               |
+| v48      | v48_q0         | port     |          |                               |
+| v49      | v49            | port     |          |                               |
+| v49      | v49_ap_vld     | port     |          |                               |
++----------+----------------+----------+----------+-------------------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------------+-----+--------+------------+-------+--------+---------+
+| Name                               | DSP | Pragma | Variable   | Op    | Impl   | Latency |
++------------------------------------+-----+--------+------------+-------+--------+---------+
+| + top                              | 12  |        |            |       |        |         |
+|   icmp_ln148_fu_280_p2             |     |        | icmp_ln148 | seteq | auto   | 0       |
+|   v31_2_fu_286_p2                  |     |        | v31_2      | add   | fabric | 0       |
+|   v33_fu_302_p2                    |     |        | v33        | seteq | auto   | 0       |
+|  + top_Pipeline_VITIS_LOOP_123_1   | 3   |        |            |       |        |         |
+|    icmp_ln123_fu_108_p2            |     |        | icmp_ln123 | seteq | auto   | 0       |
+|    add_ln123_fu_114_p2             |     |        | add_ln123  | add   | fabric | 0       |
+|    mul_32s_32s_32_1_1_U1           | 3   |        | v24        | mul   | auto   | 0       |
+|    v25_fu_134_p2                   |     |        | v25        | add   | fabric | 0       |
+|  + fn_43                           | 9   |        |            |       |        |         |
+|   + fn_43_Pipeline_VITIS_LOOP_55_1 | 9   |        |            |       |        |         |
+|     icmp_ln55_fu_346_p2            |     |        | icmp_ln55  | seteq | auto   | 0       |
+|     add_ln55_fu_352_p2             |     |        | add_ln55   | add   | fabric | 0       |
+|     add_ln58_fu_374_p2             |     |        | add_ln58   | add   | fabric | 0       |
+|     mul_32s_32s_32_1_1_U7          | 3   |        | mul_ln89   | mul   | auto   | 0       |
+|     mul_32s_32s_32_1_1_U8          | 3   |        | mul_ln89_1 | mul   | auto   | 0       |
+|     mul_32s_32s_32_1_1_U9          | 3   |        | mul_ln89_2 | mul   | auto   | 0       |
+|     mul_32s_32s_32_1_1_U7          | 3   |        | mul_ln89_3 | mul   | auto   | 0       |
+|     mul_32s_32s_32_1_1_U8          | 3   |        | mul_ln89_4 | mul   | auto   | 0       |
+|     mul_32s_32s_32_1_1_U9          | 3   |        | mul_ln89_5 | mul   | auto   | 0       |
+|     mul_32s_32s_32_1_1_U7          | 3   |        | mul_ln89_6 | mul   | auto   | 0       |
+|     mul_32s_32s_32_1_1_U8          | 3   |        | mul_ln89_7 | mul   | auto   | 0       |
+|     add_ln89_1_fu_410_p2           |     |        | add_ln89_1 | add   | fabric | 0       |
+|     add_ln89_4_fu_397_p2           |     |        | add_ln89_4 | add   | fabric | 0       |
+|  + top_Pipeline_VITIS_LOOP_151_2   | 0   |        |            |       |        |         |
+|    icmp_ln151_fu_92_p2             |     |        | icmp_ln151 | seteq | auto   | 0       |
+|    add_ln151_fu_98_p2              |     |        | add_ln151  | add   | fabric | 0       |
++------------------------------------+-----+--------+------------+-------+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name           | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                |           |           |      |      |        |          |      |         | Banks            |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + top          |           |           | 0    | 0    |        |          |      |         |                  |
+|   ctrl_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++------------+--------------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| Type       | Options                              | Location                   | Messages                                                                                                                         |
++------------+--------------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| resource   | variable=v0 core=ram_t2p_bram        | top.cpp:48 in fn_43, v0    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v1 core=ram_t2p_bram        | top.cpp:51 in fn_43, v1    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v3 core=ram_t2p_bram        | top.cpp:53 in fn_43, v3    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v10 core=ram_t2p_bram       | top.cpp:100 in fn_1, v10   | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v11 core=ram_t2p_bram       | top.cpp:102 in fn_1, v11   | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v12 core=ram_t2p_bram       | top.cpp:104 in fn_1, v12   | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v15 core=ram_t2p_bram       | top.cpp:117 in top_p0, v15 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v16 core=ram_t2p_bram       | top.cpp:119 in top_p0, v16 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v26 core=ram_t2p_bram       | top.cpp:140 in top_p1, v26 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v27 core=ram_t2p_bram       | top.cpp:142 in top_p1, v27 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v28 core=ram_t2p_bram       | top.cpp:144 in top_p1, v28 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v29 core=ram_t2p_bram       | top.cpp:146 in top_p1, v29 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| allocation | function instances = fn_43 limit = 1 | top.cpp:181 in top         | Ignoring ALLOCATION pragma, because the corresponding call is removed                                                            |
+| resource   | variable=v37 core=ram_t2p_bram       | top.cpp:184 in top, v37    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v38 core=ram_t2p_bram       | top.cpp:186 in top, v38    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v41 core=ram_t2p_bram       | top.cpp:188 in top, v41    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v42 core=ram_t2p_bram       | top.cpp:190 in top, v42    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v43 core=ram_t2p_bram       | top.cpp:192 in top, v43    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v44 core=ram_t2p_bram       | top.cpp:194 in top, v44    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v46 core=ram_t2p_bram       | top.cpp:196 in top, v46    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v47 core=ram_t2p_bram       | top.cpp:198 in top, v47    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v48 core=ram_t2p_bram       | top.cpp:200 in top, v48    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
++------------+--------------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+-----------------------------------+-----------------------------+
+| Type            | Options                           | Location                    |
++-----------------+-----------------------------------+-----------------------------+
+| inline          | off                               | top.cpp:44 in fn_43         |
+| interface       | s_axilite port=return bundle=ctrl | top.cpp:45 in fn_43, return |
+| interface       | s_axilite port=v2 bundle=ctrl     | top.cpp:46 in fn_43, v2     |
+| array_partition | variable=v0 cyclic factor=8 dim=2 | top.cpp:47 in fn_43, v0     |
+| array_partition | variable=v1 cyclic factor=8 dim=1 | top.cpp:50 in fn_43, v1     |
+| pipeline        | II=3                              | top.cpp:56 in fn_43         |
+| interface       | s_axilite port=return bundle=ctrl | top.cpp:182 in top, return  |
+| interface       | s_axilite port=v45 bundle=ctrl    | top.cpp:183 in top, v45     |
++-----------------+-----------------------------------+-----------------------------+
+
+

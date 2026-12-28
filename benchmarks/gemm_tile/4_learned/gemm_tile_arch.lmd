@@ -1,0 +1,21 @@
+lib l119 =
+  λx1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 -> For:x12 (x11=0..64; 1) { (For:x10 (x9=0..32; 1) { (For:x8 (x7=0..32; 1) { (x6[(x5 + x9)][(x4 + x11)] <- (x6[(x5 + x9)][(x4 + x11)] + (x3[(x5 + x9)][(x2 + x7)] * x1[(x2 + x7)][(x4 + x11)]))) }) }) }
+in
+  lib l0 =
+    λx2 x3 x4 -> [For:loop-1_p0 (%arg4_f_0_p0=0..192; 64) { (For:loop-0_p0 (%arg3_f_0_p0=0..96; 32) { (For:loop-2_p0 (%arg5_f_0_p0=0..128; 32) { (l119 x2 %arg5_f_0_p0 x3 %arg4_f_0_p0 %arg3_f_0_p0 x4 i_tile_32_21 inner_tiled_loop_32_21 i_tile_32_25 inner_tiled_loop_32_25 i_tile_64_216 inner_tiled_loop_64_216) }) }) },
+      Return()]
+  in
+    lib l2 =
+      λx3 x4 x5 -> [For:loop-1_p1 (%arg4_f_0_p1=0..256; 64) { (For:loop-0_p1 (%arg3_f_0_p1=0..128; 32) { (For:loop-2_p1 (%arg5_f_0_p1=0..96; 32) { (l119 x3 %arg5_f_0_p1 x4 %arg4_f_0_p1 %arg3_f_0_p1 x5 i_tile_32_60 inner_tiled_loop_32_60 i_tile_32_64 inner_tiled_loop_32_64 i_tile_64_131 inner_tiled_loop_64_131) }) }) },
+        Return()]
+    in
+      lib l4 =
+        λx4 x5 x6 -> [For:loop-1_p2 (%arg4_f_0_p2=0..128; 64) { (For:loop-0_p2 (%arg3_f_0_p2=0..256; 32) { (For:loop-2_p2 (%arg5_f_0_p2=0..192; 32) { (l119 x4 %arg5_f_0_p2 x5 %arg4_f_0_p2 %arg3_f_0_p2 x6 i_tile_32_97 inner_tiled_loop_32_97 i_tile_32_101 inner_tiled_loop_32_101 i_tile_64_174 inner_tiled_loop_64_174) }) }) },
+          Return()]
+      in
+        [λx4 x5 x6 -> [l0 x6 x5 x4,
+            Return()],
+          λx4 x5 x6 -> [l2 x6 x5 x4,
+            Return()],
+          λx4 x5 x6 -> [l4 x6 x5 x4,
+            Return()]]

@@ -1,0 +1,19 @@
+lib l21 =
+  λx1 x2 x3 x4 x5 x6 -> x6[0] <- (x6[0] + (x5 * (x4[x3] * x2[x1])))
+in
+  lib l0 =
+    λx2 x3 x4 -> [For:loop-0_p0 (%arg3_f_0_p0=0..16; 1) { (For:loop-1_p0 (%arg4_f_0_p0=0..16; 1) { (l21 %arg4_f_0_p0 x2 %arg3_f_0_p0 x2 (x3[%arg3_f_0_p0][%arg4_f_0_p0]) x4) }) },
+      Return()]
+  in
+    lib l1 =
+      λx3 x4 x5 -> [For:loop-2_p0 (%arg3_f_1_p0=0..128; 1) { (l21 %arg3_f_1_p0 x3 %arg3_f_1_p0 x4 %arg3_f_1_p0 x5) },
+        Return()]
+    in
+      lib l2 =
+        λx4 x5 x6 -> [For:loop-3_p0 (%arg3_f_2_p0=0..128; 1) { (l21 %arg3_f_2_p0 x4 %arg3_f_2_p0 x5 %arg3_f_2_p0 x6) },
+          Return()]
+      in
+        [λx4 x5 x6 x7 x8 x9 x10 x11 x12 -> [l0 x12 x11 x10,
+            l1 x9 x8 x7,
+            l2 x6 x5 x4,
+            Return()]]

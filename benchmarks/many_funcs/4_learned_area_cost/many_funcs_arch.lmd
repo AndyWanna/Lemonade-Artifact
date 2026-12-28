@@ -1,0 +1,40 @@
+lib l29 =
+  λx1 x2 x3 x4 x5 -> x5[x4] <- (x5[x4] + (x3[x4][x2] * x1[x2]))
+in
+  lib l0 =
+    λx2 x3 x4 -> [For:loop-0_p0 (%arg3_f_0_p0=0..24; 1) { (For:loop-1_p0 (%arg4_f_0_p0=0..8; 1) { (l29 x2 %arg4_f_0_p0 x3 %arg3_f_0_p0 x4) }) },
+      Return()]
+  in
+    lib l1 =
+      λx3 x4 x5 -> [For:loop-2_p0 (%arg3_f_1_p0=0..16; 1) { (For:loop-3_p0 (%arg4_f_1_p0=0..16; 1) { (l29 x3 %arg4_f_1_p0 x4 %arg3_f_1_p0 x5) }) },
+        Return()]
+    in
+      lib l2 =
+        λx4 -> [For:loop-4_p0 (%arg1_f_2_p0=0..8; 1) { (x4[%arg1_f_2_p0] <- (%arg1_f_2_p0 * %arg1_f_2_p0)) },
+          Return()]
+      in
+        lib l3 =
+          λx5 x6 -> [For:loop-5_p0 (%arg2_f_3_p0=0..8; 1) { (x6[0] <- (x6[0] + x5[%arg2_f_3_p0])) },
+            Return()]
+        in
+          lib l4 =
+            λx6 x7 -> [For:loop-6_p0 (%arg2_f_4_p0=0..8; 1) { (x7[%arg2_f_4_p0] <- (x6[%arg2_f_4_p0])) },
+              Return()]
+          in
+            lib l5 =
+              λx7 -> [0,
+                For:loop-7_p0 (%arg1_f_5_p0=0..8; 1) { (x7[%arg1_f_5_p0] <- 0) },
+                Return()]
+            in
+              lib l6 =
+                λx8 x9 -> [For:loop-8_p0 (%arg2_f_6_p0=0..8; 1) { (x9[0] <- (x9[0] + x8[%arg2_f_6_p0])) },
+                  Return()]
+              in
+                [λx8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 -> [l0 x21 x20 x19,
+                    l1 x18 x17 x16,
+                    l2 x15,
+                    l3 x14 x13,
+                    l4 x12 x11,
+                    l5 x10,
+                    l6 x9 x8,
+                    Return()]]

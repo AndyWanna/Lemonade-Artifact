@@ -1,0 +1,28 @@
+lib l1 =
+  λx1 -> [x1 + 1,
+    Return()]
+in
+  lib l138 =
+    λx2 x3 x4 x5 x6 x7 x8 -> For:x8 (x7=0..48; 1) { (For:x6 (x5=0..48; 1) { ([If ((x5 == 0)) { (x4[x7] <- 0) },
+      x4[x7] <- (x4[x7] + x3[x5][x7]),
+      x4[x7] / x2,
+      If (((( - x5) + 47) == 0)) { (x4[x7] <- (x4[x7] / x2)) }]) }) }
+  in
+    [λx2 x3 x4 x5 x6 -> [0,
+        l138 x6 x5 x3 %arg6_top_p0 loop-1_p0 %arg5_top_p0 loop-0_p0,
+        For:loop-2_p0 (%arg5_top_p0=0..48; 1) { ([x2[%arg5_top_p0] <- 0,
+          For:loop-3_p0 (%arg6_top_p0=0..48; 1) { (x2[%arg5_top_p0] <- (x2[%arg5_top_p0] + ((x5[%arg6_top_p0][%arg5_top_p0] - x3[%arg5_top_p0]) * (x5[%arg6_top_p0][%arg5_top_p0] - x3[%arg5_top_p0])))) },
+          x2[%arg5_top_p0] <- (x2[%arg5_top_p0] / x6),
+          x2[%arg5_top_p0] <- l1 (x2[%arg5_top_p0]),
+          If ((x2[%arg5_top_p0] <=s 0)) { (x2[%arg5_top_p0] <- 1) }]) },
+        For:loop-4_p0 (%arg5_top_p0=0..48; 1) { (For:loop-5_p0 (%arg6_top_p0=0..48; 1) { (x5[%arg5_top_p0][%arg6_top_p0] <- ((x5[%arg5_top_p0][%arg6_top_p0] - x3[%arg6_top_p0]) / (Select(((l1 x6 * x2[%arg6_top_p0]) == 0), 1, (l1 x6 * x2[%arg6_top_p0]))))) }) },
+        x4[47][47] <- 1,
+        Return()],
+      λx2 x3 x4 x5 -> [0,
+        l138 x5 x4 x2 %arg5_top_p1 loop-1_p1 %arg4_top_p1 loop-0_p1,
+        For:loop-2_p1 (%arg4_top_p1=0..48; 1) { (For:loop-3_p1 (%arg5_top_p1=0..48; 1) { (x4[%arg4_top_p1][%arg5_top_p1] <- (x4[%arg4_top_p1][%arg5_top_p1] - x2[%arg5_top_p1])) }) },
+        For:loop-4_p1 (%arg4_top_p1=0..48; 1) { (For:loop-5_p1 (%arg5_top_p1=0..48; 1) { (For:loop-6_p1 (%arg6_top_p1=0..48; 1) { (If (((( - %arg4_top_p1) + %arg5_top_p1) >=s 0)) { ([If ((%arg6_top_p1 == 0)) { (x3[%arg4_top_p1][%arg5_top_p1] <- 0) },
+          x3[%arg4_top_p1][%arg5_top_p1] <- (x3[%arg4_top_p1][%arg5_top_p1] + (x4[%arg6_top_p1][%arg4_top_p1] * x4[%arg6_top_p1][%arg5_top_p1])),
+          x3[%arg4_top_p1][%arg5_top_p1],
+          If (((( - %arg6_top_p1) + 47) == 0)) { (x3[%arg5_top_p1][%arg4_top_p1] <- (x3[%arg4_top_p1][%arg5_top_p1])) }]) }) }) }) },
+        Return()]]

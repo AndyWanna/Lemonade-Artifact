@@ -1,0 +1,126 @@
+{
+  "funcs": [
+    {
+      "tag": "f_0_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@softmax_1",
+      "args": [
+        "memref<32x32xi32>",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_1_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@softmax_2",
+      "args": [
+        "memref<16x16xi32>",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_2_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@softmax_3",
+      "args": [
+        "memref<8x8xi32>",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_3_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@single_head_attn_1",
+      "args": [
+        "memref<32x32xi32>",
+        "memref<32x32xi32>",
+        "memref<32x8xi32>",
+        "memref<32x32xi32>",
+        "memref<32x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_4_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@single_head_attn_2",
+      "args": [
+        "memref<16x16xi32>",
+        "memref<16x16xi32>",
+        "memref<16x8xi32>",
+        "memref<16x16xi32>",
+        "memref<16x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_5_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@single_head_attn_3",
+      "args": [
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_6_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@relu_1",
+      "args": [
+        "memref<32x8xi32>",
+        "memref<32x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_7_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@relu_2",
+      "args": [
+        "memref<16x8xi32>",
+        "memref<16x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_8_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@relu_3",
+      "args": [
+        "memref<8x8xi32>",
+        "memref<8x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/encoder.mlir",
+      "name": "@top",
+      "args": [
+        "memref<32x32xi32>",
+        "memref<32x32xi32>",
+        "memref<32x8xi32>",
+        "memref<32x32xi32>",
+        "memref<32x8xi32>",
+        "memref<16x16xi32>",
+        "memref<16x16xi32>",
+        "memref<16x8xi32>",
+        "memref<16x16xi32>",
+        "memref<16x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>"
+      ],
+      "allocas": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+test,u_area,u_ci,area_fastest,area_smallest,ci_fastest,ci_smallest
+gemm_tile,0.01,0.98,noloop_clk5_delay,noloop_clk10_area,pipe_outer_clk2.5_neutral,rolled_clk10_area
+many_funcs,0.00,0.84,noloop_clk5_delay,noloop_clk5_neutral,pipe_outer_clk2.5_neutral,rolled_clk10_neutral
+specialized_func,0.31,0.99,noloop_clk5_delay,noloop_clk10_area,unroll_full_clk20_neutral,rolled_clk10_area

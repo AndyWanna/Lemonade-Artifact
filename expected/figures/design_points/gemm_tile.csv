@@ -1,0 +1,8 @@
+test,design,cost,label,LUT,DSP,FF,area,cycles
+gemm_tile,base,input,Input,1516,9,387,0.4551,6291459
+gemm_tile,area,area,Module,1571,9,303,0.4652,12582915
+gemm_tile,ci,ci,Module,1133,3,344,0.2662,11797303
+gemm_tile,ci_unroll2,ci,Unroll 2,1551,6,344,0.402,5899063
+gemm_tile,ci_unroll4,ci,Unroll 4,2508,12,853,0.6956,2950303
+gemm_tile,ci_unroll8,ci,Unroll 8,4088,24,1432,1.222,1475743
+gemm_tile,ci_unroll16,ci,Unroll 16,8898,48,1700,2.5756,738463

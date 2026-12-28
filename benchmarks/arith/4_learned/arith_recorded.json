@@ -1,0 +1,84 @@
+{
+  "funcs": [
+    {
+      "tag": "f_0_p0",
+      "source": "pre_opt_mlir/arith_1.mlir",
+      "name": "@_Z7arith_aPiS_iii",
+      "args": [
+        "memref<2xi32>",
+        "memref<2xi32>",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/arith_1.mlir",
+      "name": "@_Z3topPiS_iii",
+      "args": [
+        "memref<2xi32>",
+        "memref<2xi32>",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p1",
+      "source": "pre_opt_mlir/arith_2.mlir",
+      "name": "@_Z7arith_bPiiiii",
+      "args": [
+        "memref<1xi32>",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p1",
+      "source": "pre_opt_mlir/arith_2.mlir",
+      "name": "@_Z3topPiiiii",
+      "args": [
+        "memref<1xi32>",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p2",
+      "source": "pre_opt_mlir/arith_3.mlir",
+      "name": "@_Z7arith_cPiiiiii",
+      "args": [
+        "memref<1xi32>",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p2",
+      "source": "pre_opt_mlir/arith_3.mlir",
+      "name": "@_Z3topPiiiiii",
+      "args": [
+        "memref<1xi32>",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "allocas": []
+    }
+  ]
+}

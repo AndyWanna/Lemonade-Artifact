@@ -1,0 +1,1471 @@
+<profile>
+    <ReportVersion>
+        <Version>2024.1.2</Version>
+    </ReportVersion>
+    <UserAssignments>
+        <unit>ns</unit>
+        <ProductFamily>zynquplus</ProductFamily>
+        <Part>xczu9eg-ffvb1156-2-e</Part>
+        <TopModelName>top</TopModelName>
+        <TargetClockPeriod>10.00</TargetClockPeriod>
+        <ClockUncertainty>2.70</ClockUncertainty>
+        <FlowTarget>vivado</FlowTarget>
+    </UserAssignments>
+    <PerformanceEstimates>
+        <PipelineType>no</PipelineType>
+        <SummaryOfTimingAnalysis>
+            <unit>ns</unit>
+            <EstimatedClockPeriod>6.910</EstimatedClockPeriod>
+        </SummaryOfTimingAnalysis>
+        <SummaryOfOverallLatency>
+            <unit>clock cycles</unit>
+            <Best-caseLatency>8269</Best-caseLatency>
+            <Average-caseLatency>8269</Average-caseLatency>
+            <Worst-caseLatency>8269</Worst-caseLatency>
+            <Best-caseRealTimeLatency>82.690 us</Best-caseRealTimeLatency>
+            <Average-caseRealTimeLatency>82.690 us</Average-caseRealTimeLatency>
+            <Worst-caseRealTimeLatency>82.690 us</Worst-caseRealTimeLatency>
+            <Interval-min>8270</Interval-min>
+            <Interval-max>8270</Interval-max>
+        </SummaryOfOverallLatency>
+        <SummaryOfViolations>
+            <IssueType>-</IssueType>
+            <ViolationType>-</ViolationType>
+            <SourceLocation>top.cpp:96</SourceLocation>
+        </SummaryOfViolations>
+    </PerformanceEstimates>
+    <AreaEstimates>
+        <Resources>
+            <BRAM_18K>0</BRAM_18K>
+            <DSP>12</DSP>
+            <FF>430</FF>
+            <LUT>1047</LUT>
+            <URAM>0</URAM>
+        </Resources>
+        <AvailableResources>
+            <BRAM_18K>1824</BRAM_18K>
+            <DSP>2520</DSP>
+            <FF>548160</FF>
+            <LUT>274080</LUT>
+            <URAM>0</URAM>
+        </AvailableResources>
+    </AreaEstimates>
+    <InterfaceSummary>
+        <RtlPorts>
+            <name>s_axi_ctrl_AWVALID</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_AWREADY</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_AWADDR</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>5</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_WVALID</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_WREADY</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_WDATA</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_WSTRB</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>4</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_ARVALID</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_ARREADY</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_ARADDR</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>5</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_RVALID</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_RREADY</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_RDATA</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>32</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_RRESP</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>2</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_BVALID</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_BREADY</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>s_axi_ctrl_BRESP</name>
+            <Object>ctrl</Object>
+            <Type>scalar</Type>
+            <IOProtocol>s_axi</IOProtocol>
+            <Dir>out</Dir>
+            <Bits>2</Bits>
+            <Attribute>unknown</Attribute>
+            <CType>int</CType>
+            <HasCtrl>1</HasCtrl>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_clk</name>
+            <Object>top</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_rst_n</name>
+            <Object>top</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>interrupt</name>
+            <Object>top</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_hs</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>unknown</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v30_address0</name>
+            <Object>v30</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>12</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v30_ce0</name>
+            <Object>v30</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v30_q0</name>
+            <Object>v30</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v31_address0</name>
+            <Object>v31</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>12</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v31_ce0</name>
+            <Object>v31</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v31_q0</name>
+            <Object>v31</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v32_address0</name>
+            <Object>v32</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>6</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v32_ce0</name>
+            <Object>v32</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v32_q0</name>
+            <Object>v32</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v33_address0</name>
+            <Object>v33</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>6</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v33_ce0</name>
+            <Object>v33</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v33_we0</name>
+            <Object>v33</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v33_d0</name>
+            <Object>v33</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_address0</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>6</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_ce0</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_we0</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_d0</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_q0</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_address1</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>6</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_ce1</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v34_q1</name>
+            <Object>v34</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_address0</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>6</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_ce0</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_we0</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_d0</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_q0</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_address1</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>6</Bits>
+            <Attribute>address</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_ce1</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>v35_q1</name>
+            <Object>v35</Object>
+            <Type>array</Type>
+            <Scope/>
+            <IOProtocol>ap_memory</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>32</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+    </InterfaceSummary>
+    <RTLDesignHierarchy>
+        <TopModule MAX_DEPTH="3">
+            <ModuleName>top</ModuleName>
+            <InstancesList>
+                <Instance>
+                    <InstName>grp_top_Pipeline_VITIS_LOOP_60_1_VITIS_LOOP_62_2_fu_64</InstName>
+                    <ModuleName>top_Pipeline_VITIS_LOOP_60_1_VITIS_LOOP_62_2</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>64</ID>
+                    <BindInstances>icmp_ln60_fu_143_p2 add_ln60_1_fu_149_p2 add_ln60_fu_208_p2 icmp_ln62_fu_158_p2 select_ln60_fu_164_p3 select_ln60_1_fu_214_p3 first_iter_0_fu_172_p2 add_ln65_fu_241_p2 mul_32s_32s_32_1_1_U2 mul_32s_32s_32_1_1_U1 v15_fu_265_p2 add_ln62_fu_183_p2 icmp_ln62_1_fu_189_p2</BindInstances>
+                </Instance>
+                <Instance>
+                    <InstName>grp_top_Pipeline_VITIS_LOOP_73_3_VITIS_LOOP_75_4_fu_76</InstName>
+                    <ModuleName>top_Pipeline_VITIS_LOOP_73_3_VITIS_LOOP_75_4</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>76</ID>
+                    <BindInstances>icmp_ln73_fu_143_p2 add_ln73_1_fu_149_p2 add_ln73_fu_208_p2 icmp_ln75_fu_158_p2 select_ln73_fu_164_p3 select_ln73_1_fu_214_p3 first_iter_1_fu_172_p2 add_ln78_fu_241_p2 mul_32s_32s_32_1_1_U9 mul_32s_32s_32_1_1_U8 v23_fu_265_p2 add_ln75_fu_183_p2 icmp_ln75_1_fu_189_p2</BindInstances>
+                </Instance>
+                <Instance>
+                    <InstName>grp_top_Pipeline_VITIS_LOOP_86_5_fu_87</InstName>
+                    <ModuleName>top_Pipeline_VITIS_LOOP_86_5</ModuleName>
+                    <IsCompInst>true</IsCompInst>
+                    <ID>87</ID>
+                    <BindInstances>icmp_ln86_fu_87_p2 add_ln86_fu_93_p2 v27_fu_110_p2</BindInstances>
+                </Instance>
+            </InstancesList>
+            <BindInstances>ctrl_s_axi_U</BindInstances>
+        </TopModule>
+    </RTLDesignHierarchy>
+    <ModuleInformation>
+        <Module>
+            <Name>top_Pipeline_VITIS_LOOP_60_1_VITIS_LOOP_62_2</Name>
+            <Loops>
+                <VITIS_LOOP_60_1_VITIS_LOOP_62_2/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>6.910</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>4099</Best-caseLatency>
+                    <Average-caseLatency>4099</Average-caseLatency>
+                    <Worst-caseLatency>4099</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>40.990 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>40.990 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>40.990 us</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>4097</PipelineInitiationInterval>
+                    <PipelineType>loop auto-rewind (delay=0 clock cycles(s))</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_60_1_VITIS_LOOP_62_2>
+                        <Name>VITIS_LOOP_60_1_VITIS_LOOP_62_2</Name>
+                        <Slack>7.30</Slack>
+                        <TripCount>4096</TripCount>
+                        <Latency>4097</Latency>
+                        <AbsoluteTimeLatency>40.970 us</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>3</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                        <InstanceList/>
+                    </VITIS_LOOP_60_1_VITIS_LOOP_62_2>
+                </SummaryOfLoopLatency>
+                <SummaryOfViolations>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>top.cpp:62~top.cpp:121</SourceLocation>
+                    <SummaryOfLoopViolations>
+                        <VITIS_LOOP_60_1_VITIS_LOOP_62_2>
+                            <Name>VITIS_LOOP_60_1_VITIS_LOOP_62_2</Name>
+                            <IssueType>-</IssueType>
+                            <ViolationType>-</ViolationType>
+                            <SourceLocation>top.cpp:60~top.cpp:121</SourceLocation>
+                        </VITIS_LOOP_60_1_VITIS_LOOP_62_2>
+                    </SummaryOfLoopViolations>
+                </SummaryOfViolations>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <DSP>6</DSP>
+                    <AVAIL_DSP>2520</AVAIL_DSP>
+                    <UTIL_DSP>~0</UTIL_DSP>
+                    <FF>114</FF>
+                    <AVAIL_FF>548160</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>308</LUT>
+                    <AVAIL_LUT>274080</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>1824</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>0</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln60_fu_143_p2" SOURCE="top.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln60" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln60_1_fu_149_p2" SOURCE="top.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln60_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln60_fu_208_p2" SOURCE="top.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln60" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln62_fu_158_p2" SOURCE="top.cpp:62" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln62" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="select" PRAGMA="" RTLNAME="select_ln60_fu_164_p3" SOURCE="top.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln60" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="select" PRAGMA="" RTLNAME="select_ln60_1_fu_214_p3" SOURCE="top.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln60_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="seteq" PRAGMA="" RTLNAME="first_iter_0_fu_172_p2" SOURCE="top.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="first_iter_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln65_fu_241_p2" SOURCE="top.cpp:65" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln65" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U2" SOURCE="top.cpp:69" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln69" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U1" SOURCE="top.cpp:69" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln69_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="add" PRAGMA="" RTLNAME="v15_fu_265_p2" SOURCE="top.cpp:69" STORAGESUBTYPE="" URAM="0" VARIABLE="v15" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln62_fu_183_p2" SOURCE="top.cpp:62" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln62" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_60_1_VITIS_LOOP_62_2" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln62_1_fu_189_p2" SOURCE="top.cpp:62" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln62_1" VISIBLE="false"/>
+            </BindNodes>
+        </Module>
+        <Module>
+            <Name>top_Pipeline_VITIS_LOOP_73_3_VITIS_LOOP_75_4</Name>
+            <Loops>
+                <VITIS_LOOP_73_3_VITIS_LOOP_75_4/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>6.910</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>4099</Best-caseLatency>
+                    <Average-caseLatency>4099</Average-caseLatency>
+                    <Worst-caseLatency>4099</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>40.990 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>40.990 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>40.990 us</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>4097</PipelineInitiationInterval>
+                    <PipelineType>loop auto-rewind (delay=0 clock cycles(s))</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_73_3_VITIS_LOOP_75_4>
+                        <Name>VITIS_LOOP_73_3_VITIS_LOOP_75_4</Name>
+                        <Slack>7.30</Slack>
+                        <TripCount>4096</TripCount>
+                        <Latency>4097</Latency>
+                        <AbsoluteTimeLatency>40.970 us</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>3</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                        <InstanceList/>
+                    </VITIS_LOOP_73_3_VITIS_LOOP_75_4>
+                </SummaryOfLoopLatency>
+                <SummaryOfViolations>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>top.cpp:75~top.cpp:121</SourceLocation>
+                    <SummaryOfLoopViolations>
+                        <VITIS_LOOP_73_3_VITIS_LOOP_75_4>
+                            <Name>VITIS_LOOP_73_3_VITIS_LOOP_75_4</Name>
+                            <IssueType>-</IssueType>
+                            <ViolationType>-</ViolationType>
+                            <SourceLocation>top.cpp:73~top.cpp:121</SourceLocation>
+                        </VITIS_LOOP_73_3_VITIS_LOOP_75_4>
+                    </SummaryOfLoopViolations>
+                </SummaryOfViolations>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <DSP>6</DSP>
+                    <AVAIL_DSP>2520</AVAIL_DSP>
+                    <UTIL_DSP>~0</UTIL_DSP>
+                    <FF>114</FF>
+                    <AVAIL_FF>548160</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>308</LUT>
+                    <AVAIL_LUT>274080</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>1824</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>0</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln73_fu_143_p2" SOURCE="top.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln73" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln73_1_fu_149_p2" SOURCE="top.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln73_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln73_fu_208_p2" SOURCE="top.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln73" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln75_fu_158_p2" SOURCE="top.cpp:75" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln75" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="select" PRAGMA="" RTLNAME="select_ln73_fu_164_p3" SOURCE="top.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln73" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="select" PRAGMA="" RTLNAME="select_ln73_1_fu_214_p3" SOURCE="top.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln73_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="seteq" PRAGMA="" RTLNAME="first_iter_1_fu_172_p2" SOURCE="top.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="first_iter_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln78_fu_241_p2" SOURCE="top.cpp:78" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln78" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U9" SOURCE="top.cpp:82" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln82" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U8" SOURCE="top.cpp:82" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln82_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="add" PRAGMA="" RTLNAME="v23_fu_265_p2" SOURCE="top.cpp:82" STORAGESUBTYPE="" URAM="0" VARIABLE="v23" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln75_fu_183_p2" SOURCE="top.cpp:75" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln75" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_73_3_VITIS_LOOP_75_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln75_1_fu_189_p2" SOURCE="top.cpp:75" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln75_1" VISIBLE="false"/>
+            </BindNodes>
+        </Module>
+        <Module>
+            <Name>top_Pipeline_VITIS_LOOP_86_5</Name>
+            <Loops>
+                <VITIS_LOOP_86_5/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>3.490</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>66</Best-caseLatency>
+                    <Average-caseLatency>66</Average-caseLatency>
+                    <Worst-caseLatency>66</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>0.660 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>0.660 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>0.660 us</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>65</PipelineInitiationInterval>
+                    <PipelineType>loop auto-rewind (delay=0 clock cycles(s))</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_86_5>
+                        <Name>VITIS_LOOP_86_5</Name>
+                        <Slack>7.30</Slack>
+                        <TripCount>64</TripCount>
+                        <Latency>64</Latency>
+                        <AbsoluteTimeLatency>0.640 us</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>2</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                        <InstanceList/>
+                    </VITIS_LOOP_86_5>
+                </SummaryOfLoopLatency>
+                <SummaryOfViolations>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>top.cpp:86~top.cpp:121</SourceLocation>
+                    <SummaryOfLoopViolations>
+                        <VITIS_LOOP_86_5>
+                            <Name>VITIS_LOOP_86_5</Name>
+                            <IssueType>-</IssueType>
+                            <ViolationType>-</ViolationType>
+                            <SourceLocation>top.cpp:86~top.cpp:121</SourceLocation>
+                        </VITIS_LOOP_86_5>
+                    </SummaryOfLoopViolations>
+                </SummaryOfViolations>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <FF>17</FF>
+                    <AVAIL_FF>548160</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>106</LUT>
+                    <AVAIL_LUT>274080</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>1824</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>2520</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>0</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_86_5" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln86_fu_87_p2" SOURCE="top.cpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln86" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_86_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln86_fu_93_p2" SOURCE="top.cpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln86" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_86_5" OPTYPE="add" PRAGMA="" RTLNAME="v27_fu_110_p2" SOURCE="top.cpp:90" STORAGESUBTYPE="" URAM="0" VARIABLE="v27" VISIBLE="true"/>
+            </BindNodes>
+        </Module>
+        <Module>
+            <Name>top</Name>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>6.910</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>8269</Best-caseLatency>
+                    <Average-caseLatency>8269</Average-caseLatency>
+                    <Worst-caseLatency>8269</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>82.690 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>82.690 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>82.690 us</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>8270</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                </SummaryOfOverallLatency>
+                <SummaryOfViolations>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>top.cpp:96</SourceLocation>
+                </SummaryOfViolations>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>1824</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>12</DSP>
+                    <AVAIL_DSP>2520</AVAIL_DSP>
+                    <UTIL_DSP>~0</UTIL_DSP>
+                    <FF>430</FF>
+                    <AVAIL_FF>548160</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>1047</LUT>
+                    <AVAIL_LUT>274080</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>0</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="adapter" BRAM="0" BUNDLEDNAME="ctrl" DISPNAME="bind_adapter " DSP="0" ID="" IMPL="" LATENCY="" LOOP="" OPTYPE="" PRAGMA="" RTLNAME="ctrl_s_axi_U" SOURCE="" STORAGESIZE="" STORAGESUBTYPE="s_axilite" STORAGEUSAGE="interface" URAM="0" VARIABLE=""/>
+            </BindNodes>
+        </Module>
+    </ModuleInformation>
+    <FIFOInformation/>
+    <UserConfigCommands/>
+    <Args>
+        <Arg ArgName="v28" index="0" direction="in" srcType="ap_int&lt;32&gt;" srcSize="32">
+            <hwRefs>
+                <hwRef type="register" interface="s_axi_ctrl" name="v28" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="v29" index="1" direction="in" srcType="ap_int&lt;32&gt;" srcSize="32">
+            <hwRefs>
+                <hwRef type="register" interface="s_axi_ctrl" name="v29" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="v30" index="2" direction="in" srcType="ap_int&lt;32&gt;*" srcSize="32">
+            <hwRefs>
+                <hwRef type="port" interface="v30_address0" name="v30_address0" usage="address" direction="out"/>
+                <hwRef type="port" interface="v30_ce0" name="v30_ce0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v30_q0" name="v30_q0" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="v31" index="3" direction="in" srcType="ap_int&lt;32&gt;*" srcSize="32">
+            <hwRefs>
+                <hwRef type="port" interface="v31_address0" name="v31_address0" usage="address" direction="out"/>
+                <hwRef type="port" interface="v31_ce0" name="v31_ce0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v31_q0" name="v31_q0" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="v32" index="4" direction="in" srcType="ap_int&lt;32&gt;*" srcSize="32">
+            <hwRefs>
+                <hwRef type="port" interface="v32_address0" name="v32_address0" usage="address" direction="out"/>
+                <hwRef type="port" interface="v32_ce0" name="v32_ce0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v32_q0" name="v32_q0" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="v33" index="5" direction="out" srcType="ap_int&lt;32&gt;*" srcSize="32">
+            <hwRefs>
+                <hwRef type="port" interface="v33_address0" name="v33_address0" usage="address" direction="out"/>
+                <hwRef type="port" interface="v33_ce0" name="v33_ce0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v33_we0" name="v33_we0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v33_d0" name="v33_d0" usage="data" direction="out"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="v34" index="6" direction="inout" srcType="ap_int&lt;32&gt;*" srcSize="32">
+            <hwRefs>
+                <hwRef type="port" interface="v34_address0" name="v34_address0" usage="address" direction="out"/>
+                <hwRef type="port" interface="v34_ce0" name="v34_ce0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v34_we0" name="v34_we0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v34_d0" name="v34_d0" usage="data" direction="out"/>
+                <hwRef type="port" interface="v34_q0" name="v34_q0" usage="data" direction="in"/>
+                <hwRef type="port" interface="v34_address1" name="v34_address1" usage="address" direction="out"/>
+                <hwRef type="port" interface="v34_ce1" name="v34_ce1" usage="control" direction="out"/>
+                <hwRef type="port" interface="v34_q1" name="v34_q1" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="v35" index="7" direction="inout" srcType="ap_int&lt;32&gt;*" srcSize="32">
+            <hwRefs>
+                <hwRef type="port" interface="v35_address0" name="v35_address0" usage="address" direction="out"/>
+                <hwRef type="port" interface="v35_ce0" name="v35_ce0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v35_we0" name="v35_we0" usage="control" direction="out"/>
+                <hwRef type="port" interface="v35_d0" name="v35_d0" usage="data" direction="out"/>
+                <hwRef type="port" interface="v35_q0" name="v35_q0" usage="data" direction="in"/>
+                <hwRef type="port" interface="v35_address1" name="v35_address1" usage="address" direction="out"/>
+                <hwRef type="port" interface="v35_ce1" name="v35_ce1" usage="control" direction="out"/>
+                <hwRef type="port" interface="v35_q1" name="v35_q1" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+    </Args>
+    <Interfaces>
+        <Interface InterfaceName="s_axi_ctrl" type="axi4lite" busTypeName="aximm" mode="slave" dataWidth="32" addrWidth="5" portPrefix="s_axi_ctrl_" paramPrefix="C_S_AXI_CTRL_">
+            <ports>
+                <port>s_axi_ctrl_ARADDR</port>
+                <port>s_axi_ctrl_ARREADY</port>
+                <port>s_axi_ctrl_ARVALID</port>
+                <port>s_axi_ctrl_AWADDR</port>
+                <port>s_axi_ctrl_AWREADY</port>
+                <port>s_axi_ctrl_AWVALID</port>
+                <port>s_axi_ctrl_BREADY</port>
+                <port>s_axi_ctrl_BRESP</port>
+                <port>s_axi_ctrl_BVALID</port>
+                <port>s_axi_ctrl_RDATA</port>
+                <port>s_axi_ctrl_RREADY</port>
+                <port>s_axi_ctrl_RRESP</port>
+                <port>s_axi_ctrl_RVALID</port>
+                <port>s_axi_ctrl_WDATA</port>
+                <port>s_axi_ctrl_WREADY</port>
+                <port>s_axi_ctrl_WSTRB</port>
+                <port>s_axi_ctrl_WVALID</port>
+            </ports>
+            <registers>
+                <register offset="0x00" name="CTRL" access="RW" description="Control signals" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="AP_START" access="RW" description="Control signal Register for 'ap_start'."/>
+                        <field offset="1" width="1" name="AP_DONE" access="R" description="Control signal Register for 'ap_done'."/>
+                        <field offset="2" width="1" name="AP_IDLE" access="R" description="Control signal Register for 'ap_idle'."/>
+                        <field offset="3" width="1" name="AP_READY" access="R" description="Control signal Register for 'ap_ready'."/>
+                        <field offset="4" width="3" name="RESERVED_1" access="R" description="Reserved.  0s on read."/>
+                        <field offset="7" width="1" name="AUTO_RESTART" access="RW" description="Control signal Register for 'auto_restart'."/>
+                        <field offset="8" width="1" name="RESERVED_2" access="R" description="Reserved.  0s on read."/>
+                        <field offset="9" width="1" name="INTERRUPT" access="R" description="Control signal Register for 'interrupt'."/>
+                        <field offset="10" width="22" name="RESERVED_3" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x04" name="GIER" access="RW" description="Global Interrupt Enable Register" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="Enable" access="RW" description="Master enable for the device interrupt output to the system interrupt controller: 0 = Disabled, 1 = Enabled"/>
+                        <field offset="1" width="31" name="RESERVED" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x08" name="IP_IER" access="RW" description="IP Interrupt Enable Register" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="CHAN0_INT_EN" access="RW" description="Enable Channel 0 (ap_done) Interrupt.  0 = Disabled, 1 = Enabled."/>
+                        <field offset="1" width="1" name="CHAN1_INT_EN" access="RW" description="Enable Channel 1 (ap_ready) Interrupt.  0 = Disabled, 1 = Enabled."/>
+                        <field offset="2" width="30" name="RESERVED_0" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x0c" name="IP_ISR" access="RW" description="IP Interrupt Status Register" range="32">
+                    <fields>
+                        <field offset="0" width="1" name="CHAN0_INT_ST" access="RTOW" description="Channel 0 (ap_done) Interrupt Status. 0 = No Channel 0 interrupt, 1 = Channel 0 interrupt."/>
+                        <field offset="1" width="1" name="CHAN1_INT_ST" access="RTOW" description="Channel 1 (ap_ready) Interrupt Status. 0 = No Channel 1 interrupt, 1 = Channel 1 interrupt."/>
+                        <field offset="2" width="30" name="RESERVED_0" access="R" description="Reserved.  0s on read."/>
+                    </fields>
+                </register>
+                <register offset="0x10" name="v28" access="W" description="Data signal of v28" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="v28" access="W" description="Bit 31 to 0 of v28"/>
+                    </fields>
+                </register>
+                <register offset="0x18" name="v29" access="W" description="Data signal of v29" range="32">
+                    <fields>
+                        <field offset="0" width="32" name="v29" access="W" description="Bit 31 to 0 of v29"/>
+                    </fields>
+                </register>
+            </registers>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="16" argName="v28"/>
+                <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="24" argName="v29"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="ap_clk" type="clock" busTypeName="clock" mode="slave">
+            <busParams>
+                <busParam busParamName="ASSOCIATED_BUSIF">s_axi_ctrl</busParam>
+                <busParam busParamName="ASSOCIATED_RESET">ap_rst_n</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_clk">CLK</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_clk</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="ap_rst_n" type="reset" busTypeName="reset" mode="slave">
+            <busParams>
+                <busParam busParamName="POLARITY">ACTIVE_LOW</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_rst_n">RST</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_rst_n</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="interrupt" type="interrupt" busTypeName="interrupt" mode="master" dataWidth="1">
+            <busParams>
+                <busParam busParamName="SENSITIVITY">LEVEL_HIGH</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="interrupt">INTERRUPT</portMap>
+            </portMaps>
+            <ports>
+                <port>interrupt</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="v30_address0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="12">
+            <portMaps>
+                <portMap portMapName="v30_address0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v30_address0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v30"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v30_q0" type="data" busTypeName="data" protocol="ap_memory" mode="slave" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v30_q0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v30_q0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v30"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v31_address0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="12">
+            <portMaps>
+                <portMap portMapName="v31_address0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v31_address0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v31"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v31_q0" type="data" busTypeName="data" protocol="ap_memory" mode="slave" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v31_q0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v31_q0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v31"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v32_address0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="6">
+            <portMaps>
+                <portMap portMapName="v32_address0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v32_address0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v32"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v32_q0" type="data" busTypeName="data" protocol="ap_memory" mode="slave" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v32_q0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v32_q0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v32"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v33_address0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="6">
+            <portMaps>
+                <portMap portMapName="v33_address0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v33_address0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v33"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v33_d0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v33_d0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v33_d0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v33"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v34_address0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="6">
+            <portMaps>
+                <portMap portMapName="v34_address0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v34_address0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v34"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v34_d0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v34_d0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v34_d0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v34"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v34_q0" type="data" busTypeName="data" protocol="ap_memory" mode="slave" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v34_q0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v34_q0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v34"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v34_address1" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="6">
+            <portMaps>
+                <portMap portMapName="v34_address1">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v34_address1</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v34"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v34_q1" type="data" busTypeName="data" protocol="ap_memory" mode="slave" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v34_q1">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v34_q1</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v34"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v35_address0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="6">
+            <portMaps>
+                <portMap portMapName="v35_address0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v35_address0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v35"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v35_d0" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v35_d0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v35_d0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v35"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v35_q0" type="data" busTypeName="data" protocol="ap_memory" mode="slave" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v35_q0">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v35_q0</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v35"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v35_address1" type="data" busTypeName="data" protocol="ap_memory" mode="master" dataWidth="6">
+            <portMaps>
+                <portMap portMapName="v35_address1">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v35_address1</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v35"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="v35_q1" type="data" busTypeName="data" protocol="ap_memory" mode="slave" dataWidth="32">
+            <portMaps>
+                <portMap portMapName="v35_q1">DATA</portMap>
+            </portMaps>
+            <ports>
+                <port>v35_q1</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0" argName="v35"/>
+            </constraints>
+        </Interface>
+    </Interfaces>
+    <ReportHWInterface>
+        <section name="HW Interfaces" level="0">
+            <item name="S_AXILITE Interfaces">
+                <table>
+                    <keys size="5">Interface, Data Width, Address Width, Offset, Register</keys>
+                    <column name="s_axi_ctrl">32, 5, 16, 0</column>
+                </table>
+            </item>
+            <item name="S_AXILITE Registers">
+                <table>
+                    <keys size="7">Interface, Register, Offset, Width, Access, Description, Bit Fields</keys>
+                    <column name="s_axi_ctrl">CTRL, 0x00, 32, RW, Control signals, 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT</column>
+                    <column name="s_axi_ctrl">GIER, 0x04, 32, RW, Global Interrupt Enable Register, 0=Enable</column>
+                    <column name="s_axi_ctrl">IP_IER, 0x08, 32, RW, IP Interrupt Enable Register, 0=CHAN0_INT_EN 1=CHAN1_INT_EN</column>
+                    <column name="s_axi_ctrl">IP_ISR, 0x0c, 32, RW, IP Interrupt Status Register, 0=CHAN0_INT_ST 1=CHAN1_INT_ST</column>
+                    <column name="s_axi_ctrl">v28, 0x10, 32, W, Data signal of v28, </column>
+                    <column name="s_axi_ctrl">v29, 0x18, 32, W, Data signal of v29, </column>
+                </table>
+            </item>
+            <item name="AP_MEMORY">
+                <table>
+                    <keys size="3">Port, Direction, Bitwidth</keys>
+                    <column name="v30_address0">out, 12</column>
+                    <column name="v30_q0">in, 32</column>
+                    <column name="v31_address0">out, 12</column>
+                    <column name="v31_q0">in, 32</column>
+                    <column name="v32_address0">out, 6</column>
+                    <column name="v32_q0">in, 32</column>
+                    <column name="v33_address0">out, 6</column>
+                    <column name="v33_d0">out, 32</column>
+                    <column name="v34_address0">out, 6</column>
+                    <column name="v34_address1">out, 6</column>
+                    <column name="v34_d0">out, 32</column>
+                    <column name="v34_q0">in, 32</column>
+                    <column name="v34_q1">in, 32</column>
+                    <column name="v35_address0">out, 6</column>
+                    <column name="v35_address1">out, 6</column>
+                    <column name="v35_d0">out, 32</column>
+                    <column name="v35_q0">in, 32</column>
+                    <column name="v35_q1">in, 32</column>
+                </table>
+            </item>
+            <item name="TOP LEVEL CONTROL">
+                <table>
+                    <keys size="3">Interface, Type, Ports</keys>
+                    <column name="ap_clk">clock, ap_clk</column>
+                    <column name="ap_rst_n">reset, ap_rst_n</column>
+                    <column name="interrupt">interrupt, interrupt</column>
+                    <column name="ap_ctrl">ap_ctrl_hs, </column>
+                </table>
+            </item>
+        </section>
+    </ReportHWInterface>
+    <ReportSWInterface>
+        <section name="SW I/O Information" level="0">
+            <item name="Top Function Arguments">
+                <table>
+                    <keys size="3">Argument, Direction, Datatype</keys>
+                    <column name="v28">in, ap_int&lt;32&gt;</column>
+                    <column name="v29">in, ap_int&lt;32&gt;</column>
+                    <column name="v30">in, ap_int&lt;32&gt;*</column>
+                    <column name="v31">in, ap_int&lt;32&gt;*</column>
+                    <column name="v32">in, ap_int&lt;32&gt;*</column>
+                    <column name="v33">out, ap_int&lt;32&gt;*</column>
+                    <column name="v34">inout, ap_int&lt;32&gt;*</column>
+                    <column name="v35">inout, ap_int&lt;32&gt;*</column>
+                </table>
+            </item>
+            <item name="SW-to-HW Mapping">
+                <table>
+                    <keys size="5">Argument, HW Interface, HW Type, HW Usage, HW Info</keys>
+                    <column name="v28">s_axi_ctrl, register, , name=v28 offset=0x10 range=32</column>
+                    <column name="v29">s_axi_ctrl, register, , name=v29 offset=0x18 range=32</column>
+                    <column name="v30">v30_address0, port, offset, </column>
+                    <column name="v30">v30_ce0, port, , </column>
+                    <column name="v30">v30_q0, port, , </column>
+                    <column name="v31">v31_address0, port, offset, </column>
+                    <column name="v31">v31_ce0, port, , </column>
+                    <column name="v31">v31_q0, port, , </column>
+                    <column name="v32">v32_address0, port, offset, </column>
+                    <column name="v32">v32_ce0, port, , </column>
+                    <column name="v32">v32_q0, port, , </column>
+                    <column name="v33">v33_address0, port, offset, </column>
+                    <column name="v33">v33_ce0, port, , </column>
+                    <column name="v33">v33_we0, port, , </column>
+                    <column name="v33">v33_d0, port, , </column>
+                    <column name="v34">v34_address0, port, offset, </column>
+                    <column name="v34">v34_ce0, port, , </column>
+                    <column name="v34">v34_we0, port, , </column>
+                    <column name="v34">v34_d0, port, , </column>
+                    <column name="v34">v34_q0, port, , </column>
+                    <column name="v34">v34_address1, port, offset, </column>
+                    <column name="v34">v34_ce1, port, , </column>
+                    <column name="v34">v34_q1, port, , </column>
+                    <column name="v35">v35_address0, port, offset, </column>
+                    <column name="v35">v35_ce0, port, , </column>
+                    <column name="v35">v35_we0, port, , </column>
+                    <column name="v35">v35_d0, port, , </column>
+                    <column name="v35">v35_q0, port, , </column>
+                    <column name="v35">v35_address1, port, offset, </column>
+                    <column name="v35">v35_ce1, port, , </column>
+                    <column name="v35">v35_q1, port, , </column>
+                </table>
+            </item>
+        </section>
+    </ReportSWInterface>
+    <ResolutionUrl key="ZZZ">docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&amp;url=ug1448-hls-guidance&amp;resourceid=ZZZ.html</ResolutionUrl>
+    <PragmaReport>
+        <Pragma type="resource" location="top.cpp:48" status="warning" parentFunction="kernel_gesummv" variable="v2" isDirective="0" options="variable=v2 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:50" status="warning" parentFunction="kernel_gesummv" variable="v3" isDirective="0" options="variable=v3 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:52" status="warning" parentFunction="kernel_gesummv" variable="v4" isDirective="0" options="variable=v4 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:54" status="warning" parentFunction="kernel_gesummv" variable="v5" isDirective="0" options="variable=v5 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:56" status="warning" parentFunction="kernel_gesummv" variable="v6" isDirective="0" options="variable=v6 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:58" status="warning" parentFunction="kernel_gesummv" variable="v7" isDirective="0" options="variable=v7 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+        </Pragma>
+        <Pragma type="unroll" location="top.cpp:61" status="valid" parentFunction="kernel_gesummv" variable="" isDirective="0" options="off=true"/>
+        <Pragma type="unroll" location="top.cpp:63" status="valid" parentFunction="kernel_gesummv" variable="" isDirective="0" options="off=true"/>
+        <Pragma type="unroll" location="top.cpp:74" status="valid" parentFunction="kernel_gesummv" variable="" isDirective="0" options="off=true"/>
+        <Pragma type="unroll" location="top.cpp:76" status="valid" parentFunction="kernel_gesummv" variable="" isDirective="0" options="off=true"/>
+        <Pragma type="unroll" location="top.cpp:87" status="valid" parentFunction="kernel_gesummv" variable="" isDirective="0" options="off=true"/>
+        <Pragma type="interface" location="top.cpp:106" status="valid" parentFunction="top" variable="return" isDirective="0" options="s_axilite port=return bundle=ctrl"/>
+        <Pragma type="interface" location="top.cpp:107" status="valid" parentFunction="top" variable="v28" isDirective="0" options="s_axilite port=v28 bundle=ctrl"/>
+        <Pragma type="interface" location="top.cpp:108" status="valid" parentFunction="top" variable="v29" isDirective="0" options="s_axilite port=v29 bundle=ctrl"/>
+        <Pragma type="resource" location="top.cpp:109" status="warning" parentFunction="top" variable="v30" isDirective="0" options="variable=v30 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+            <Msg msg_id="214-340" msg_severity="WARNING" msg_body="The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:111" status="warning" parentFunction="top" variable="v31" isDirective="0" options="variable=v31 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+            <Msg msg_id="214-340" msg_severity="WARNING" msg_body="The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:113" status="warning" parentFunction="top" variable="v32" isDirective="0" options="variable=v32 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+            <Msg msg_id="214-340" msg_severity="WARNING" msg_body="The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:115" status="warning" parentFunction="top" variable="v33" isDirective="0" options="variable=v33 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+            <Msg msg_id="214-340" msg_severity="WARNING" msg_body="The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:117" status="warning" parentFunction="top" variable="v34" isDirective="0" options="variable=v34 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+            <Msg msg_id="214-340" msg_severity="WARNING" msg_body="The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead"/>
+        </Pragma>
+        <Pragma type="resource" location="top.cpp:119" status="warning" parentFunction="top" variable="v35" isDirective="0" options="variable=v35 core=ram_t2p_bram">
+            <Msg msg_id="207-5538" msg_severity="WARNING" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead"/>
+            <Msg msg_id="214-340" msg_severity="WARNING" msg_body="The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead"/>
+        </Pragma>
+    </PragmaReport>
+</profile>
+

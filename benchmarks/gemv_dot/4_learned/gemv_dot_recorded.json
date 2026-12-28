@@ -1,0 +1,48 @@
+{
+  "funcs": [
+    {
+      "tag": "f_0_p0",
+      "source": "pre_opt_mlir/dot_vectors_1.mlir",
+      "name": "@_Z13dot_vectors_aPiS_S_",
+      "args": [
+        "memref<1xi32>",
+        "memref<6xi32>",
+        "memref<6xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/dot_vectors_1.mlir",
+      "name": "@_Z3topPiS_S_",
+      "args": [
+        "memref<1xi32>",
+        "memref<6xi32>",
+        "memref<6xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p1",
+      "source": "pre_opt_mlir/dot_vectors_2.mlir",
+      "name": "@_Z13dot_vectors_bPiPA12_iS_",
+      "args": [
+        "memref<16xi32>",
+        "memref<16x12xi32>",
+        "memref<12xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p1",
+      "source": "pre_opt_mlir/dot_vectors_2.mlir",
+      "name": "@_Z3topPiPA12_iS_",
+      "args": [
+        "memref<16xi32>",
+        "memref<16x12xi32>",
+        "memref<12xi32>"
+      ],
+      "allocas": []
+    }
+  ]
+}

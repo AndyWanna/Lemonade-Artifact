@@ -1,0 +1,15 @@
+name,lemonade_testcase,kind,variants,mem_gb
+one_tile,One_Tile,functional,lemonade;babble;no_pla_exhaustive;no_pla_constrained,
+gemm_dot,GEMM_Dot,functional,lemonade;babble;no_pla_exhaustive;no_pla_constrained,
+gemv_dot,GEMV_dot,functional,lemonade;babble,
+gemm_square_tile,GEMM_Square_Tile,functional,lemonade;babble;no_pla_exhaustive;no_pla_constrained,
+gemm_tile,GEMM_Tile,functional,lemonade;babble;no_pla_exhaustive;no_pla_constrained;area_cost,
+arith,Arith,functional,lemonade;babble,
+mlp_activations,DNN_Split,functional;performance,lemonade;babble,
+many_funcs,Many_Funcs,functional,lemonade;babble;no_pla_exhaustive;no_pla_constrained;area_cost,
+specialized_func,Specialized_Func,functional,lemonade;babble;no_pla_exhaustive;no_pla_constrained;area_cost,
+poly_gemm,Polybench_gemm,performance,lemonade,120
+poly_matrix_vector,Polybench_matrix_vector,performance,lemonade,
+poly_datamining,Polybench_datamining,performance,lemonade,
+flow_gnn_linear,FlowGNN_linear_GCN_GAT,performance,lemonade,
+encoder,ML_encoder,performance,lemonade,

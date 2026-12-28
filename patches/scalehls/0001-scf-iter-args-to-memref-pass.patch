@@ -1,0 +1,218 @@
+diff --git a/build-scalehls.sh b/build-scalehls.sh
+index 4c500326..c7d3cb1a 100755
+--- a/build-scalehls.sh
++++ b/build-scalehls.sh
+@@ -79,6 +79,7 @@ if [ ! -f "CMakeCache.txt" ]; then
+     -DCMAKE_BUILD_TYPE=DEBUG \
+     -DLLVM_USE_LINKER=lld \
+     -DCMAKE_C_COMPILER=clang \
++    -DPOLYGEIST_ENABLE_POLYMER=ON \
+     -DCMAKE_CXX_COMPILER=clang++
+ fi
+ 
+diff --git a/include/scalehls/Transforms/Passes.h b/include/scalehls/Transforms/Passes.h
+index f115787e..1b6c10d6 100644
+--- a/include/scalehls/Transforms/Passes.h
++++ b/include/scalehls/Transforms/Passes.h
+@@ -86,6 +86,7 @@ createAffineLoopUnrollJamPass(unsigned loopUnrollFactor = 1,
+ std::unique_ptr<Pass> createDetectReductionPass();
+ std::unique_ptr<Pass> createMaterializeReductionPass();
+ std::unique_ptr<Pass> createRemoveVariableBoundPass();
++std::unique_ptr<Pass> createSCFIterArgsToMemrefPass();
+ 
+ /// Memory-related passes.
+ std::unique_ptr<Pass> createAffineStoreForwardPass();
+diff --git a/include/scalehls/Transforms/Passes.td b/include/scalehls/Transforms/Passes.td
+index 39a53739..d0a3b8aa 100644
+--- a/include/scalehls/Transforms/Passes.td
++++ b/include/scalehls/Transforms/Passes.td
+@@ -337,6 +337,21 @@ def RemoveVariableBound :
+   let constructor = "mlir::scalehls::createRemoveVariableBoundPass()";
+ }
+ 
++def SCFIterArgsToMemref :
++      Pass<"scalehls-scf-iter-args-to-memref", "func::FuncOp"> {
++  let summary = "Convert SCF iter_args and if results to memref scratchpads";
++  let description = [{
++    This pass converts scf.for loops with iter_args and scf.if operations with
++    results into equivalent forms that use memref<1xT> scratchpads (alloca).
++    Each loop-carried value or if-result is replaced with a memref.alloca,
++    memref.store of the initial value before the loop/if, memref.load at the
++    start of the body, memref.store before each yield, and memref.load after
++    the loop/if to replace the original SSA results. This enables downstream
++    affine passes to operate on the resulting IR without iter_args.
++  }];
++  let constructor = "mlir::scalehls::createSCFIterArgsToMemrefPass()";
++}
++
+ //===----------------------------------------------------------------------===//
+ // Memory-related Passes
+ //===----------------------------------------------------------------------===//
+diff --git a/lib/Transforms/CMakeLists.txt b/lib/Transforms/CMakeLists.txt
+index 656921c2..7ab133c5 100644
+--- a/lib/Transforms/CMakeLists.txt
++++ b/lib/Transforms/CMakeLists.txt
+@@ -30,6 +30,7 @@ add_mlir_library(MLIRScaleHLSTransforms
+   Loop/AffineLoopUnrollJam.cpp
+   Loop/MaterializeReduction.cpp
+   Loop/RemoveVariableBound.cpp
++  Loop/SCFIterArgsToMemref.cpp
+ 
+   Memory/AffineStoreForward.cpp
+   Memory/CollapseMemrefUnitDims.cpp
+diff --git a/lib/Transforms/Loop/SCFIterArgsToMemref.cpp b/lib/Transforms/Loop/SCFIterArgsToMemref.cpp
+new file mode 100644
+index 00000000..0f5fd6f2
+--- /dev/null
++++ b/lib/Transforms/Loop/SCFIterArgsToMemref.cpp
+@@ -0,0 +1,150 @@
++//===----------------------------------------------------------------------===//
++//
++// Copyright 2020-2021 The ScaleHLS Authors.
++//
++//===----------------------------------------------------------------------===//
++
++#include "mlir/Dialect/Arith/IR/Arith.h"
++#include "mlir/Dialect/MemRef/IR/MemRef.h"
++#include "mlir/Dialect/SCF/IR/SCF.h"
++#include "scalehls/Transforms/Passes.h"
++
++using namespace mlir;
++using namespace scalehls;
++
++/// Convert a single scf.for with iter_args into a scf.for without iter_args,
++/// replacing each loop-carried value with a memref<1xT> scratchpad.
++static void convertSCFForOp(scf::ForOp forOp) {
++  unsigned numIterArgs = forOp.getNumIterOperands();
++  if (numIterArgs == 0)
++    return;
++
++  auto loc = forOp.getLoc();
++  OpBuilder builder(forOp);
++  auto c0 = builder.create<arith::ConstantIndexOp>(loc, 0);
++
++  SmallVector<Value> allocas;
++  for (unsigned i = 0; i < numIterArgs; ++i) {
++    Value initVal = forOp.getIterOperands()[i];
++    auto memrefType = MemRefType::get({1}, initVal.getType());
++    auto alloca = builder.create<memref::AllocaOp>(loc, memrefType);
++    builder.create<memref::StoreOp>(loc, initVal, alloca, ValueRange{c0});
++    allocas.push_back(alloca);
++  }
++
++  builder.setInsertionPointToStart(forOp.getBody());
++  for (unsigned i = 0; i < numIterArgs; ++i) {
++    Value iterArg = forOp.getRegionIterArgs()[i];
++    auto load = builder.create<memref::LoadOp>(loc, allocas[i], ValueRange{c0});
++    iterArg.replaceAllUsesWith(load);
++  }
++
++  auto yieldOp = cast<scf::YieldOp>(forOp.getBody()->getTerminator());
++  builder.setInsertionPoint(yieldOp);
++  for (unsigned i = 0; i < numIterArgs; ++i) {
++    builder.create<memref::StoreOp>(loc, yieldOp.getOperand(i), allocas[i],
++                                    ValueRange{c0});
++  }
++
++  builder.setInsertionPointAfter(forOp);
++  for (unsigned i = 0; i < numIterArgs; ++i) {
++    auto load = builder.create<memref::LoadOp>(loc, allocas[i], ValueRange{c0});
++    forOp.getResult(i).replaceAllUsesWith(load);
++  }
++
++  builder.setInsertionPoint(forOp);
++  auto newForOp = builder.create<scf::ForOp>(loc, forOp.getLowerBound(),
++                                              forOp.getUpperBound(),
++                                              forOp.getStep());
++
++  auto &oldOps = forOp.getBody()->getOperations();
++  auto &newOps = newForOp.getBody()->getOperations();
++  newOps.splice(newOps.begin(), oldOps, oldOps.begin(),
++                std::prev(oldOps.end()));
++
++  forOp.getInductionVar().replaceAllUsesWith(newForOp.getInductionVar());
++  forOp.erase();
++}
++
++/// Convert a single scf.if with results into a scf.if without results,
++/// replacing each result with a memref<1xT> scratchpad.
++static void convertSCFIfOp(scf::IfOp ifOp) {
++  unsigned numResults = ifOp.getNumResults();
++  if (numResults == 0)
++    return;
++
++  auto loc = ifOp.getLoc();
++  OpBuilder builder(ifOp);
++  auto c0 = builder.create<arith::ConstantIndexOp>(loc, 0);
++
++  SmallVector<Value> allocas;
++  for (unsigned i = 0; i < numResults; ++i) {
++    auto memrefType = MemRefType::get({1}, ifOp.getResult(i).getType());
++    auto alloca = builder.create<memref::AllocaOp>(loc, memrefType);
++    allocas.push_back(alloca);
++  }
++
++  auto thenYield = ifOp.thenYield();
++  builder.setInsertionPoint(thenYield);
++  for (unsigned i = 0; i < numResults; ++i) {
++    builder.create<memref::StoreOp>(loc, thenYield.getOperand(i), allocas[i],
++                                    ValueRange{c0});
++  }
++
++  auto elseYield = ifOp.elseYield();
++  builder.setInsertionPoint(elseYield);
++  for (unsigned i = 0; i < numResults; ++i) {
++    builder.create<memref::StoreOp>(loc, elseYield.getOperand(i), allocas[i],
++                                    ValueRange{c0});
++  }
++
++  builder.setInsertionPointAfter(ifOp);
++  for (unsigned i = 0; i < numResults; ++i) {
++    auto load = builder.create<memref::LoadOp>(loc, allocas[i], ValueRange{c0});
++    ifOp.getResult(i).replaceAllUsesWith(load);
++  }
++
++  builder.setInsertionPoint(ifOp);
++  auto newIfOp =
++      builder.create<scf::IfOp>(loc, ifOp.getCondition(),
++                                 /*withElseRegion=*/true);
++
++  auto &oldThenOps = ifOp.thenBlock()->getOperations();
++  auto &newThenOps = newIfOp.thenBlock()->getOperations();
++  newThenOps.splice(newThenOps.begin(), oldThenOps, oldThenOps.begin(),
++                    std::prev(oldThenOps.end()));
++
++  auto &oldElseOps = ifOp.elseBlock()->getOperations();
++  auto &newElseOps = newIfOp.elseBlock()->getOperations();
++  newElseOps.splice(newElseOps.begin(), oldElseOps, oldElseOps.begin(),
++                    std::prev(oldElseOps.end()));
++
++  ifOp.erase();
++}
++
++namespace {
++struct SCFIterArgsToMemref
++    : public SCFIterArgsToMemrefBase<SCFIterArgsToMemref> {
++  void runOnOperation() override {
++    SmallVector<scf::ForOp> forOps;
++    getOperation().walk([&](scf::ForOp op) {
++      if (op.getNumIterOperands() > 0)
++        forOps.push_back(op);
++    });
++    for (auto op : llvm::reverse(forOps))
++      convertSCFForOp(op);
++
++    SmallVector<scf::IfOp> ifOps;
++    getOperation().walk([&](scf::IfOp op) {
++      if (op.getNumResults() > 0)
++        ifOps.push_back(op);
++    });
++    for (auto op : llvm::reverse(ifOps))
++      convertSCFIfOp(op);
++  }
++};
++} // namespace
++
++std::unique_ptr<Pass> scalehls::createSCFIterArgsToMemrefPass() {
++  return std::make_unique<SCFIterArgsToMemref>();
++}

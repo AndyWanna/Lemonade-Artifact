@@ -1,0 +1,19 @@
+[lib l0 =
+    λx1 x2 x3 x4 x5 -> [x5[0] <- ((((x3 * x4[0]) + x2) * x4[0]) + x1),
+      x5[1] <- ((((x3 * x4[1]) + x2) * x4[1]) + x1),
+      Return()]
+  in
+    λx1 x2 x3 x4 x5 -> [l0 x5 x4 x3 x2 x1,
+      Return()],
+  lib l2 =
+    λx1 x2 x3 x4 x5 -> [x5[0] <- ((((x3 * x4) * x4) + (x2 * x4)) + x1),
+      Return()]
+  in
+    λx1 x2 x3 x4 x5 -> [l2 x5 x4 x3 x2 x1,
+      Return()],
+  lib l4 =
+    λx1 x2 x3 x4 x5 x6 -> [x6[0] <- (x1 * (x2 + (x5 * (x3 + (x4 * x5))))),
+      Return()]
+  in
+    λx1 x2 x3 x4 x5 x6 -> [l4 x6 x5 x4 x3 x2 x1,
+      Return()]]

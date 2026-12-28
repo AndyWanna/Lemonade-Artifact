@@ -1,0 +1,16 @@
+lib l43 =
+  λx1 x2 x3 x4 x5 x6 -> For:x6 (x5=0..128; 1) { (x4[x3] <- (x4[x3] + (x2[x5] * x1[x3][x5]))) }
+in
+  lib l1 =
+    λx2 x3 x4 x5 -> [l43 x4 x5 0 x3 %arg4_f_0_p1 loop-3_p1,
+      x2[0] <- (x3[0]),
+      Return()]
+  in
+    [λx2 x3 x4 x5 -> [x2[0] <- (x3[0]),
+        For:loop-0_p0 (%arg4_top_p0=0..16; 1) { (x2[0] <- (x2[0] + (x5[%arg4_top_p0] * x4[0][%arg4_top_p0]))) },
+        Return()],
+      λx2 x3 x4 x5 x6 -> [For:loop-0_p1 (%arg5_top_p1=0..128; 1) { (l43 x5 x6 %arg5_top_p1 x4 %arg6_top_p1 loop-1_p1) },
+        x2 != 0,
+        For:loop-2_p1 (%arg5_top_p1=0..128; 1) { ([If ((x2 != 0)) { (If ((x4[%arg5_top_p1] <s 0)) { (x4[%arg5_top_p1] <- 0) }) },
+          x3[%arg5_top_p1] <- (x4[%arg5_top_p1])]) },
+        Return()]]

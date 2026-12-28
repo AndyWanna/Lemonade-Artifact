@@ -1,0 +1,38 @@
+{
+  "funcs": [
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/correlation.mlir",
+      "name": "@top",
+      "args": [
+        "i32",
+        "memref<48x48xi32>",
+        "memref<48x48xi32>",
+        "memref<48xi32>",
+        "memref<48xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p0",
+      "source": "pre_opt_mlir/correlation.mlir",
+      "name": "@polybench_isqrt",
+      "args": [
+        "i32"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p1",
+      "source": "pre_opt_mlir/covariance.mlir",
+      "name": "@top",
+      "args": [
+        "i32",
+        "memref<48x48xi32>",
+        "memref<48x48xi32>",
+        "memref<48xi32>"
+      ],
+      "allocas": []
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "funcs": [
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/atax.mlir",
+      "name": "@kernel_atax",
+      "args": [
+        "memref<64x64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p1",
+      "source": "pre_opt_mlir/bicg.mlir",
+      "name": "@kernel_bicg",
+      "args": [
+        "memref<64x64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p2",
+      "source": "pre_opt_mlir/gesummv.mlir",
+      "name": "@kernel_gesummv",
+      "args": [
+        "i32",
+        "i32",
+        "memref<64x64xi32>",
+        "memref<64x64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p3",
+      "source": "pre_opt_mlir/mvt.mlir",
+      "name": "@kernel_mvt",
+      "args": [
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64xi32>",
+        "memref<64x64xi32>"
+      ],
+      "allocas": []
+    }
+  ]
+}

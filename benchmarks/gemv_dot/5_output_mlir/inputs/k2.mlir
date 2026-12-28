@@ -1,0 +1,25 @@
+module {
+  func.func @dot_vectors_b(%arg0: memref<16xi32>, %arg1: memref<16x12xi32>, %arg2: memref<12xi32>) attributes {llvm.linkage = #llvm.linkage<external>} {
+    %c0 = arith.constant 0 : index
+    %c16 = arith.constant 16 : index
+    %c1 = arith.constant 1 : index
+    scf.for %arg3 = %c0 to %c16 step %c1 {
+      %c0_0 = arith.constant 0 : index
+      %c12 = arith.constant 12 : index
+      %c1_1 = arith.constant 1 : index
+      scf.for %arg4 = %c0_0 to %c12 step %c1_1 {
+        %0 = memref.load %arg1[%arg3, %arg4] : memref<16x12xi32>
+        %1 = memref.load %arg2[%arg4] : memref<12xi32>
+        %2 = arith.muli %0, %1 : i32
+        %3 = memref.load %arg0[%arg3] : memref<16xi32>
+        %4 = arith.addi %3, %2 : i32
+        memref.store %4, %arg0[%arg3] : memref<16xi32>
+      }
+    }
+    return
+  }
+  func.func @top(%arg0: memref<16xi32>, %arg1: memref<16x12xi32>, %arg2: memref<12xi32>) attributes {llvm.linkage = #llvm.linkage<external>} {
+    call @dot_vectors_b(%arg0, %arg1, %arg2) : (memref<16xi32>, memref<16x12xi32>, memref<12xi32>) -> ()
+    return
+  }
+}

@@ -1,0 +1,5 @@
+[
+ "l1_batchnorm",
+ "l2_relu",
+ "l4_sigmoid"
+]

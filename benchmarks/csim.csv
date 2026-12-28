@@ -1,0 +1,7 @@
+test,regimes,vectors_per_regime,reason
+encoder,small;signed,,"the softmax shifts by (max - x) / sqrt(d); with full-range inputs max - x overflows and the shift amount is negative, which C leaves undefined"
+gemm_tile,,200,large design; 1000 per range takes about an hour
+mlp_activations,,100,large design (about 2 s per vector for all versions); 1000 per range takes hours
+mlp_activations@placeholder,,100,large design (about 2 s per vector for all versions); 1000 per range takes hours
+poly_datamining,small;pos,,"the kernels divide by the scalar input scale_n and take its integer square root, which C leaves undefined for 0 (and the square root for negative values); small and pos keep it at least 1"
+poly_datamining@placeholder,small;pos,,"the kernels divide by the scalar input scale_n and take its integer square root, which C leaves undefined for 0 (and the square root for negative values); small and pos keep it at least 1"

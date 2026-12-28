@@ -1,0 +1,48 @@
+{
+  "funcs": [
+    {
+      "tag": "f_0_p0",
+      "source": "pre_opt_mlir/square_gemm_1.mlir",
+      "name": "@_Z13square_gemm_aPA8_iS0_S0_",
+      "args": [
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/square_gemm_1.mlir",
+      "name": "@_Z3topPA8_iS0_S0_",
+      "args": [
+        "memref<8x8xi32>",
+        "memref<8x8xi32>",
+        "memref<8x8xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p1",
+      "source": "pre_opt_mlir/square_gemm_2.mlir",
+      "name": "@_Z13square_gemm_bPA24_iS0_S0_",
+      "args": [
+        "memref<24x24xi32>",
+        "memref<24x24xi32>",
+        "memref<24x24xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p1",
+      "source": "pre_opt_mlir/square_gemm_2.mlir",
+      "name": "@_Z3topPA24_iS0_S0_",
+      "args": [
+        "memref<24x24xi32>",
+        "memref<24x24xi32>",
+        "memref<24x24xi32>"
+      ],
+      "allocas": []
+    }
+  ]
+}

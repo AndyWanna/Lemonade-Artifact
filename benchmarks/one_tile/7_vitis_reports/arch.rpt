@@ -1,0 +1,210 @@
+
+
+================================================================
+== Synthesis Summary Report of 'top'
+================================================================
++ General Information: 
+    * Date:           Thu Dec 24 11:53:15 2026
+    * Version:        2024.1.2 (Build 5096458 on Sep  5 2024)
+    * Project:        project_1
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu9eg-ffvb1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +--------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+---------+-----------+-----------+-----+
+    |                Modules               | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |      |         |           |           |     |
+    |                & Loops               | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined| BRAM |   DSP   |     FF    |    LUT    | URAM|
+    +--------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+---------+-----------+-----------+-----+
+    |+ top                                 |     -|  1.20|      603|  6.030e+03|         -|      604|     -|        no|     -|  3 (~0%)|  159 (~0%)|  568 (~0%)|    -|
+    | o VITIS_LOOP_74_1                    |     -|  7.30|      376|  3.760e+03|        47|        -|     8|        no|     -|        -|          -|          -|    -|
+    |  o VITIS_LOOP_75_2                   |     -|  7.30|       45|    450.000|        15|        -|     3|        no|     -|        -|          -|          -|    -|
+    |   + fn_13                            |     -|  1.20|       13|    130.000|         -|       13|     -|        no|     -|  3 (~0%)|   86 (~0%)|  250 (~0%)|    -|
+    |    + fn_13_Pipeline_VITIS_LOOP_52_1  |     -|  1.20|       10|    100.000|         -|       10|     -|        no|     -|  3 (~0%)|   39 (~0%)|  194 (~0%)|    -|
+    |     o VITIS_LOOP_52_1                |     -|  7.30|        8|     80.000|         2|        1|     8|       yes|     -|        -|          -|          -|    -|
+    | o VITIS_LOOP_92_1                    |     -|  7.30|      225|  2.250e+03|        15|        -|    15|        no|     -|        -|          -|          -|    -|
+    +--------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+---------+-----------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+
+| Interface  | Data Width | Address Width |
++------------+------------+---------------+
+| s_axi_ctrl | 32         | 4             |
++------------+------------+---------------+
+
+* S_AXILITE Registers
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_ctrl | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_ctrl | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_ctrl | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_ctrl | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AP_MEMORY
++--------------+-----------+----------+
+| Port         | Direction | Bitwidth |
++--------------+-----------+----------+
+| v26_address0 | out       | 5        |
+| v26_d0       | out       | 32       |
+| v26_q0       | in        | 32       |
+| v27_address0 | out       | 9        |
+| v27_q0       | in        | 32       |
+| v28_address0 | out       | 9        |
+| v28_q0       | in        | 32       |
+| v29_address0 | out       | 5        |
+| v29_d0       | out       | 32       |
+| v29_q0       | in        | 32       |
+| v30_address0 | out       | 9        |
+| v30_q0       | in        | 32       |
+| v31_address0 | out       | 9        |
+| v31_q0       | in        | 32       |
++--------------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-------------+
+| Argument | Direction | Datatype    |
++----------+-----------+-------------+
+| v26      | inout     | ap_int<32>* |
+| v27      | in        | ap_int<32>* |
+| v28      | in        | ap_int<32>* |
+| v29      | inout     | ap_int<32>* |
+| v30      | in        | ap_int<32>* |
+| v31      | in        | ap_int<32>* |
++----------+-----------+-------------+
+
+* SW-to-HW Mapping
++----------+--------------+---------+----------+
+| Argument | HW Interface | HW Type | HW Usage |
++----------+--------------+---------+----------+
+| v26      | v26_address0 | port    | offset   |
+| v26      | v26_ce0      | port    |          |
+| v26      | v26_we0      | port    |          |
+| v26      | v26_d0       | port    |          |
+| v26      | v26_q0       | port    |          |
+| v27      | v27_address0 | port    | offset   |
+| v27      | v27_ce0      | port    |          |
+| v27      | v27_q0       | port    |          |
+| v28      | v28_address0 | port    | offset   |
+| v28      | v28_ce0      | port    |          |
+| v28      | v28_q0       | port    |          |
+| v29      | v29_address0 | port    | offset   |
+| v29      | v29_ce0      | port    |          |
+| v29      | v29_we0      | port    |          |
+| v29      | v29_d0       | port    |          |
+| v29      | v29_q0       | port    |          |
+| v30      | v30_address0 | port    | offset   |
+| v30      | v30_ce0      | port    |          |
+| v30      | v30_q0       | port    |          |
+| v31      | v31_address0 | port    | offset   |
+| v31      | v31_ce0      | port    |          |
+| v31      | v31_q0       | port    |          |
++----------+--------------+---------+----------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------------+-----+--------+------------+-------+--------+---------+
+| Name                               | DSP | Pragma | Variable   | Op    | Impl   | Latency |
++------------------------------------+-----+--------+------------+-------+--------+---------+
+| + top                              | 3   |        |            |       |        |         |
+|   icmp_ln74_fu_111_p2              |     |        | icmp_ln74  | seteq | auto   | 0       |
+|   v14_2_fu_117_p2                  |     |        | v14_2      | add   | fabric | 0       |
+|   icmp_ln75_fu_128_p2              |     |        | icmp_ln75  | seteq | auto   | 0       |
+|   v15_1_fu_134_p2                  |     |        | v15_1      | add   | fabric | 0       |
+|   icmp_ln92_fu_148_p2              |     |        | icmp_ln92  | seteq | auto   | 0       |
+|   v19_2_fu_154_p2                  |     |        | v19_2      | add   | fabric | 0       |
+|  + fn_13                           | 3   |        |            |       |        |         |
+|    sub_ln55_fu_105_p2              |     |        | sub_ln55   | sub   | fabric | 0       |
+|   + fn_13_Pipeline_VITIS_LOOP_52_1 | 3   |        |            |       |        |         |
+|     icmp_ln52_fu_144_p2            |     |        | icmp_ln52  | seteq | auto   | 0       |
+|     add_ln52_fu_150_p2             |     |        | add_ln52   | add   | fabric | 0       |
+|     add_ln55_fu_160_p2             |     |        | add_ln55   | add   | fabric | 0       |
+|     add_ln55_1_fu_195_p2           |     |        | add_ln55_1 | add   | fabric | 0       |
+|     mul_32s_32s_32_1_1_U1          | 3   |        | v9         | mul   | auto   | 0       |
+|     v10_fu_214_p2                  |     |        | v10        | add   | fabric | 0       |
++------------------------------------+-----+--------+------------+-------+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name           | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                |           |           |      |      |        |          |      |         | Banks            |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + top          |           |           | 0    | 0    |        |          |      |         |                  |
+|   ctrl_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++------------+--------------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| Type       | Options                              | Location                   | Messages                                                                                                                         |
++------------+--------------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| resource   | variable=v0 core=ram_t2p_bram        | top.cpp:46 in fn_13, v0    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v2 core=ram_t2p_bram        | top.cpp:48 in fn_13, v2    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v4 core=ram_t2p_bram        | top.cpp:50 in fn_13, v4    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v11 core=ram_t2p_bram       | top.cpp:68 in fn_0, v11    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v12 core=ram_t2p_bram       | top.cpp:70 in fn_0, v12    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v13 core=ram_t2p_bram       | top.cpp:72 in fn_0, v13    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v16 core=ram_t2p_bram       | top.cpp:86 in fn_2, v16    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v17 core=ram_t2p_bram       | top.cpp:88 in fn_2, v17    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v18 core=ram_t2p_bram       | top.cpp:90 in fn_2, v18    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v20 core=ram_t2p_bram       | top.cpp:102 in top_p0, v20 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v21 core=ram_t2p_bram       | top.cpp:104 in top_p0, v21 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v22 core=ram_t2p_bram       | top.cpp:106 in top_p0, v22 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v23 core=ram_t2p_bram       | top.cpp:116 in top_p1, v23 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v24 core=ram_t2p_bram       | top.cpp:118 in top_p1, v24 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource   | variable=v25 core=ram_t2p_bram       | top.cpp:120 in top_p1, v25 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| allocation | function instances = fn_13 limit = 1 | top.cpp:134 in top         | Ignoring ALLOCATION pragma, because the corresponding call is removed                                                            |
+| resource   | variable=v26 core=ram_t2p_bram       | top.cpp:136 in top, v26    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v27 core=ram_t2p_bram       | top.cpp:138 in top, v27    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v28 core=ram_t2p_bram       | top.cpp:140 in top, v28    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v29 core=ram_t2p_bram       | top.cpp:142 in top, v29    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v30 core=ram_t2p_bram       | top.cpp:144 in top, v30    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource   | variable=v31 core=ram_t2p_bram       | top.cpp:146 in top, v31    | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|            |                                      |                            | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
++------------+--------------------------------------+----------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------+-----------------------------------+----------------------------+
+| Type      | Options                           | Location                   |
++-----------+-----------------------------------+----------------------------+
+| inline    | off                               | top.cpp:45 in fn_13        |
+| unroll    | off=true                          | top.cpp:53 in fn_13        |
+| interface | s_axilite port=return bundle=ctrl | top.cpp:135 in top, return |
++-----------+-----------------------------------+----------------------------+
+
+

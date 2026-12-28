@@ -1,0 +1,21 @@
+lib l90 =
+  λx1 x2 x3 x4 x5 x6 -> x6[x5][x4] <- (x6[x5][x4] + (x3[x5][x2] * x1[x2][x4]))
+in
+  lib l0 =
+    λx2 x3 x4 -> [For:loop-0_p0 (%arg3_f_0_p0=0..96; 1) { (For:loop-1_p0 (%arg4_f_0_p0=0..192; 1) { (For:loop-2_p0 (%arg5_f_0_p0=0..128; 1) { (l90 x2 %arg5_f_0_p0 x3 %arg4_f_0_p0 %arg3_f_0_p0 x4) }) }) },
+      Return()]
+  in
+    lib l2 =
+      λx3 x4 x5 -> [For:loop-0_p1 (%arg3_f_0_p1=0..128; 1) { (For:loop-1_p1 (%arg4_f_0_p1=0..256; 1) { (For:loop-2_p1 (%arg5_f_0_p1=0..96; 1) { (l90 x3 %arg5_f_0_p1 x4 %arg4_f_0_p1 %arg3_f_0_p1 x5) }) }) },
+        Return()]
+    in
+      lib l4 =
+        λx4 x5 x6 -> [For:loop-0_p2 (%arg3_f_0_p2=0..256; 1) { (For:loop-1_p2 (%arg4_f_0_p2=0..128; 1) { (For:loop-2_p2 (%arg5_f_0_p2=0..192; 1) { (l90 x4 %arg5_f_0_p2 x5 %arg4_f_0_p2 %arg3_f_0_p2 x6) }) }) },
+          Return()]
+      in
+        [λx4 x5 x6 -> [l0 x6 x5 x4,
+            Return()],
+          λx4 x5 x6 -> [l2 x6 x5 x4,
+            Return()],
+          λx4 x5 x6 -> [l4 x6 x5 x4,
+            Return()]]

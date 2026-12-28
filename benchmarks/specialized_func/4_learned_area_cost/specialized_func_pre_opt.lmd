@@ -1,0 +1,16 @@
+[lib l2 =
+    λx1 x2 x3 -> [For:loop-3_p0 (%arg3_f_2_p0=0..128; 1) { ([x3[0] <- (x3[0] + (%arg3_f_2_p0 * (x2[%arg3_f_2_p0] * x1[%arg3_f_2_p0])))]) },
+      Return()]
+  in
+    lib l1 =
+      λx2 x3 x4 -> [For:loop-2_p0 (%arg3_f_1_p0=0..128; 1) { ([x4[0] <- (x4[0] + (%arg3_f_1_p0 * (x3[%arg3_f_1_p0] * x2[%arg3_f_1_p0])))]) },
+        Return()]
+    in
+      lib l0 =
+        λx3 x4 x5 -> [For:loop-0_p0 (%arg3_f_0_p0=0..16; 1) { ([For:loop-1_p0 (%arg4_f_0_p0=0..16; 1) { ([x5[0] <- (x5[0] + (x4[%arg3_f_0_p0][%arg4_f_0_p0] * (x3[%arg3_f_0_p0] * x3[%arg4_f_0_p0])))]) }]) },
+          Return()]
+      in
+        λx3 x4 x5 x6 x7 x8 x9 x10 x11 -> [l0 x11 x10 x9,
+          l1 x8 x7 x6,
+          l2 x5 x4 x3,
+          Return()]]

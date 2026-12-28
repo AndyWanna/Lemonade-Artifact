@@ -1,0 +1,41 @@
+{
+  "funcs": [
+    {
+      "tag": "top_p0",
+      "source": "pre_opt_mlir/linear_GAT_impl.mlir",
+      "name": "@_Z3topPiPA16_iS_S_",
+      "args": [
+        "memref<16xi32>",
+        "memref<1x16xi32>",
+        "memref<1xi32>",
+        "memref<1xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "f_0_p1",
+      "source": "pre_opt_mlir/linear_GCN_impl.mlir",
+      "name": "@_Z10linear_GCNPiPA128_iS_S_",
+      "args": [
+        "memref<128xi32>",
+        "memref<1x128xi32>",
+        "memref<1xi32>",
+        "memref<1xi32>"
+      ],
+      "allocas": []
+    },
+    {
+      "tag": "top_p1",
+      "source": "pre_opt_mlir/linear_GCN_impl.mlir",
+      "name": "@_Z3topPiPA128_iS_S_i",
+      "args": [
+        "memref<128xi32>",
+        "memref<128x128xi32>",
+        "memref<128xi32>",
+        "memref<128xi32>",
+        "i32"
+      ],
+      "allocas": []
+    }
+  ]
+}

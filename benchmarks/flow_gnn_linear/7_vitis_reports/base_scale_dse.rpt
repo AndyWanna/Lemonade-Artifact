@@ -1,0 +1,1456 @@
+
+
+================================================================
+== Synthesis Summary Report of 'top'
+================================================================
++ General Information: 
+    * Date:           Sat Dec 26 11:56:22 2026
+    * Version:        2024.1.2 (Build 5096458 on Sep  5 2024)
+    * Project:        project_1
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu9eg-ffvb1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+------------+-----------+-----+
+    |                        Modules                        | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |      |          |            |           |     |
+    |                        & Loops                        | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined| BRAM |    DSP   |     FF     |    LUT    | URAM|
+    +-------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+------------+-----------+-----+
+    |+ top                                                  |     -|  0.45|      298|  2.980e+03|         -|      299|     -|        no|     -|  207 (8%)|  3512 (~0%)|  9074 (3%)|    -|
+    | + top_Pipeline_VITIS_LOOP_50_1                        |     -|  1.76|       18|    180.000|         -|       18|     -|        no|     -|   3 (~0%)|    40 (~0%)|  131 (~0%)|    -|
+    |  o VITIS_LOOP_50_1                                    |     -|  7.30|       16|    160.000|         2|        1|    16|       yes|     -|         -|           -|          -|    -|
+    | + d1_top                                              |     -|  0.45|      296|  2.960e+03|         -|      296|     -|        no|     -|  192 (7%)|  2966 (~0%)|  8251 (3%)|    -|
+    |  + d1_top_Pipeline_VITIS_LOOP_136_1_VITIS_LOOP_137_2  |     -|  0.45|      258|  2.580e+03|         -|      258|     -|        no|     -|  192 (7%)|  2886 (~0%)|  6252 (2%)|    -|
+    |   o VITIS_LOOP_136_1_VITIS_LOOP_137_2                 |     -|  7.30|      256|  2.560e+03|         3|        2|   128|       yes|     -|         -|           -|          -|    -|
+    |  + d1_top_Pipeline_VITIS_LOOP_566_3                   |     -|  5.50|       35|    350.000|         -|       35|     -|        no|     -|         -|    73 (~0%)|  590 (~0%)|    -|
+    |   o VITIS_LOOP_566_3                                  |     -|  7.30|       33|    330.000|         4|        2|    16|       yes|     -|         -|           -|          -|    -|
+    | + top_Pipeline_VITIS_LOOP_73_1                        |     -|  0.97|       34|    340.000|         -|       34|     -|        no|     -|  12 (~0%)|   394 (~0%)|  566 (~0%)|    -|
+    |  o VITIS_LOOP_73_1                                    |     -|  7.30|       32|    320.000|         3|        2|    16|       yes|     -|         -|           -|          -|    -|
+    +-------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+------------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_ctrl | 32         | 5             | 16     | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_ctrl | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_ctrl | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_ctrl | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_ctrl | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_ctrl | v47      | 0x10   | 32    | W      | Data signal of v47               |                                                                      |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AP_MEMORY
++-------------------+-----------+----------+
+| Port              | Direction | Bitwidth |
++-------------------+-----------+----------+
+| v39_address0      | out       | 4        |
+| v39_q0            | in        | 32       |
+| v40_address0      | out       | 4        |
+| v40_q0            | in        | 32       |
+| v43_0_address0    | out       | 4        |
+| v43_0_q0          | in        | 32       |
+| v43_1_address0    | out       | 4        |
+| v43_1_q0          | in        | 32       |
+| v43_2_address0    | out       | 4        |
+| v43_2_q0          | in        | 32       |
+| v43_3_address0    | out       | 4        |
+| v43_3_q0          | in        | 32       |
+| v43_4_address0    | out       | 4        |
+| v43_4_q0          | in        | 32       |
+| v43_5_address0    | out       | 4        |
+| v43_5_q0          | in        | 32       |
+| v43_6_address0    | out       | 4        |
+| v43_6_q0          | in        | 32       |
+| v43_7_address0    | out       | 4        |
+| v43_7_q0          | in        | 32       |
+| v44_0_0_address0  | out       | 7        |
+| v44_0_0_q0        | in        | 32       |
+| v44_0_1_address0  | out       | 7        |
+| v44_0_1_q0        | in        | 32       |
+| v44_0_2_address0  | out       | 7        |
+| v44_0_2_q0        | in        | 32       |
+| v44_0_3_address0  | out       | 7        |
+| v44_0_3_q0        | in        | 32       |
+| v44_0_4_address0  | out       | 7        |
+| v44_0_4_q0        | in        | 32       |
+| v44_0_5_address0  | out       | 7        |
+| v44_0_5_q0        | in        | 32       |
+| v44_0_6_address0  | out       | 7        |
+| v44_0_6_q0        | in        | 32       |
+| v44_0_7_address0  | out       | 7        |
+| v44_0_7_q0        | in        | 32       |
+| v44_10_0_address0 | out       | 7        |
+| v44_10_0_q0       | in        | 32       |
+| v44_10_1_address0 | out       | 7        |
+| v44_10_1_q0       | in        | 32       |
+| v44_10_2_address0 | out       | 7        |
+| v44_10_2_q0       | in        | 32       |
+| v44_10_3_address0 | out       | 7        |
+| v44_10_3_q0       | in        | 32       |
+| v44_10_4_address0 | out       | 7        |
+| v44_10_4_q0       | in        | 32       |
+| v44_10_5_address0 | out       | 7        |
+| v44_10_5_q0       | in        | 32       |
+| v44_10_6_address0 | out       | 7        |
+| v44_10_6_q0       | in        | 32       |
+| v44_10_7_address0 | out       | 7        |
+| v44_10_7_q0       | in        | 32       |
+| v44_11_0_address0 | out       | 7        |
+| v44_11_0_q0       | in        | 32       |
+| v44_11_1_address0 | out       | 7        |
+| v44_11_1_q0       | in        | 32       |
+| v44_11_2_address0 | out       | 7        |
+| v44_11_2_q0       | in        | 32       |
+| v44_11_3_address0 | out       | 7        |
+| v44_11_3_q0       | in        | 32       |
+| v44_11_4_address0 | out       | 7        |
+| v44_11_4_q0       | in        | 32       |
+| v44_11_5_address0 | out       | 7        |
+| v44_11_5_q0       | in        | 32       |
+| v44_11_6_address0 | out       | 7        |
+| v44_11_6_q0       | in        | 32       |
+| v44_11_7_address0 | out       | 7        |
+| v44_11_7_q0       | in        | 32       |
+| v44_12_0_address0 | out       | 7        |
+| v44_12_0_q0       | in        | 32       |
+| v44_12_1_address0 | out       | 7        |
+| v44_12_1_q0       | in        | 32       |
+| v44_12_2_address0 | out       | 7        |
+| v44_12_2_q0       | in        | 32       |
+| v44_12_3_address0 | out       | 7        |
+| v44_12_3_q0       | in        | 32       |
+| v44_12_4_address0 | out       | 7        |
+| v44_12_4_q0       | in        | 32       |
+| v44_12_5_address0 | out       | 7        |
+| v44_12_5_q0       | in        | 32       |
+| v44_12_6_address0 | out       | 7        |
+| v44_12_6_q0       | in        | 32       |
+| v44_12_7_address0 | out       | 7        |
+| v44_12_7_q0       | in        | 32       |
+| v44_13_0_address0 | out       | 7        |
+| v44_13_0_q0       | in        | 32       |
+| v44_13_1_address0 | out       | 7        |
+| v44_13_1_q0       | in        | 32       |
+| v44_13_2_address0 | out       | 7        |
+| v44_13_2_q0       | in        | 32       |
+| v44_13_3_address0 | out       | 7        |
+| v44_13_3_q0       | in        | 32       |
+| v44_13_4_address0 | out       | 7        |
+| v44_13_4_q0       | in        | 32       |
+| v44_13_5_address0 | out       | 7        |
+| v44_13_5_q0       | in        | 32       |
+| v44_13_6_address0 | out       | 7        |
+| v44_13_6_q0       | in        | 32       |
+| v44_13_7_address0 | out       | 7        |
+| v44_13_7_q0       | in        | 32       |
+| v44_14_0_address0 | out       | 7        |
+| v44_14_0_q0       | in        | 32       |
+| v44_14_1_address0 | out       | 7        |
+| v44_14_1_q0       | in        | 32       |
+| v44_14_2_address0 | out       | 7        |
+| v44_14_2_q0       | in        | 32       |
+| v44_14_3_address0 | out       | 7        |
+| v44_14_3_q0       | in        | 32       |
+| v44_14_4_address0 | out       | 7        |
+| v44_14_4_q0       | in        | 32       |
+| v44_14_5_address0 | out       | 7        |
+| v44_14_5_q0       | in        | 32       |
+| v44_14_6_address0 | out       | 7        |
+| v44_14_6_q0       | in        | 32       |
+| v44_14_7_address0 | out       | 7        |
+| v44_14_7_q0       | in        | 32       |
+| v44_15_0_address0 | out       | 7        |
+| v44_15_0_q0       | in        | 32       |
+| v44_15_1_address0 | out       | 7        |
+| v44_15_1_q0       | in        | 32       |
+| v44_15_2_address0 | out       | 7        |
+| v44_15_2_q0       | in        | 32       |
+| v44_15_3_address0 | out       | 7        |
+| v44_15_3_q0       | in        | 32       |
+| v44_15_4_address0 | out       | 7        |
+| v44_15_4_q0       | in        | 32       |
+| v44_15_5_address0 | out       | 7        |
+| v44_15_5_q0       | in        | 32       |
+| v44_15_6_address0 | out       | 7        |
+| v44_15_6_q0       | in        | 32       |
+| v44_15_7_address0 | out       | 7        |
+| v44_15_7_q0       | in        | 32       |
+| v44_1_0_address0  | out       | 7        |
+| v44_1_0_q0        | in        | 32       |
+| v44_1_1_address0  | out       | 7        |
+| v44_1_1_q0        | in        | 32       |
+| v44_1_2_address0  | out       | 7        |
+| v44_1_2_q0        | in        | 32       |
+| v44_1_3_address0  | out       | 7        |
+| v44_1_3_q0        | in        | 32       |
+| v44_1_4_address0  | out       | 7        |
+| v44_1_4_q0        | in        | 32       |
+| v44_1_5_address0  | out       | 7        |
+| v44_1_5_q0        | in        | 32       |
+| v44_1_6_address0  | out       | 7        |
+| v44_1_6_q0        | in        | 32       |
+| v44_1_7_address0  | out       | 7        |
+| v44_1_7_q0        | in        | 32       |
+| v44_2_0_address0  | out       | 7        |
+| v44_2_0_q0        | in        | 32       |
+| v44_2_1_address0  | out       | 7        |
+| v44_2_1_q0        | in        | 32       |
+| v44_2_2_address0  | out       | 7        |
+| v44_2_2_q0        | in        | 32       |
+| v44_2_3_address0  | out       | 7        |
+| v44_2_3_q0        | in        | 32       |
+| v44_2_4_address0  | out       | 7        |
+| v44_2_4_q0        | in        | 32       |
+| v44_2_5_address0  | out       | 7        |
+| v44_2_5_q0        | in        | 32       |
+| v44_2_6_address0  | out       | 7        |
+| v44_2_6_q0        | in        | 32       |
+| v44_2_7_address0  | out       | 7        |
+| v44_2_7_q0        | in        | 32       |
+| v44_3_0_address0  | out       | 7        |
+| v44_3_0_q0        | in        | 32       |
+| v44_3_1_address0  | out       | 7        |
+| v44_3_1_q0        | in        | 32       |
+| v44_3_2_address0  | out       | 7        |
+| v44_3_2_q0        | in        | 32       |
+| v44_3_3_address0  | out       | 7        |
+| v44_3_3_q0        | in        | 32       |
+| v44_3_4_address0  | out       | 7        |
+| v44_3_4_q0        | in        | 32       |
+| v44_3_5_address0  | out       | 7        |
+| v44_3_5_q0        | in        | 32       |
+| v44_3_6_address0  | out       | 7        |
+| v44_3_6_q0        | in        | 32       |
+| v44_3_7_address0  | out       | 7        |
+| v44_3_7_q0        | in        | 32       |
+| v44_4_0_address0  | out       | 7        |
+| v44_4_0_q0        | in        | 32       |
+| v44_4_1_address0  | out       | 7        |
+| v44_4_1_q0        | in        | 32       |
+| v44_4_2_address0  | out       | 7        |
+| v44_4_2_q0        | in        | 32       |
+| v44_4_3_address0  | out       | 7        |
+| v44_4_3_q0        | in        | 32       |
+| v44_4_4_address0  | out       | 7        |
+| v44_4_4_q0        | in        | 32       |
+| v44_4_5_address0  | out       | 7        |
+| v44_4_5_q0        | in        | 32       |
+| v44_4_6_address0  | out       | 7        |
+| v44_4_6_q0        | in        | 32       |
+| v44_4_7_address0  | out       | 7        |
+| v44_4_7_q0        | in        | 32       |
+| v44_5_0_address0  | out       | 7        |
+| v44_5_0_q0        | in        | 32       |
+| v44_5_1_address0  | out       | 7        |
+| v44_5_1_q0        | in        | 32       |
+| v44_5_2_address0  | out       | 7        |
+| v44_5_2_q0        | in        | 32       |
+| v44_5_3_address0  | out       | 7        |
+| v44_5_3_q0        | in        | 32       |
+| v44_5_4_address0  | out       | 7        |
+| v44_5_4_q0        | in        | 32       |
+| v44_5_5_address0  | out       | 7        |
+| v44_5_5_q0        | in        | 32       |
+| v44_5_6_address0  | out       | 7        |
+| v44_5_6_q0        | in        | 32       |
+| v44_5_7_address0  | out       | 7        |
+| v44_5_7_q0        | in        | 32       |
+| v44_6_0_address0  | out       | 7        |
+| v44_6_0_q0        | in        | 32       |
+| v44_6_1_address0  | out       | 7        |
+| v44_6_1_q0        | in        | 32       |
+| v44_6_2_address0  | out       | 7        |
+| v44_6_2_q0        | in        | 32       |
+| v44_6_3_address0  | out       | 7        |
+| v44_6_3_q0        | in        | 32       |
+| v44_6_4_address0  | out       | 7        |
+| v44_6_4_q0        | in        | 32       |
+| v44_6_5_address0  | out       | 7        |
+| v44_6_5_q0        | in        | 32       |
+| v44_6_6_address0  | out       | 7        |
+| v44_6_6_q0        | in        | 32       |
+| v44_6_7_address0  | out       | 7        |
+| v44_6_7_q0        | in        | 32       |
+| v44_7_0_address0  | out       | 7        |
+| v44_7_0_q0        | in        | 32       |
+| v44_7_1_address0  | out       | 7        |
+| v44_7_1_q0        | in        | 32       |
+| v44_7_2_address0  | out       | 7        |
+| v44_7_2_q0        | in        | 32       |
+| v44_7_3_address0  | out       | 7        |
+| v44_7_3_q0        | in        | 32       |
+| v44_7_4_address0  | out       | 7        |
+| v44_7_4_q0        | in        | 32       |
+| v44_7_5_address0  | out       | 7        |
+| v44_7_5_q0        | in        | 32       |
+| v44_7_6_address0  | out       | 7        |
+| v44_7_6_q0        | in        | 32       |
+| v44_7_7_address0  | out       | 7        |
+| v44_7_7_q0        | in        | 32       |
+| v44_8_0_address0  | out       | 7        |
+| v44_8_0_q0        | in        | 32       |
+| v44_8_1_address0  | out       | 7        |
+| v44_8_1_q0        | in        | 32       |
+| v44_8_2_address0  | out       | 7        |
+| v44_8_2_q0        | in        | 32       |
+| v44_8_3_address0  | out       | 7        |
+| v44_8_3_q0        | in        | 32       |
+| v44_8_4_address0  | out       | 7        |
+| v44_8_4_q0        | in        | 32       |
+| v44_8_5_address0  | out       | 7        |
+| v44_8_5_q0        | in        | 32       |
+| v44_8_6_address0  | out       | 7        |
+| v44_8_6_q0        | in        | 32       |
+| v44_8_7_address0  | out       | 7        |
+| v44_8_7_q0        | in        | 32       |
+| v44_9_0_address0  | out       | 7        |
+| v44_9_0_q0        | in        | 32       |
+| v44_9_1_address0  | out       | 7        |
+| v44_9_1_q0        | in        | 32       |
+| v44_9_2_address0  | out       | 7        |
+| v44_9_2_q0        | in        | 32       |
+| v44_9_3_address0  | out       | 7        |
+| v44_9_3_q0        | in        | 32       |
+| v44_9_4_address0  | out       | 7        |
+| v44_9_4_q0        | in        | 32       |
+| v44_9_5_address0  | out       | 7        |
+| v44_9_5_q0        | in        | 32       |
+| v44_9_6_address0  | out       | 7        |
+| v44_9_6_q0        | in        | 32       |
+| v44_9_7_address0  | out       | 7        |
+| v44_9_7_q0        | in        | 32       |
+| v45_0_address0    | out       | 3        |
+| v45_0_address1    | out       | 3        |
+| v45_0_d0          | out       | 32       |
+| v45_0_q0          | in        | 32       |
+| v45_0_q1          | in        | 32       |
+| v45_10_address0   | out       | 3        |
+| v45_10_address1   | out       | 3        |
+| v45_10_d0         | out       | 32       |
+| v45_10_q0         | in        | 32       |
+| v45_10_q1         | in        | 32       |
+| v45_11_address0   | out       | 3        |
+| v45_11_address1   | out       | 3        |
+| v45_11_d0         | out       | 32       |
+| v45_11_q0         | in        | 32       |
+| v45_11_q1         | in        | 32       |
+| v45_12_address0   | out       | 3        |
+| v45_12_address1   | out       | 3        |
+| v45_12_d0         | out       | 32       |
+| v45_12_q0         | in        | 32       |
+| v45_12_q1         | in        | 32       |
+| v45_13_address0   | out       | 3        |
+| v45_13_address1   | out       | 3        |
+| v45_13_d0         | out       | 32       |
+| v45_13_q0         | in        | 32       |
+| v45_13_q1         | in        | 32       |
+| v45_14_address0   | out       | 3        |
+| v45_14_address1   | out       | 3        |
+| v45_14_d0         | out       | 32       |
+| v45_14_q0         | in        | 32       |
+| v45_14_q1         | in        | 32       |
+| v45_15_address0   | out       | 3        |
+| v45_15_address1   | out       | 3        |
+| v45_15_d0         | out       | 32       |
+| v45_15_q0         | in        | 32       |
+| v45_15_q1         | in        | 32       |
+| v45_1_address0    | out       | 3        |
+| v45_1_address1    | out       | 3        |
+| v45_1_d0          | out       | 32       |
+| v45_1_q0          | in        | 32       |
+| v45_1_q1          | in        | 32       |
+| v45_2_address0    | out       | 3        |
+| v45_2_address1    | out       | 3        |
+| v45_2_d0          | out       | 32       |
+| v45_2_q0          | in        | 32       |
+| v45_2_q1          | in        | 32       |
+| v45_3_address0    | out       | 3        |
+| v45_3_address1    | out       | 3        |
+| v45_3_d0          | out       | 32       |
+| v45_3_q0          | in        | 32       |
+| v45_3_q1          | in        | 32       |
+| v45_4_address0    | out       | 3        |
+| v45_4_address1    | out       | 3        |
+| v45_4_d0          | out       | 32       |
+| v45_4_q0          | in        | 32       |
+| v45_4_q1          | in        | 32       |
+| v45_5_address0    | out       | 3        |
+| v45_5_address1    | out       | 3        |
+| v45_5_d0          | out       | 32       |
+| v45_5_q0          | in        | 32       |
+| v45_5_q1          | in        | 32       |
+| v45_6_address0    | out       | 3        |
+| v45_6_address1    | out       | 3        |
+| v45_6_d0          | out       | 32       |
+| v45_6_q0          | in        | 32       |
+| v45_6_q1          | in        | 32       |
+| v45_7_address0    | out       | 3        |
+| v45_7_address1    | out       | 3        |
+| v45_7_d0          | out       | 32       |
+| v45_7_q0          | in        | 32       |
+| v45_7_q1          | in        | 32       |
+| v45_8_address0    | out       | 3        |
+| v45_8_address1    | out       | 3        |
+| v45_8_d0          | out       | 32       |
+| v45_8_q0          | in        | 32       |
+| v45_8_q1          | in        | 32       |
+| v45_9_address0    | out       | 3        |
+| v45_9_address1    | out       | 3        |
+| v45_9_d0          | out       | 32       |
+| v45_9_q0          | in        | 32       |
+| v45_9_q1          | in        | 32       |
+| v46_0_address0    | out       | 4        |
+| v46_0_address1    | out       | 4        |
+| v46_0_d0          | out       | 32       |
+| v46_0_d1          | out       | 32       |
+| v46_1_address0    | out       | 4        |
+| v46_1_d0          | out       | 32       |
+| v46_2_address0    | out       | 4        |
+| v46_2_address1    | out       | 4        |
+| v46_2_d0          | out       | 32       |
+| v46_2_d1          | out       | 32       |
+| v46_3_address0    | out       | 4        |
+| v46_3_d0          | out       | 32       |
+| v46_4_address0    | out       | 4        |
+| v46_4_address1    | out       | 4        |
+| v46_4_d0          | out       | 32       |
+| v46_4_d1          | out       | 32       |
+| v46_5_address0    | out       | 4        |
+| v46_5_d0          | out       | 32       |
+| v46_6_address0    | out       | 4        |
+| v46_6_address1    | out       | 4        |
+| v46_6_d0          | out       | 32       |
+| v46_6_d1          | out       | 32       |
+| v46_7_address0    | out       | 4        |
+| v46_7_d0          | out       | 32       |
+| v48_0_address0    | out       | 4        |
+| v48_0_q0          | in        | 32       |
+| v48_1_address0    | out       | 4        |
+| v48_1_q0          | in        | 32       |
+| v48_2_address0    | out       | 4        |
+| v48_2_q0          | in        | 32       |
+| v48_3_address0    | out       | 4        |
+| v48_3_q0          | in        | 32       |
+| v48_4_address0    | out       | 4        |
+| v48_4_q0          | in        | 32       |
+| v48_5_address0    | out       | 4        |
+| v48_5_q0          | in        | 32       |
+| v48_6_address0    | out       | 4        |
+| v48_6_q0          | in        | 32       |
+| v48_7_address0    | out       | 4        |
+| v48_7_q0          | in        | 32       |
+| v49_0_address0    | out       | 4        |
+| v49_0_q0          | in        | 32       |
+| v49_1_address0    | out       | 4        |
+| v49_1_q0          | in        | 32       |
+| v49_2_address0    | out       | 4        |
+| v49_2_q0          | in        | 32       |
+| v49_3_address0    | out       | 4        |
+| v49_3_q0          | in        | 32       |
+| v49_4_address0    | out       | 4        |
+| v49_4_q0          | in        | 32       |
+| v49_5_address0    | out       | 4        |
+| v49_5_q0          | in        | 32       |
+| v49_6_address0    | out       | 4        |
+| v49_6_q0          | in        | 32       |
+| v49_7_address0    | out       | 4        |
+| v49_7_q0          | in        | 32       |
++-------------------+-----------+----------+
+
+* Other Ports
++-------+---------+-----------+----------+
+| Port  | Mode    | Direction | Bitwidth |
++-------+---------+-----------+----------+
+| v41   | ap_none | in        | 32       |
+| v42   | ap_vld  | out       | 32       |
+| v50_i | ap_ovld | in        | 32       |
+| v50_o | ap_ovld | out       | 32       |
+| v51   | ap_vld  | out       | 32       |
++-------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-------------+
+| Argument | Direction | Datatype    |
++----------+-----------+-------------+
+| v39      | in        | ap_int<32>* |
+| v40      | in        | ap_int<32>* |
+| v41      | in        | ap_int<32>* |
+| v42      | out       | ap_int<32>* |
+| v43      | in        | ap_int<32>* |
+| v44      | in        | ap_int<32>* |
+| v45      | inout     | ap_int<32>* |
+| v46      | out       | ap_int<32>* |
+| v47      | in        | ap_int<32>  |
+| v48      | in        | ap_int<32>* |
+| v49      | in        | ap_int<32>* |
+| v50      | inout     | ap_int<32>* |
+| v51      | out       | ap_int<32>* |
++----------+-----------+-------------+
+
+* SW-to-HW Mapping
++----------+-------------------+----------+----------+-------------------------------+
+| Argument | HW Interface      | HW Type  | HW Usage | HW Info                       |
++----------+-------------------+----------+----------+-------------------------------+
+| v39      | v39_address0      | port     | offset   |                               |
+| v39      | v39_ce0           | port     |          |                               |
+| v39      | v39_q0            | port     |          |                               |
+| v40      | v40_address0      | port     | offset   |                               |
+| v40      | v40_ce0           | port     |          |                               |
+| v40      | v40_q0            | port     |          |                               |
+| v41      | v41               | port     |          |                               |
+| v42      | v42               | port     |          |                               |
+| v42      | v42_ap_vld        | port     |          |                               |
+| v43      | v43_0_address0    | port     | offset   |                               |
+| v43      | v43_0_ce0         | port     |          |                               |
+| v43      | v43_0_q0          | port     |          |                               |
+| v43      | v43_1_address0    | port     | offset   |                               |
+| v43      | v43_1_ce0         | port     |          |                               |
+| v43      | v43_1_q0          | port     |          |                               |
+| v43      | v43_2_address0    | port     | offset   |                               |
+| v43      | v43_2_ce0         | port     |          |                               |
+| v43      | v43_2_q0          | port     |          |                               |
+| v43      | v43_3_address0    | port     | offset   |                               |
+| v43      | v43_3_ce0         | port     |          |                               |
+| v43      | v43_3_q0          | port     |          |                               |
+| v43      | v43_4_address0    | port     | offset   |                               |
+| v43      | v43_4_ce0         | port     |          |                               |
+| v43      | v43_4_q0          | port     |          |                               |
+| v43      | v43_5_address0    | port     | offset   |                               |
+| v43      | v43_5_ce0         | port     |          |                               |
+| v43      | v43_5_q0          | port     |          |                               |
+| v43      | v43_6_address0    | port     | offset   |                               |
+| v43      | v43_6_ce0         | port     |          |                               |
+| v43      | v43_6_q0          | port     |          |                               |
+| v43      | v43_7_address0    | port     | offset   |                               |
+| v43      | v43_7_ce0         | port     |          |                               |
+| v43      | v43_7_q0          | port     |          |                               |
+| v44      | v44_0_0_address0  | port     | offset   |                               |
+| v44      | v44_0_0_ce0       | port     |          |                               |
+| v44      | v44_0_0_q0        | port     |          |                               |
+| v44      | v44_0_1_address0  | port     | offset   |                               |
+| v44      | v44_0_1_ce0       | port     |          |                               |
+| v44      | v44_0_1_q0        | port     |          |                               |
+| v44      | v44_0_2_address0  | port     | offset   |                               |
+| v44      | v44_0_2_ce0       | port     |          |                               |
+| v44      | v44_0_2_q0        | port     |          |                               |
+| v44      | v44_0_3_address0  | port     | offset   |                               |
+| v44      | v44_0_3_ce0       | port     |          |                               |
+| v44      | v44_0_3_q0        | port     |          |                               |
+| v44      | v44_0_4_address0  | port     | offset   |                               |
+| v44      | v44_0_4_ce0       | port     |          |                               |
+| v44      | v44_0_4_q0        | port     |          |                               |
+| v44      | v44_0_5_address0  | port     | offset   |                               |
+| v44      | v44_0_5_ce0       | port     |          |                               |
+| v44      | v44_0_5_q0        | port     |          |                               |
+| v44      | v44_0_6_address0  | port     | offset   |                               |
+| v44      | v44_0_6_ce0       | port     |          |                               |
+| v44      | v44_0_6_q0        | port     |          |                               |
+| v44      | v44_0_7_address0  | port     | offset   |                               |
+| v44      | v44_0_7_ce0       | port     |          |                               |
+| v44      | v44_0_7_q0        | port     |          |                               |
+| v44      | v44_1_0_address0  | port     | offset   |                               |
+| v44      | v44_1_0_ce0       | port     |          |                               |
+| v44      | v44_1_0_q0        | port     |          |                               |
+| v44      | v44_1_1_address0  | port     | offset   |                               |
+| v44      | v44_1_1_ce0       | port     |          |                               |
+| v44      | v44_1_1_q0        | port     |          |                               |
+| v44      | v44_1_2_address0  | port     | offset   |                               |
+| v44      | v44_1_2_ce0       | port     |          |                               |
+| v44      | v44_1_2_q0        | port     |          |                               |
+| v44      | v44_1_3_address0  | port     | offset   |                               |
+| v44      | v44_1_3_ce0       | port     |          |                               |
+| v44      | v44_1_3_q0        | port     |          |                               |
+| v44      | v44_1_4_address0  | port     | offset   |                               |
+| v44      | v44_1_4_ce0       | port     |          |                               |
+| v44      | v44_1_4_q0        | port     |          |                               |
+| v44      | v44_1_5_address0  | port     | offset   |                               |
+| v44      | v44_1_5_ce0       | port     |          |                               |
+| v44      | v44_1_5_q0        | port     |          |                               |
+| v44      | v44_1_6_address0  | port     | offset   |                               |
+| v44      | v44_1_6_ce0       | port     |          |                               |
+| v44      | v44_1_6_q0        | port     |          |                               |
+| v44      | v44_1_7_address0  | port     | offset   |                               |
+| v44      | v44_1_7_ce0       | port     |          |                               |
+| v44      | v44_1_7_q0        | port     |          |                               |
+| v44      | v44_2_0_address0  | port     | offset   |                               |
+| v44      | v44_2_0_ce0       | port     |          |                               |
+| v44      | v44_2_0_q0        | port     |          |                               |
+| v44      | v44_2_1_address0  | port     | offset   |                               |
+| v44      | v44_2_1_ce0       | port     |          |                               |
+| v44      | v44_2_1_q0        | port     |          |                               |
+| v44      | v44_2_2_address0  | port     | offset   |                               |
+| v44      | v44_2_2_ce0       | port     |          |                               |
+| v44      | v44_2_2_q0        | port     |          |                               |
+| v44      | v44_2_3_address0  | port     | offset   |                               |
+| v44      | v44_2_3_ce0       | port     |          |                               |
+| v44      | v44_2_3_q0        | port     |          |                               |
+| v44      | v44_2_4_address0  | port     | offset   |                               |
+| v44      | v44_2_4_ce0       | port     |          |                               |
+| v44      | v44_2_4_q0        | port     |          |                               |
+| v44      | v44_2_5_address0  | port     | offset   |                               |
+| v44      | v44_2_5_ce0       | port     |          |                               |
+| v44      | v44_2_5_q0        | port     |          |                               |
+| v44      | v44_2_6_address0  | port     | offset   |                               |
+| v44      | v44_2_6_ce0       | port     |          |                               |
+| v44      | v44_2_6_q0        | port     |          |                               |
+| v44      | v44_2_7_address0  | port     | offset   |                               |
+| v44      | v44_2_7_ce0       | port     |          |                               |
+| v44      | v44_2_7_q0        | port     |          |                               |
+| v44      | v44_3_0_address0  | port     | offset   |                               |
+| v44      | v44_3_0_ce0       | port     |          |                               |
+| v44      | v44_3_0_q0        | port     |          |                               |
+| v44      | v44_3_1_address0  | port     | offset   |                               |
+| v44      | v44_3_1_ce0       | port     |          |                               |
+| v44      | v44_3_1_q0        | port     |          |                               |
+| v44      | v44_3_2_address0  | port     | offset   |                               |
+| v44      | v44_3_2_ce0       | port     |          |                               |
+| v44      | v44_3_2_q0        | port     |          |                               |
+| v44      | v44_3_3_address0  | port     | offset   |                               |
+| v44      | v44_3_3_ce0       | port     |          |                               |
+| v44      | v44_3_3_q0        | port     |          |                               |
+| v44      | v44_3_4_address0  | port     | offset   |                               |
+| v44      | v44_3_4_ce0       | port     |          |                               |
+| v44      | v44_3_4_q0        | port     |          |                               |
+| v44      | v44_3_5_address0  | port     | offset   |                               |
+| v44      | v44_3_5_ce0       | port     |          |                               |
+| v44      | v44_3_5_q0        | port     |          |                               |
+| v44      | v44_3_6_address0  | port     | offset   |                               |
+| v44      | v44_3_6_ce0       | port     |          |                               |
+| v44      | v44_3_6_q0        | port     |          |                               |
+| v44      | v44_3_7_address0  | port     | offset   |                               |
+| v44      | v44_3_7_ce0       | port     |          |                               |
+| v44      | v44_3_7_q0        | port     |          |                               |
+| v44      | v44_4_0_address0  | port     | offset   |                               |
+| v44      | v44_4_0_ce0       | port     |          |                               |
+| v44      | v44_4_0_q0        | port     |          |                               |
+| v44      | v44_4_1_address0  | port     | offset   |                               |
+| v44      | v44_4_1_ce0       | port     |          |                               |
+| v44      | v44_4_1_q0        | port     |          |                               |
+| v44      | v44_4_2_address0  | port     | offset   |                               |
+| v44      | v44_4_2_ce0       | port     |          |                               |
+| v44      | v44_4_2_q0        | port     |          |                               |
+| v44      | v44_4_3_address0  | port     | offset   |                               |
+| v44      | v44_4_3_ce0       | port     |          |                               |
+| v44      | v44_4_3_q0        | port     |          |                               |
+| v44      | v44_4_4_address0  | port     | offset   |                               |
+| v44      | v44_4_4_ce0       | port     |          |                               |
+| v44      | v44_4_4_q0        | port     |          |                               |
+| v44      | v44_4_5_address0  | port     | offset   |                               |
+| v44      | v44_4_5_ce0       | port     |          |                               |
+| v44      | v44_4_5_q0        | port     |          |                               |
+| v44      | v44_4_6_address0  | port     | offset   |                               |
+| v44      | v44_4_6_ce0       | port     |          |                               |
+| v44      | v44_4_6_q0        | port     |          |                               |
+| v44      | v44_4_7_address0  | port     | offset   |                               |
+| v44      | v44_4_7_ce0       | port     |          |                               |
+| v44      | v44_4_7_q0        | port     |          |                               |
+| v44      | v44_5_0_address0  | port     | offset   |                               |
+| v44      | v44_5_0_ce0       | port     |          |                               |
+| v44      | v44_5_0_q0        | port     |          |                               |
+| v44      | v44_5_1_address0  | port     | offset   |                               |
+| v44      | v44_5_1_ce0       | port     |          |                               |
+| v44      | v44_5_1_q0        | port     |          |                               |
+| v44      | v44_5_2_address0  | port     | offset   |                               |
+| v44      | v44_5_2_ce0       | port     |          |                               |
+| v44      | v44_5_2_q0        | port     |          |                               |
+| v44      | v44_5_3_address0  | port     | offset   |                               |
+| v44      | v44_5_3_ce0       | port     |          |                               |
+| v44      | v44_5_3_q0        | port     |          |                               |
+| v44      | v44_5_4_address0  | port     | offset   |                               |
+| v44      | v44_5_4_ce0       | port     |          |                               |
+| v44      | v44_5_4_q0        | port     |          |                               |
+| v44      | v44_5_5_address0  | port     | offset   |                               |
+| v44      | v44_5_5_ce0       | port     |          |                               |
+| v44      | v44_5_5_q0        | port     |          |                               |
+| v44      | v44_5_6_address0  | port     | offset   |                               |
+| v44      | v44_5_6_ce0       | port     |          |                               |
+| v44      | v44_5_6_q0        | port     |          |                               |
+| v44      | v44_5_7_address0  | port     | offset   |                               |
+| v44      | v44_5_7_ce0       | port     |          |                               |
+| v44      | v44_5_7_q0        | port     |          |                               |
+| v44      | v44_6_0_address0  | port     | offset   |                               |
+| v44      | v44_6_0_ce0       | port     |          |                               |
+| v44      | v44_6_0_q0        | port     |          |                               |
+| v44      | v44_6_1_address0  | port     | offset   |                               |
+| v44      | v44_6_1_ce0       | port     |          |                               |
+| v44      | v44_6_1_q0        | port     |          |                               |
+| v44      | v44_6_2_address0  | port     | offset   |                               |
+| v44      | v44_6_2_ce0       | port     |          |                               |
+| v44      | v44_6_2_q0        | port     |          |                               |
+| v44      | v44_6_3_address0  | port     | offset   |                               |
+| v44      | v44_6_3_ce0       | port     |          |                               |
+| v44      | v44_6_3_q0        | port     |          |                               |
+| v44      | v44_6_4_address0  | port     | offset   |                               |
+| v44      | v44_6_4_ce0       | port     |          |                               |
+| v44      | v44_6_4_q0        | port     |          |                               |
+| v44      | v44_6_5_address0  | port     | offset   |                               |
+| v44      | v44_6_5_ce0       | port     |          |                               |
+| v44      | v44_6_5_q0        | port     |          |                               |
+| v44      | v44_6_6_address0  | port     | offset   |                               |
+| v44      | v44_6_6_ce0       | port     |          |                               |
+| v44      | v44_6_6_q0        | port     |          |                               |
+| v44      | v44_6_7_address0  | port     | offset   |                               |
+| v44      | v44_6_7_ce0       | port     |          |                               |
+| v44      | v44_6_7_q0        | port     |          |                               |
+| v44      | v44_7_0_address0  | port     | offset   |                               |
+| v44      | v44_7_0_ce0       | port     |          |                               |
+| v44      | v44_7_0_q0        | port     |          |                               |
+| v44      | v44_7_1_address0  | port     | offset   |                               |
+| v44      | v44_7_1_ce0       | port     |          |                               |
+| v44      | v44_7_1_q0        | port     |          |                               |
+| v44      | v44_7_2_address0  | port     | offset   |                               |
+| v44      | v44_7_2_ce0       | port     |          |                               |
+| v44      | v44_7_2_q0        | port     |          |                               |
+| v44      | v44_7_3_address0  | port     | offset   |                               |
+| v44      | v44_7_3_ce0       | port     |          |                               |
+| v44      | v44_7_3_q0        | port     |          |                               |
+| v44      | v44_7_4_address0  | port     | offset   |                               |
+| v44      | v44_7_4_ce0       | port     |          |                               |
+| v44      | v44_7_4_q0        | port     |          |                               |
+| v44      | v44_7_5_address0  | port     | offset   |                               |
+| v44      | v44_7_5_ce0       | port     |          |                               |
+| v44      | v44_7_5_q0        | port     |          |                               |
+| v44      | v44_7_6_address0  | port     | offset   |                               |
+| v44      | v44_7_6_ce0       | port     |          |                               |
+| v44      | v44_7_6_q0        | port     |          |                               |
+| v44      | v44_7_7_address0  | port     | offset   |                               |
+| v44      | v44_7_7_ce0       | port     |          |                               |
+| v44      | v44_7_7_q0        | port     |          |                               |
+| v44      | v44_8_0_address0  | port     | offset   |                               |
+| v44      | v44_8_0_ce0       | port     |          |                               |
+| v44      | v44_8_0_q0        | port     |          |                               |
+| v44      | v44_8_1_address0  | port     | offset   |                               |
+| v44      | v44_8_1_ce0       | port     |          |                               |
+| v44      | v44_8_1_q0        | port     |          |                               |
+| v44      | v44_8_2_address0  | port     | offset   |                               |
+| v44      | v44_8_2_ce0       | port     |          |                               |
+| v44      | v44_8_2_q0        | port     |          |                               |
+| v44      | v44_8_3_address0  | port     | offset   |                               |
+| v44      | v44_8_3_ce0       | port     |          |                               |
+| v44      | v44_8_3_q0        | port     |          |                               |
+| v44      | v44_8_4_address0  | port     | offset   |                               |
+| v44      | v44_8_4_ce0       | port     |          |                               |
+| v44      | v44_8_4_q0        | port     |          |                               |
+| v44      | v44_8_5_address0  | port     | offset   |                               |
+| v44      | v44_8_5_ce0       | port     |          |                               |
+| v44      | v44_8_5_q0        | port     |          |                               |
+| v44      | v44_8_6_address0  | port     | offset   |                               |
+| v44      | v44_8_6_ce0       | port     |          |                               |
+| v44      | v44_8_6_q0        | port     |          |                               |
+| v44      | v44_8_7_address0  | port     | offset   |                               |
+| v44      | v44_8_7_ce0       | port     |          |                               |
+| v44      | v44_8_7_q0        | port     |          |                               |
+| v44      | v44_9_0_address0  | port     | offset   |                               |
+| v44      | v44_9_0_ce0       | port     |          |                               |
+| v44      | v44_9_0_q0        | port     |          |                               |
+| v44      | v44_9_1_address0  | port     | offset   |                               |
+| v44      | v44_9_1_ce0       | port     |          |                               |
+| v44      | v44_9_1_q0        | port     |          |                               |
+| v44      | v44_9_2_address0  | port     | offset   |                               |
+| v44      | v44_9_2_ce0       | port     |          |                               |
+| v44      | v44_9_2_q0        | port     |          |                               |
+| v44      | v44_9_3_address0  | port     | offset   |                               |
+| v44      | v44_9_3_ce0       | port     |          |                               |
+| v44      | v44_9_3_q0        | port     |          |                               |
+| v44      | v44_9_4_address0  | port     | offset   |                               |
+| v44      | v44_9_4_ce0       | port     |          |                               |
+| v44      | v44_9_4_q0        | port     |          |                               |
+| v44      | v44_9_5_address0  | port     | offset   |                               |
+| v44      | v44_9_5_ce0       | port     |          |                               |
+| v44      | v44_9_5_q0        | port     |          |                               |
+| v44      | v44_9_6_address0  | port     | offset   |                               |
+| v44      | v44_9_6_ce0       | port     |          |                               |
+| v44      | v44_9_6_q0        | port     |          |                               |
+| v44      | v44_9_7_address0  | port     | offset   |                               |
+| v44      | v44_9_7_ce0       | port     |          |                               |
+| v44      | v44_9_7_q0        | port     |          |                               |
+| v44      | v44_10_0_address0 | port     | offset   |                               |
+| v44      | v44_10_0_ce0      | port     |          |                               |
+| v44      | v44_10_0_q0       | port     |          |                               |
+| v44      | v44_10_1_address0 | port     | offset   |                               |
+| v44      | v44_10_1_ce0      | port     |          |                               |
+| v44      | v44_10_1_q0       | port     |          |                               |
+| v44      | v44_10_2_address0 | port     | offset   |                               |
+| v44      | v44_10_2_ce0      | port     |          |                               |
+| v44      | v44_10_2_q0       | port     |          |                               |
+| v44      | v44_10_3_address0 | port     | offset   |                               |
+| v44      | v44_10_3_ce0      | port     |          |                               |
+| v44      | v44_10_3_q0       | port     |          |                               |
+| v44      | v44_10_4_address0 | port     | offset   |                               |
+| v44      | v44_10_4_ce0      | port     |          |                               |
+| v44      | v44_10_4_q0       | port     |          |                               |
+| v44      | v44_10_5_address0 | port     | offset   |                               |
+| v44      | v44_10_5_ce0      | port     |          |                               |
+| v44      | v44_10_5_q0       | port     |          |                               |
+| v44      | v44_10_6_address0 | port     | offset   |                               |
+| v44      | v44_10_6_ce0      | port     |          |                               |
+| v44      | v44_10_6_q0       | port     |          |                               |
+| v44      | v44_10_7_address0 | port     | offset   |                               |
+| v44      | v44_10_7_ce0      | port     |          |                               |
+| v44      | v44_10_7_q0       | port     |          |                               |
+| v44      | v44_11_0_address0 | port     | offset   |                               |
+| v44      | v44_11_0_ce0      | port     |          |                               |
+| v44      | v44_11_0_q0       | port     |          |                               |
+| v44      | v44_11_1_address0 | port     | offset   |                               |
+| v44      | v44_11_1_ce0      | port     |          |                               |
+| v44      | v44_11_1_q0       | port     |          |                               |
+| v44      | v44_11_2_address0 | port     | offset   |                               |
+| v44      | v44_11_2_ce0      | port     |          |                               |
+| v44      | v44_11_2_q0       | port     |          |                               |
+| v44      | v44_11_3_address0 | port     | offset   |                               |
+| v44      | v44_11_3_ce0      | port     |          |                               |
+| v44      | v44_11_3_q0       | port     |          |                               |
+| v44      | v44_11_4_address0 | port     | offset   |                               |
+| v44      | v44_11_4_ce0      | port     |          |                               |
+| v44      | v44_11_4_q0       | port     |          |                               |
+| v44      | v44_11_5_address0 | port     | offset   |                               |
+| v44      | v44_11_5_ce0      | port     |          |                               |
+| v44      | v44_11_5_q0       | port     |          |                               |
+| v44      | v44_11_6_address0 | port     | offset   |                               |
+| v44      | v44_11_6_ce0      | port     |          |                               |
+| v44      | v44_11_6_q0       | port     |          |                               |
+| v44      | v44_11_7_address0 | port     | offset   |                               |
+| v44      | v44_11_7_ce0      | port     |          |                               |
+| v44      | v44_11_7_q0       | port     |          |                               |
+| v44      | v44_12_0_address0 | port     | offset   |                               |
+| v44      | v44_12_0_ce0      | port     |          |                               |
+| v44      | v44_12_0_q0       | port     |          |                               |
+| v44      | v44_12_1_address0 | port     | offset   |                               |
+| v44      | v44_12_1_ce0      | port     |          |                               |
+| v44      | v44_12_1_q0       | port     |          |                               |
+| v44      | v44_12_2_address0 | port     | offset   |                               |
+| v44      | v44_12_2_ce0      | port     |          |                               |
+| v44      | v44_12_2_q0       | port     |          |                               |
+| v44      | v44_12_3_address0 | port     | offset   |                               |
+| v44      | v44_12_3_ce0      | port     |          |                               |
+| v44      | v44_12_3_q0       | port     |          |                               |
+| v44      | v44_12_4_address0 | port     | offset   |                               |
+| v44      | v44_12_4_ce0      | port     |          |                               |
+| v44      | v44_12_4_q0       | port     |          |                               |
+| v44      | v44_12_5_address0 | port     | offset   |                               |
+| v44      | v44_12_5_ce0      | port     |          |                               |
+| v44      | v44_12_5_q0       | port     |          |                               |
+| v44      | v44_12_6_address0 | port     | offset   |                               |
+| v44      | v44_12_6_ce0      | port     |          |                               |
+| v44      | v44_12_6_q0       | port     |          |                               |
+| v44      | v44_12_7_address0 | port     | offset   |                               |
+| v44      | v44_12_7_ce0      | port     |          |                               |
+| v44      | v44_12_7_q0       | port     |          |                               |
+| v44      | v44_13_0_address0 | port     | offset   |                               |
+| v44      | v44_13_0_ce0      | port     |          |                               |
+| v44      | v44_13_0_q0       | port     |          |                               |
+| v44      | v44_13_1_address0 | port     | offset   |                               |
+| v44      | v44_13_1_ce0      | port     |          |                               |
+| v44      | v44_13_1_q0       | port     |          |                               |
+| v44      | v44_13_2_address0 | port     | offset   |                               |
+| v44      | v44_13_2_ce0      | port     |          |                               |
+| v44      | v44_13_2_q0       | port     |          |                               |
+| v44      | v44_13_3_address0 | port     | offset   |                               |
+| v44      | v44_13_3_ce0      | port     |          |                               |
+| v44      | v44_13_3_q0       | port     |          |                               |
+| v44      | v44_13_4_address0 | port     | offset   |                               |
+| v44      | v44_13_4_ce0      | port     |          |                               |
+| v44      | v44_13_4_q0       | port     |          |                               |
+| v44      | v44_13_5_address0 | port     | offset   |                               |
+| v44      | v44_13_5_ce0      | port     |          |                               |
+| v44      | v44_13_5_q0       | port     |          |                               |
+| v44      | v44_13_6_address0 | port     | offset   |                               |
+| v44      | v44_13_6_ce0      | port     |          |                               |
+| v44      | v44_13_6_q0       | port     |          |                               |
+| v44      | v44_13_7_address0 | port     | offset   |                               |
+| v44      | v44_13_7_ce0      | port     |          |                               |
+| v44      | v44_13_7_q0       | port     |          |                               |
+| v44      | v44_14_0_address0 | port     | offset   |                               |
+| v44      | v44_14_0_ce0      | port     |          |                               |
+| v44      | v44_14_0_q0       | port     |          |                               |
+| v44      | v44_14_1_address0 | port     | offset   |                               |
+| v44      | v44_14_1_ce0      | port     |          |                               |
+| v44      | v44_14_1_q0       | port     |          |                               |
+| v44      | v44_14_2_address0 | port     | offset   |                               |
+| v44      | v44_14_2_ce0      | port     |          |                               |
+| v44      | v44_14_2_q0       | port     |          |                               |
+| v44      | v44_14_3_address0 | port     | offset   |                               |
+| v44      | v44_14_3_ce0      | port     |          |                               |
+| v44      | v44_14_3_q0       | port     |          |                               |
+| v44      | v44_14_4_address0 | port     | offset   |                               |
+| v44      | v44_14_4_ce0      | port     |          |                               |
+| v44      | v44_14_4_q0       | port     |          |                               |
+| v44      | v44_14_5_address0 | port     | offset   |                               |
+| v44      | v44_14_5_ce0      | port     |          |                               |
+| v44      | v44_14_5_q0       | port     |          |                               |
+| v44      | v44_14_6_address0 | port     | offset   |                               |
+| v44      | v44_14_6_ce0      | port     |          |                               |
+| v44      | v44_14_6_q0       | port     |          |                               |
+| v44      | v44_14_7_address0 | port     | offset   |                               |
+| v44      | v44_14_7_ce0      | port     |          |                               |
+| v44      | v44_14_7_q0       | port     |          |                               |
+| v44      | v44_15_0_address0 | port     | offset   |                               |
+| v44      | v44_15_0_ce0      | port     |          |                               |
+| v44      | v44_15_0_q0       | port     |          |                               |
+| v44      | v44_15_1_address0 | port     | offset   |                               |
+| v44      | v44_15_1_ce0      | port     |          |                               |
+| v44      | v44_15_1_q0       | port     |          |                               |
+| v44      | v44_15_2_address0 | port     | offset   |                               |
+| v44      | v44_15_2_ce0      | port     |          |                               |
+| v44      | v44_15_2_q0       | port     |          |                               |
+| v44      | v44_15_3_address0 | port     | offset   |                               |
+| v44      | v44_15_3_ce0      | port     |          |                               |
+| v44      | v44_15_3_q0       | port     |          |                               |
+| v44      | v44_15_4_address0 | port     | offset   |                               |
+| v44      | v44_15_4_ce0      | port     |          |                               |
+| v44      | v44_15_4_q0       | port     |          |                               |
+| v44      | v44_15_5_address0 | port     | offset   |                               |
+| v44      | v44_15_5_ce0      | port     |          |                               |
+| v44      | v44_15_5_q0       | port     |          |                               |
+| v44      | v44_15_6_address0 | port     | offset   |                               |
+| v44      | v44_15_6_ce0      | port     |          |                               |
+| v44      | v44_15_6_q0       | port     |          |                               |
+| v44      | v44_15_7_address0 | port     | offset   |                               |
+| v44      | v44_15_7_ce0      | port     |          |                               |
+| v44      | v44_15_7_q0       | port     |          |                               |
+| v45      | v45_0_address0    | port     | offset   |                               |
+| v45      | v45_0_ce0         | port     |          |                               |
+| v45      | v45_0_we0         | port     |          |                               |
+| v45      | v45_0_d0          | port     |          |                               |
+| v45      | v45_0_q0          | port     |          |                               |
+| v45      | v45_0_address1    | port     | offset   |                               |
+| v45      | v45_0_ce1         | port     |          |                               |
+| v45      | v45_0_q1          | port     |          |                               |
+| v45      | v45_1_address0    | port     | offset   |                               |
+| v45      | v45_1_ce0         | port     |          |                               |
+| v45      | v45_1_we0         | port     |          |                               |
+| v45      | v45_1_d0          | port     |          |                               |
+| v45      | v45_1_q0          | port     |          |                               |
+| v45      | v45_1_address1    | port     | offset   |                               |
+| v45      | v45_1_ce1         | port     |          |                               |
+| v45      | v45_1_q1          | port     |          |                               |
+| v45      | v45_2_address0    | port     | offset   |                               |
+| v45      | v45_2_ce0         | port     |          |                               |
+| v45      | v45_2_we0         | port     |          |                               |
+| v45      | v45_2_d0          | port     |          |                               |
+| v45      | v45_2_q0          | port     |          |                               |
+| v45      | v45_2_address1    | port     | offset   |                               |
+| v45      | v45_2_ce1         | port     |          |                               |
+| v45      | v45_2_q1          | port     |          |                               |
+| v45      | v45_3_address0    | port     | offset   |                               |
+| v45      | v45_3_ce0         | port     |          |                               |
+| v45      | v45_3_we0         | port     |          |                               |
+| v45      | v45_3_d0          | port     |          |                               |
+| v45      | v45_3_q0          | port     |          |                               |
+| v45      | v45_3_address1    | port     | offset   |                               |
+| v45      | v45_3_ce1         | port     |          |                               |
+| v45      | v45_3_q1          | port     |          |                               |
+| v45      | v45_4_address0    | port     | offset   |                               |
+| v45      | v45_4_ce0         | port     |          |                               |
+| v45      | v45_4_we0         | port     |          |                               |
+| v45      | v45_4_d0          | port     |          |                               |
+| v45      | v45_4_q0          | port     |          |                               |
+| v45      | v45_4_address1    | port     | offset   |                               |
+| v45      | v45_4_ce1         | port     |          |                               |
+| v45      | v45_4_q1          | port     |          |                               |
+| v45      | v45_5_address0    | port     | offset   |                               |
+| v45      | v45_5_ce0         | port     |          |                               |
+| v45      | v45_5_we0         | port     |          |                               |
+| v45      | v45_5_d0          | port     |          |                               |
+| v45      | v45_5_q0          | port     |          |                               |
+| v45      | v45_5_address1    | port     | offset   |                               |
+| v45      | v45_5_ce1         | port     |          |                               |
+| v45      | v45_5_q1          | port     |          |                               |
+| v45      | v45_6_address0    | port     | offset   |                               |
+| v45      | v45_6_ce0         | port     |          |                               |
+| v45      | v45_6_we0         | port     |          |                               |
+| v45      | v45_6_d0          | port     |          |                               |
+| v45      | v45_6_q0          | port     |          |                               |
+| v45      | v45_6_address1    | port     | offset   |                               |
+| v45      | v45_6_ce1         | port     |          |                               |
+| v45      | v45_6_q1          | port     |          |                               |
+| v45      | v45_7_address0    | port     | offset   |                               |
+| v45      | v45_7_ce0         | port     |          |                               |
+| v45      | v45_7_we0         | port     |          |                               |
+| v45      | v45_7_d0          | port     |          |                               |
+| v45      | v45_7_q0          | port     |          |                               |
+| v45      | v45_7_address1    | port     | offset   |                               |
+| v45      | v45_7_ce1         | port     |          |                               |
+| v45      | v45_7_q1          | port     |          |                               |
+| v45      | v45_8_address0    | port     | offset   |                               |
+| v45      | v45_8_ce0         | port     |          |                               |
+| v45      | v45_8_we0         | port     |          |                               |
+| v45      | v45_8_d0          | port     |          |                               |
+| v45      | v45_8_q0          | port     |          |                               |
+| v45      | v45_8_address1    | port     | offset   |                               |
+| v45      | v45_8_ce1         | port     |          |                               |
+| v45      | v45_8_q1          | port     |          |                               |
+| v45      | v45_9_address0    | port     | offset   |                               |
+| v45      | v45_9_ce0         | port     |          |                               |
+| v45      | v45_9_we0         | port     |          |                               |
+| v45      | v45_9_d0          | port     |          |                               |
+| v45      | v45_9_q0          | port     |          |                               |
+| v45      | v45_9_address1    | port     | offset   |                               |
+| v45      | v45_9_ce1         | port     |          |                               |
+| v45      | v45_9_q1          | port     |          |                               |
+| v45      | v45_10_address0   | port     | offset   |                               |
+| v45      | v45_10_ce0        | port     |          |                               |
+| v45      | v45_10_we0        | port     |          |                               |
+| v45      | v45_10_d0         | port     |          |                               |
+| v45      | v45_10_q0         | port     |          |                               |
+| v45      | v45_10_address1   | port     | offset   |                               |
+| v45      | v45_10_ce1        | port     |          |                               |
+| v45      | v45_10_q1         | port     |          |                               |
+| v45      | v45_11_address0   | port     | offset   |                               |
+| v45      | v45_11_ce0        | port     |          |                               |
+| v45      | v45_11_we0        | port     |          |                               |
+| v45      | v45_11_d0         | port     |          |                               |
+| v45      | v45_11_q0         | port     |          |                               |
+| v45      | v45_11_address1   | port     | offset   |                               |
+| v45      | v45_11_ce1        | port     |          |                               |
+| v45      | v45_11_q1         | port     |          |                               |
+| v45      | v45_12_address0   | port     | offset   |                               |
+| v45      | v45_12_ce0        | port     |          |                               |
+| v45      | v45_12_we0        | port     |          |                               |
+| v45      | v45_12_d0         | port     |          |                               |
+| v45      | v45_12_q0         | port     |          |                               |
+| v45      | v45_12_address1   | port     | offset   |                               |
+| v45      | v45_12_ce1        | port     |          |                               |
+| v45      | v45_12_q1         | port     |          |                               |
+| v45      | v45_13_address0   | port     | offset   |                               |
+| v45      | v45_13_ce0        | port     |          |                               |
+| v45      | v45_13_we0        | port     |          |                               |
+| v45      | v45_13_d0         | port     |          |                               |
+| v45      | v45_13_q0         | port     |          |                               |
+| v45      | v45_13_address1   | port     | offset   |                               |
+| v45      | v45_13_ce1        | port     |          |                               |
+| v45      | v45_13_q1         | port     |          |                               |
+| v45      | v45_14_address0   | port     | offset   |                               |
+| v45      | v45_14_ce0        | port     |          |                               |
+| v45      | v45_14_we0        | port     |          |                               |
+| v45      | v45_14_d0         | port     |          |                               |
+| v45      | v45_14_q0         | port     |          |                               |
+| v45      | v45_14_address1   | port     | offset   |                               |
+| v45      | v45_14_ce1        | port     |          |                               |
+| v45      | v45_14_q1         | port     |          |                               |
+| v45      | v45_15_address0   | port     | offset   |                               |
+| v45      | v45_15_ce0        | port     |          |                               |
+| v45      | v45_15_we0        | port     |          |                               |
+| v45      | v45_15_d0         | port     |          |                               |
+| v45      | v45_15_q0         | port     |          |                               |
+| v45      | v45_15_address1   | port     | offset   |                               |
+| v45      | v45_15_ce1        | port     |          |                               |
+| v45      | v45_15_q1         | port     |          |                               |
+| v46      | v46_0_address0    | port     | offset   |                               |
+| v46      | v46_0_ce0         | port     |          |                               |
+| v46      | v46_0_we0         | port     |          |                               |
+| v46      | v46_0_d0          | port     |          |                               |
+| v46      | v46_0_address1    | port     | offset   |                               |
+| v46      | v46_0_ce1         | port     |          |                               |
+| v46      | v46_0_we1         | port     |          |                               |
+| v46      | v46_0_d1          | port     |          |                               |
+| v46      | v46_1_address0    | port     | offset   |                               |
+| v46      | v46_1_ce0         | port     |          |                               |
+| v46      | v46_1_we0         | port     |          |                               |
+| v46      | v46_1_d0          | port     |          |                               |
+| v46      | v46_2_address0    | port     | offset   |                               |
+| v46      | v46_2_ce0         | port     |          |                               |
+| v46      | v46_2_we0         | port     |          |                               |
+| v46      | v46_2_d0          | port     |          |                               |
+| v46      | v46_2_address1    | port     | offset   |                               |
+| v46      | v46_2_ce1         | port     |          |                               |
+| v46      | v46_2_we1         | port     |          |                               |
+| v46      | v46_2_d1          | port     |          |                               |
+| v46      | v46_3_address0    | port     | offset   |                               |
+| v46      | v46_3_ce0         | port     |          |                               |
+| v46      | v46_3_we0         | port     |          |                               |
+| v46      | v46_3_d0          | port     |          |                               |
+| v46      | v46_4_address0    | port     | offset   |                               |
+| v46      | v46_4_ce0         | port     |          |                               |
+| v46      | v46_4_we0         | port     |          |                               |
+| v46      | v46_4_d0          | port     |          |                               |
+| v46      | v46_4_address1    | port     | offset   |                               |
+| v46      | v46_4_ce1         | port     |          |                               |
+| v46      | v46_4_we1         | port     |          |                               |
+| v46      | v46_4_d1          | port     |          |                               |
+| v46      | v46_5_address0    | port     | offset   |                               |
+| v46      | v46_5_ce0         | port     |          |                               |
+| v46      | v46_5_we0         | port     |          |                               |
+| v46      | v46_5_d0          | port     |          |                               |
+| v46      | v46_6_address0    | port     | offset   |                               |
+| v46      | v46_6_ce0         | port     |          |                               |
+| v46      | v46_6_we0         | port     |          |                               |
+| v46      | v46_6_d0          | port     |          |                               |
+| v46      | v46_6_address1    | port     | offset   |                               |
+| v46      | v46_6_ce1         | port     |          |                               |
+| v46      | v46_6_we1         | port     |          |                               |
+| v46      | v46_6_d1          | port     |          |                               |
+| v46      | v46_7_address0    | port     | offset   |                               |
+| v46      | v46_7_ce0         | port     |          |                               |
+| v46      | v46_7_we0         | port     |          |                               |
+| v46      | v46_7_d0          | port     |          |                               |
+| v47      | s_axi_ctrl        | register |          | name=v47 offset=0x10 range=32 |
+| v48      | v48_0_address0    | port     | offset   |                               |
+| v48      | v48_0_ce0         | port     |          |                               |
+| v48      | v48_0_q0          | port     |          |                               |
+| v48      | v48_1_address0    | port     | offset   |                               |
+| v48      | v48_1_ce0         | port     |          |                               |
+| v48      | v48_1_q0          | port     |          |                               |
+| v48      | v48_2_address0    | port     | offset   |                               |
+| v48      | v48_2_ce0         | port     |          |                               |
+| v48      | v48_2_q0          | port     |          |                               |
+| v48      | v48_3_address0    | port     | offset   |                               |
+| v48      | v48_3_ce0         | port     |          |                               |
+| v48      | v48_3_q0          | port     |          |                               |
+| v48      | v48_4_address0    | port     | offset   |                               |
+| v48      | v48_4_ce0         | port     |          |                               |
+| v48      | v48_4_q0          | port     |          |                               |
+| v48      | v48_5_address0    | port     | offset   |                               |
+| v48      | v48_5_ce0         | port     |          |                               |
+| v48      | v48_5_q0          | port     |          |                               |
+| v48      | v48_6_address0    | port     | offset   |                               |
+| v48      | v48_6_ce0         | port     |          |                               |
+| v48      | v48_6_q0          | port     |          |                               |
+| v48      | v48_7_address0    | port     | offset   |                               |
+| v48      | v48_7_ce0         | port     |          |                               |
+| v48      | v48_7_q0          | port     |          |                               |
+| v49      | v49_0_address0    | port     | offset   |                               |
+| v49      | v49_0_ce0         | port     |          |                               |
+| v49      | v49_0_q0          | port     |          |                               |
+| v49      | v49_1_address0    | port     | offset   |                               |
+| v49      | v49_1_ce0         | port     |          |                               |
+| v49      | v49_1_q0          | port     |          |                               |
+| v49      | v49_2_address0    | port     | offset   |                               |
+| v49      | v49_2_ce0         | port     |          |                               |
+| v49      | v49_2_q0          | port     |          |                               |
+| v49      | v49_3_address0    | port     | offset   |                               |
+| v49      | v49_3_ce0         | port     |          |                               |
+| v49      | v49_3_q0          | port     |          |                               |
+| v49      | v49_4_address0    | port     | offset   |                               |
+| v49      | v49_4_ce0         | port     |          |                               |
+| v49      | v49_4_q0          | port     |          |                               |
+| v49      | v49_5_address0    | port     | offset   |                               |
+| v49      | v49_5_ce0         | port     |          |                               |
+| v49      | v49_5_q0          | port     |          |                               |
+| v49      | v49_6_address0    | port     | offset   |                               |
+| v49      | v49_6_ce0         | port     |          |                               |
+| v49      | v49_6_q0          | port     |          |                               |
+| v49      | v49_7_address0    | port     | offset   |                               |
+| v49      | v49_7_ce0         | port     |          |                               |
+| v49      | v49_7_q0          | port     |          |                               |
+| v50      | v50_i             | port     |          |                               |
+| v50      | v50_o             | port     |          |                               |
+| v50      | v50_o_ap_vld      | port     |          |                               |
+| v51      | v51               | port     |          |                               |
+| v51      | v51_ap_vld        | port     |          |                               |
++----------+-------------------+----------+----------+-------------------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------------------------------+-----+--------+----------------+--------+----------+---------+
+| Name                                                  | DSP | Pragma | Variable       | Op     | Impl     | Latency |
++-------------------------------------------------------+-----+--------+----------------+--------+----------+---------+
+| + top                                                 | 207 |        |                |        |          |         |
+|  + top_Pipeline_VITIS_LOOP_50_1                       | 3   |        |                |        |          |         |
+|    icmp_ln50_fu_108_p2                                |     |        | icmp_ln50      | seteq  | auto     | 0       |
+|    add_ln50_fu_114_p2                                 |     |        | add_ln50       | add    | fabric   | 0       |
+|    mul_32s_32s_32_1_1_U1                              | 3   |        | v8             | mul    | auto     | 0       |
+|    v10_fu_134_p2                                      |     |        | v10            | add    | fabric   | 0       |
+|  + d1_top                                             | 192 |        |                |        |          |         |
+|    v415_fu_705_p2                                     |     |        | v415           | seteq  | auto     | 0       |
+|   + d1_top_Pipeline_VITIS_LOOP_136_1_VITIS_LOOP_137_2 | 192 |        |                |        |          |         |
+|     icmp_ln136_fu_3042_p2                             |     |        | icmp_ln136     | seteq  | auto     | 0       |
+|     add_ln136_1_fu_3048_p2                            |     |        | add_ln136_1    | add    | fabric   | 0       |
+|     add_ln136_fu_3060_p2                              |     |        | add_ln136      | add    | fabric   | 0       |
+|     icmp_ln137_fu_3066_p2                             |     |        | icmp_ln137     | seteq  | auto     | 0       |
+|     select_ln136_fu_3072_p3                           |     |        | select_ln136   | select | auto_sel | 0       |
+|     select_ln136_1_fu_3084_p3                         |     |        | select_ln136_1 | select | auto_sel | 0       |
+|     add_ln140_fu_3136_p2                              |     |        | add_ln140      | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U7                             | 3   |        | mul_ln471      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U8                             | 3   |        | mul_ln471_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U9                             | 3   |        | mul_ln471_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U10                            | 3   |        | mul_ln471_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U11                            | 3   |        | mul_ln471_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U12                            | 3   |        | mul_ln471_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U13                            | 3   |        | mul_ln471_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U14                            | 3   |        | mul_ln471_7    | mul    | auto     | 0       |
+|     add_ln471_fu_3295_p2                              |     |        | add_ln471      | add    | fabric   | 0       |
+|     grp_fu_2784_p2                                    |     |        | add_ln471_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U15                            | 3   |        | mul_ln477      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U16                            | 3   |        | mul_ln477_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U17                            | 3   |        | mul_ln477_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U18                            | 3   |        | mul_ln477_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U19                            | 3   |        | mul_ln477_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U20                            | 3   |        | mul_ln477_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U21                            | 3   |        | mul_ln477_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U22                            | 3   |        | mul_ln477_7    | mul    | auto     | 0       |
+|     add_ln477_fu_3313_p2                              |     |        | add_ln477      | add    | fabric   | 0       |
+|     grp_fu_2814_p2                                    |     |        | add_ln477_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U23                            | 3   |        | mul_ln483      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U24                            | 3   |        | mul_ln483_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U25                            | 3   |        | mul_ln483_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U26                            | 3   |        | mul_ln483_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U27                            | 3   |        | mul_ln483_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U28                            | 3   |        | mul_ln483_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U29                            | 3   |        | mul_ln483_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U30                            | 3   |        | mul_ln483_7    | mul    | auto     | 0       |
+|     add_ln483_fu_3331_p2                              |     |        | add_ln483      | add    | fabric   | 0       |
+|     grp_fu_2844_p2                                    |     |        | add_ln483_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U31                            | 3   |        | mul_ln489      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U32                            | 3   |        | mul_ln489_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U33                            | 3   |        | mul_ln489_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U34                            | 3   |        | mul_ln489_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U35                            | 3   |        | mul_ln489_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U36                            | 3   |        | mul_ln489_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U37                            | 3   |        | mul_ln489_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U38                            | 3   |        | mul_ln489_7    | mul    | auto     | 0       |
+|     add_ln489_fu_3349_p2                              |     |        | add_ln489      | add    | fabric   | 0       |
+|     grp_fu_2874_p2                                    |     |        | add_ln489_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U39                            | 3   |        | mul_ln495      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U40                            | 3   |        | mul_ln495_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U41                            | 3   |        | mul_ln495_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U42                            | 3   |        | mul_ln495_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U43                            | 3   |        | mul_ln495_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U44                            | 3   |        | mul_ln495_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U45                            | 3   |        | mul_ln495_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U46                            | 3   |        | mul_ln495_7    | mul    | auto     | 0       |
+|     add_ln495_fu_3367_p2                              |     |        | add_ln495      | add    | fabric   | 0       |
+|     grp_fu_2904_p2                                    |     |        | add_ln495_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U47                            | 3   |        | mul_ln501      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U48                            | 3   |        | mul_ln501_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U49                            | 3   |        | mul_ln501_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U50                            | 3   |        | mul_ln501_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U51                            | 3   |        | mul_ln501_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U52                            | 3   |        | mul_ln501_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U53                            | 3   |        | mul_ln501_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U54                            | 3   |        | mul_ln501_7    | mul    | auto     | 0       |
+|     add_ln501_fu_3385_p2                              |     |        | add_ln501      | add    | fabric   | 0       |
+|     grp_fu_2934_p2                                    |     |        | add_ln501_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U55                            | 3   |        | mul_ln507      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U56                            | 3   |        | mul_ln507_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U57                            | 3   |        | mul_ln507_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U58                            | 3   |        | mul_ln507_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U59                            | 3   |        | mul_ln507_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U60                            | 3   |        | mul_ln507_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U61                            | 3   |        | mul_ln507_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U62                            | 3   |        | mul_ln507_7    | mul    | auto     | 0       |
+|     add_ln507_fu_3403_p2                              |     |        | add_ln507      | add    | fabric   | 0       |
+|     grp_fu_2964_p2                                    |     |        | add_ln507_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U63                            | 3   |        | mul_ln513      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U64                            | 3   |        | mul_ln513_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U65                            | 3   |        | mul_ln513_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U66                            | 3   |        | mul_ln513_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U67                            | 3   |        | mul_ln513_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U68                            | 3   |        | mul_ln513_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U69                            | 3   |        | mul_ln513_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U70                            | 3   |        | mul_ln513_7    | mul    | auto     | 0       |
+|     add_ln513_fu_3421_p2                              |     |        | add_ln513      | add    | fabric   | 0       |
+|     grp_fu_2994_p2                                    |     |        | add_ln513_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U7                             | 3   |        | mul_ln519      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U8                             | 3   |        | mul_ln519_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U9                             | 3   |        | mul_ln519_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U10                            | 3   |        | mul_ln519_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U11                            | 3   |        | mul_ln519_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U12                            | 3   |        | mul_ln519_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U13                            | 3   |        | mul_ln519_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U14                            | 3   |        | mul_ln519_7    | mul    | auto     | 0       |
+|     add_ln519_fu_3439_p2                              |     |        | add_ln519      | add    | fabric   | 0       |
+|     grp_fu_2784_p2                                    |     |        | add_ln519_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U15                            | 3   |        | mul_ln525      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U16                            | 3   |        | mul_ln525_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U17                            | 3   |        | mul_ln525_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U18                            | 3   |        | mul_ln525_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U19                            | 3   |        | mul_ln525_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U20                            | 3   |        | mul_ln525_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U21                            | 3   |        | mul_ln525_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U22                            | 3   |        | mul_ln525_7    | mul    | auto     | 0       |
+|     add_ln525_fu_3457_p2                              |     |        | add_ln525      | add    | fabric   | 0       |
+|     grp_fu_2814_p2                                    |     |        | add_ln525_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U23                            | 3   |        | mul_ln531      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U24                            | 3   |        | mul_ln531_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U25                            | 3   |        | mul_ln531_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U26                            | 3   |        | mul_ln531_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U27                            | 3   |        | mul_ln531_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U28                            | 3   |        | mul_ln531_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U29                            | 3   |        | mul_ln531_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U30                            | 3   |        | mul_ln531_7    | mul    | auto     | 0       |
+|     add_ln531_fu_3475_p2                              |     |        | add_ln531      | add    | fabric   | 0       |
+|     grp_fu_2844_p2                                    |     |        | add_ln531_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U31                            | 3   |        | mul_ln537      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U32                            | 3   |        | mul_ln537_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U33                            | 3   |        | mul_ln537_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U34                            | 3   |        | mul_ln537_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U35                            | 3   |        | mul_ln537_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U36                            | 3   |        | mul_ln537_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U37                            | 3   |        | mul_ln537_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U38                            | 3   |        | mul_ln537_7    | mul    | auto     | 0       |
+|     add_ln537_fu_3493_p2                              |     |        | add_ln537      | add    | fabric   | 0       |
+|     grp_fu_2874_p2                                    |     |        | add_ln537_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U39                            | 3   |        | mul_ln543      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U40                            | 3   |        | mul_ln543_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U41                            | 3   |        | mul_ln543_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U42                            | 3   |        | mul_ln543_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U43                            | 3   |        | mul_ln543_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U44                            | 3   |        | mul_ln543_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U45                            | 3   |        | mul_ln543_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U46                            | 3   |        | mul_ln543_7    | mul    | auto     | 0       |
+|     add_ln543_fu_3511_p2                              |     |        | add_ln543      | add    | fabric   | 0       |
+|     grp_fu_2904_p2                                    |     |        | add_ln543_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U47                            | 3   |        | mul_ln549      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U48                            | 3   |        | mul_ln549_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U49                            | 3   |        | mul_ln549_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U50                            | 3   |        | mul_ln549_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U51                            | 3   |        | mul_ln549_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U52                            | 3   |        | mul_ln549_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U53                            | 3   |        | mul_ln549_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U54                            | 3   |        | mul_ln549_7    | mul    | auto     | 0       |
+|     add_ln549_fu_3529_p2                              |     |        | add_ln549      | add    | fabric   | 0       |
+|     grp_fu_2934_p2                                    |     |        | add_ln549_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U55                            | 3   |        | mul_ln555      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U56                            | 3   |        | mul_ln555_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U57                            | 3   |        | mul_ln555_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U58                            | 3   |        | mul_ln555_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U59                            | 3   |        | mul_ln555_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U60                            | 3   |        | mul_ln555_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U61                            | 3   |        | mul_ln555_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U62                            | 3   |        | mul_ln555_7    | mul    | auto     | 0       |
+|     add_ln555_fu_3547_p2                              |     |        | add_ln555      | add    | fabric   | 0       |
+|     grp_fu_2964_p2                                    |     |        | add_ln555_1    | add    | fabric   | 0       |
+|     mul_32s_32s_32_1_1_U63                            | 3   |        | mul_ln561      | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U64                            | 3   |        | mul_ln561_1    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U65                            | 3   |        | mul_ln561_2    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U66                            | 3   |        | mul_ln561_3    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U67                            | 3   |        | mul_ln561_4    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U68                            | 3   |        | mul_ln561_5    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U69                            | 3   |        | mul_ln561_6    | mul    | auto     | 0       |
+|     mul_32s_32s_32_1_1_U70                            | 3   |        | mul_ln561_7    | mul    | auto     | 0       |
+|     add_ln561_fu_3565_p2                              |     |        | add_ln561      | add    | fabric   | 0       |
+|     grp_fu_2994_p2                                    |     |        | add_ln561_1    | add    | fabric   | 0       |
+|     add_ln137_fu_3274_p2                              |     |        | add_ln137      | add    | fabric   | 0       |
+|   + d1_top_Pipeline_VITIS_LOOP_566_3                  | 0   |        |                |        |          |         |
+|     icmp_ln566_fu_614_p2                              |     |        | icmp_ln566     | seteq  | auto     | 0       |
+|     add_ln566_fu_620_p2                               |     |        | add_ln566      | add    | fabric   | 0       |
+|     v417_fu_671_p3                                    |     |        | v417           | select | auto_sel | 0       |
+|     v423_fu_680_p3                                    |     |        | v423           | select | auto_sel | 0       |
+|     v429_fu_689_p3                                    |     |        | v429           | select | auto_sel | 0       |
+|     v435_fu_698_p3                                    |     |        | v435           | select | auto_sel | 0       |
+|     select_ln576_fu_835_p3                            |     |        | select_ln576   | select | auto_sel | 0       |
+|     v421_fu_731_p3                                    |     |        | v421           | select | auto_sel | 0       |
+|     select_ln594_fu_843_p3                            |     |        | select_ln594   | select | auto_sel | 0       |
+|     v427_fu_763_p3                                    |     |        | v427           | select | auto_sel | 0       |
+|     select_ln612_fu_851_p3                            |     |        | select_ln612   | select | auto_sel | 0       |
+|     v433_fu_795_p3                                    |     |        | v433           | select | auto_sel | 0       |
+|     select_ln630_fu_859_p3                            |     |        | select_ln630   | select | auto_sel | 0       |
+|     v439_fu_827_p3                                    |     |        | v439           | select | auto_sel | 0       |
+|     select_ln585_fu_867_p3                            |     |        | select_ln585   | select | auto_sel | 0       |
+|     select_ln603_fu_875_p3                            |     |        | select_ln603   | select | auto_sel | 0       |
+|     select_ln621_fu_883_p3                            |     |        | select_ln621   | select | auto_sel | 0       |
+|     select_ln639_fu_891_p3                            |     |        | select_ln639   | select | auto_sel | 0       |
+|  + top_Pipeline_VITIS_LOOP_73_1                       | 12  |        |                |        |          |         |
+|    icmp_ln73_fu_338_p2                                |     |        | icmp_ln73      | seteq  | auto     | 0       |
+|    add_ln73_fu_344_p2                                 |     |        | add_ln73       | add    | fabric   | 0       |
+|    mul_32s_32s_32_1_1_U409                            | 3   |        | mul_ln107      | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U410                            | 3   |        | mul_ln107_1    | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U411                            | 3   |        | mul_ln107_2    | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U412                            | 3   |        | mul_ln107_3    | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U409                            | 3   |        | mul_ln107_4    | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U410                            | 3   |        | mul_ln107_5    | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U411                            | 3   |        | mul_ln107_6    | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U412                            | 3   |        | mul_ln107_7    | mul    | auto     | 0       |
+|    add_ln107_1_fu_388_p2                              |     |        | add_ln107_1    | add    | fabric   | 0       |
+|    add_ln107_4_fu_375_p2                              |     |        | add_ln107_4    | add    | fabric   | 0       |
++-------------------------------------------------------+-----+--------+----------------+--------+----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name           | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                |           |           |      |      |        |          |      |         | Banks            |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + top          |           |           | 0    | 0    |        |          |      |         |                  |
+|   ctrl_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++----------+--------------------------------+---------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| Type     | Options                        | Location                        | Messages                                                                                                                         |
++----------+--------------------------------+---------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| resource | variable=v0 core=ram_t2p_bram  | top.cpp:44 in d0_top, v0        | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v1 core=ram_t2p_bram  | top.cpp:46 in d0_top, v1        | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v0 core=ram_t2p_bram  | top.cpp:68 in d1_linear_gcn, v0 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v1 core=ram_t2p_bram  | top.cpp:71 in d1_linear_gcn, v1 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v0 core=ram_t2p_bram  | top.cpp:124 in d1_top, v0       | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v1 core=ram_t2p_bram  | top.cpp:128 in d1_top, v1       | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v2 core=ram_t2p_bram  | top.cpp:131 in d1_top, v2       | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v3 core=ram_t2p_bram  | top.cpp:134 in d1_top, v3       | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v39 core=ram_t2p_bram | top.cpp:661 in top, v39         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v40 core=ram_t2p_bram | top.cpp:663 in top, v40         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v43 core=ram_t2p_bram | top.cpp:665 in top, v43         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v44 core=ram_t2p_bram | top.cpp:667 in top, v44         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v45 core=ram_t2p_bram | top.cpp:669 in top, v45         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v46 core=ram_t2p_bram | top.cpp:671 in top, v46         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v48 core=ram_t2p_bram | top.cpp:673 in top, v48         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v49 core=ram_t2p_bram | top.cpp:675 in top, v49         | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                 | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
++----------+--------------------------------+---------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+------------------------------------+-------------------------------------+
+| Type            | Options                            | Location                            |
++-----------------+------------------------------------+-------------------------------------+
+| interface       | s_axilite port=return bundle=ctrl  | top.cpp:66 in d1_linear_gcn, return |
+| array_partition | variable=v0 cyclic factor=8 dim=1  | top.cpp:67 in d1_linear_gcn, v0     |
+| array_partition | variable=v1 cyclic factor=8 dim=2  | top.cpp:70 in d1_linear_gcn, v1     |
+| pipeline        | II=2                               | top.cpp:74 in d1_linear_gcn         |
+| interface       | s_axilite port=return bundle=ctrl  | top.cpp:121 in d1_top, return       |
+| interface       | s_axilite port=v4 bundle=ctrl      | top.cpp:122 in d1_top, v4           |
+| array_partition | variable=v0 cyclic factor=8 dim=1  | top.cpp:123 in d1_top, v0           |
+| array_partition | variable=v1 cyclic factor=16 dim=1 | top.cpp:126 in d1_top, v1           |
+| array_partition | variable=v1 cyclic factor=8 dim=2  | top.cpp:127 in d1_top, v1           |
+| array_partition | variable=v2 cyclic factor=16 dim=1 | top.cpp:130 in d1_top, v2           |
+| array_partition | variable=v3 cyclic factor=8 dim=1  | top.cpp:133 in d1_top, v3           |
+| pipeline        | II=2                               | top.cpp:138 in d1_top               |
+| pipeline        | II=2                               | top.cpp:567 in d1_top               |
+| interface       | s_axilite port=return bundle=ctrl  | top.cpp:659 in top, return          |
+| interface       | s_axilite port=v47 bundle=ctrl     | top.cpp:660 in top, v47             |
++-----------------+------------------------------------+-------------------------------------+
+
+

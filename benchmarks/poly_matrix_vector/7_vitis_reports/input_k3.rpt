@@ -1,0 +1,239 @@
+
+
+================================================================
+== Synthesis Summary Report of 'top'
+================================================================
++ General Information: 
+    * Date:           Thu Dec 24 12:57:25 2026
+    * Version:        2024.1.2 (Build 5096458 on Sep  5 2024)
+    * Project:        project_1
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu9eg-ffvb1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+-----------+------------+-----+
+    |                     Modules                     | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |      |          |           |            |     |
+    |                     & Loops                     | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined| BRAM |    DSP   |     FF    |     LUT    | URAM|
+    +-------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+-----------+------------+-----+
+    |+ top                                            |     -|  0.39|     8269|  8.269e+04|         -|     8270|     -|        no|     -|  12 (~0%)|  430 (~0%)|  1047 (~0%)|    -|
+    | + top_Pipeline_VITIS_LOOP_60_1_VITIS_LOOP_62_2  |     -|  0.39|     4099|  4.099e+04|         -|     4099|     -|        no|     -|   6 (~0%)|  114 (~0%)|   308 (~0%)|    -|
+    |  o VITIS_LOOP_60_1_VITIS_LOOP_62_2              |     -|  7.30|     4097|  4.097e+04|         3|        1|  4096|       yes|     -|         -|          -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_73_3_VITIS_LOOP_75_4  |     -|  0.39|     4099|  4.099e+04|         -|     4099|     -|        no|     -|   6 (~0%)|  114 (~0%)|   308 (~0%)|    -|
+    |  o VITIS_LOOP_73_3_VITIS_LOOP_75_4              |     -|  7.30|     4097|  4.097e+04|         3|        1|  4096|       yes|     -|         -|          -|           -|    -|
+    | + top_Pipeline_VITIS_LOOP_86_5                  |     -|  3.81|       66|    660.000|         -|       66|     -|        no|     -|         -|   17 (~0%)|   106 (~0%)|    -|
+    |  o VITIS_LOOP_86_5                              |     -|  7.30|       64|    640.000|         2|        1|    64|       yes|     -|         -|          -|           -|    -|
+    +-------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+-----------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_ctrl | 32         | 5             | 16     | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_ctrl | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_ctrl | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_ctrl | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_ctrl | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_ctrl | v28      | 0x10   | 32    | W      | Data signal of v28               |                                                                      |
+| s_axi_ctrl | v29      | 0x18   | 32    | W      | Data signal of v29               |                                                                      |
++------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AP_MEMORY
++--------------+-----------+----------+
+| Port         | Direction | Bitwidth |
++--------------+-----------+----------+
+| v30_address0 | out       | 12       |
+| v30_q0       | in        | 32       |
+| v31_address0 | out       | 12       |
+| v31_q0       | in        | 32       |
+| v32_address0 | out       | 6        |
+| v32_q0       | in        | 32       |
+| v33_address0 | out       | 6        |
+| v33_d0       | out       | 32       |
+| v34_address0 | out       | 6        |
+| v34_address1 | out       | 6        |
+| v34_d0       | out       | 32       |
+| v34_q0       | in        | 32       |
+| v34_q1       | in        | 32       |
+| v35_address0 | out       | 6        |
+| v35_address1 | out       | 6        |
+| v35_d0       | out       | 32       |
+| v35_q0       | in        | 32       |
+| v35_q1       | in        | 32       |
++--------------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-------------+
+| Argument | Direction | Datatype    |
++----------+-----------+-------------+
+| v28      | in        | ap_int<32>  |
+| v29      | in        | ap_int<32>  |
+| v30      | in        | ap_int<32>* |
+| v31      | in        | ap_int<32>* |
+| v32      | in        | ap_int<32>* |
+| v33      | out       | ap_int<32>* |
+| v34      | inout     | ap_int<32>* |
+| v35      | inout     | ap_int<32>* |
++----------+-----------+-------------+
+
+* SW-to-HW Mapping
++----------+--------------+----------+----------+-------------------------------+
+| Argument | HW Interface | HW Type  | HW Usage | HW Info                       |
++----------+--------------+----------+----------+-------------------------------+
+| v28      | s_axi_ctrl   | register |          | name=v28 offset=0x10 range=32 |
+| v29      | s_axi_ctrl   | register |          | name=v29 offset=0x18 range=32 |
+| v30      | v30_address0 | port     | offset   |                               |
+| v30      | v30_ce0      | port     |          |                               |
+| v30      | v30_q0       | port     |          |                               |
+| v31      | v31_address0 | port     | offset   |                               |
+| v31      | v31_ce0      | port     |          |                               |
+| v31      | v31_q0       | port     |          |                               |
+| v32      | v32_address0 | port     | offset   |                               |
+| v32      | v32_ce0      | port     |          |                               |
+| v32      | v32_q0       | port     |          |                               |
+| v33      | v33_address0 | port     | offset   |                               |
+| v33      | v33_ce0      | port     |          |                               |
+| v33      | v33_we0      | port     |          |                               |
+| v33      | v33_d0       | port     |          |                               |
+| v34      | v34_address0 | port     | offset   |                               |
+| v34      | v34_ce0      | port     |          |                               |
+| v34      | v34_we0      | port     |          |                               |
+| v34      | v34_d0       | port     |          |                               |
+| v34      | v34_q0       | port     |          |                               |
+| v34      | v34_address1 | port     | offset   |                               |
+| v34      | v34_ce1      | port     |          |                               |
+| v34      | v34_q1       | port     |          |                               |
+| v35      | v35_address0 | port     | offset   |                               |
+| v35      | v35_ce0      | port     |          |                               |
+| v35      | v35_we0      | port     |          |                               |
+| v35      | v35_d0       | port     |          |                               |
+| v35      | v35_q0       | port     |          |                               |
+| v35      | v35_address1 | port     | offset   |                               |
+| v35      | v35_ce1      | port     |          |                               |
+| v35      | v35_q1       | port     |          |                               |
++----------+--------------+----------+----------+-------------------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------------------------+-----+--------+---------------+--------+----------+---------+
+| Name                                            | DSP | Pragma | Variable      | Op     | Impl     | Latency |
++-------------------------------------------------+-----+--------+---------------+--------+----------+---------+
+| + top                                           | 12  |        |               |        |          |         |
+|  + top_Pipeline_VITIS_LOOP_60_1_VITIS_LOOP_62_2 | 6   |        |               |        |          |         |
+|    icmp_ln60_fu_143_p2                          |     |        | icmp_ln60     | seteq  | auto     | 0       |
+|    add_ln60_1_fu_149_p2                         |     |        | add_ln60_1    | add    | fabric   | 0       |
+|    add_ln60_fu_208_p2                           |     |        | add_ln60      | add    | fabric   | 0       |
+|    icmp_ln62_fu_158_p2                          |     |        | icmp_ln62     | seteq  | auto     | 0       |
+|    select_ln60_fu_164_p3                        |     |        | select_ln60   | select | auto_sel | 0       |
+|    select_ln60_1_fu_214_p3                      |     |        | select_ln60_1 | select | auto_sel | 0       |
+|    first_iter_0_fu_172_p2                       |     |        | first_iter_0  | seteq  | auto     | 0       |
+|    add_ln65_fu_241_p2                           |     |        | add_ln65      | add    | fabric   | 0       |
+|    mul_32s_32s_32_1_1_U2                        | 3   |        | mul_ln69      | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U1                        | 3   |        | mul_ln69_1    | mul    | auto     | 0       |
+|    v15_fu_265_p2                                |     |        | v15           | add    | fabric   | 0       |
+|    add_ln62_fu_183_p2                           |     |        | add_ln62      | add    | fabric   | 0       |
+|    icmp_ln62_1_fu_189_p2                        |     |        | icmp_ln62_1   | seteq  | auto     | 0       |
+|  + top_Pipeline_VITIS_LOOP_73_3_VITIS_LOOP_75_4 | 6   |        |               |        |          |         |
+|    icmp_ln73_fu_143_p2                          |     |        | icmp_ln73     | seteq  | auto     | 0       |
+|    add_ln73_1_fu_149_p2                         |     |        | add_ln73_1    | add    | fabric   | 0       |
+|    add_ln73_fu_208_p2                           |     |        | add_ln73      | add    | fabric   | 0       |
+|    icmp_ln75_fu_158_p2                          |     |        | icmp_ln75     | seteq  | auto     | 0       |
+|    select_ln73_fu_164_p3                        |     |        | select_ln73   | select | auto_sel | 0       |
+|    select_ln73_1_fu_214_p3                      |     |        | select_ln73_1 | select | auto_sel | 0       |
+|    first_iter_1_fu_172_p2                       |     |        | first_iter_1  | seteq  | auto     | 0       |
+|    add_ln78_fu_241_p2                           |     |        | add_ln78      | add    | fabric   | 0       |
+|    mul_32s_32s_32_1_1_U9                        | 3   |        | mul_ln82      | mul    | auto     | 0       |
+|    mul_32s_32s_32_1_1_U8                        | 3   |        | mul_ln82_1    | mul    | auto     | 0       |
+|    v23_fu_265_p2                                |     |        | v23           | add    | fabric   | 0       |
+|    add_ln75_fu_183_p2                           |     |        | add_ln75      | add    | fabric   | 0       |
+|    icmp_ln75_1_fu_189_p2                        |     |        | icmp_ln75_1   | seteq  | auto     | 0       |
+|  + top_Pipeline_VITIS_LOOP_86_5                 | 0   |        |               |        |          |         |
+|    icmp_ln86_fu_87_p2                           |     |        | icmp_ln86     | seteq  | auto     | 0       |
+|    add_ln86_fu_93_p2                            |     |        | add_ln86      | add    | fabric   | 0       |
+|    v27_fu_110_p2                                |     |        | v27           | add    | fabric   | 0       |
++-------------------------------------------------+-----+--------+---------------+--------+----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name           | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                |           |           |      |      |        |          |      |         | Banks            |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + top          |           |           | 0    | 0    |        |          |      |         |                  |
+|   ctrl_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
++----------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++----------+--------------------------------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| Type     | Options                        | Location                         | Messages                                                                                                                         |
++----------+--------------------------------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+| resource | variable=v2 core=ram_t2p_bram  | top.cpp:48 in kernel_gesummv, v2 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v3 core=ram_t2p_bram  | top.cpp:50 in kernel_gesummv, v3 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v4 core=ram_t2p_bram  | top.cpp:52 in kernel_gesummv, v4 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v5 core=ram_t2p_bram  | top.cpp:54 in kernel_gesummv, v5 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v6 core=ram_t2p_bram  | top.cpp:56 in kernel_gesummv, v6 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v7 core=ram_t2p_bram  | top.cpp:58 in kernel_gesummv, v7 | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+| resource | variable=v30 core=ram_t2p_bram | top.cpp:109 in top, v30          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                  | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v31 core=ram_t2p_bram | top.cpp:111 in top, v31          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                  | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v32 core=ram_t2p_bram | top.cpp:113 in top, v32          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                  | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v33 core=ram_t2p_bram | top.cpp:115 in top, v33          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                  | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v34 core=ram_t2p_bram | top.cpp:117 in top, v34          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                  | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
+| resource | variable=v35 core=ram_t2p_bram | top.cpp:119 in top, v35          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead                                                       |
+|          |                                |                                  | The resource pragma (bind_storage) on top-level function argument, in 'call' is unsupported, please use INTERFACE pragma instead |
++----------+--------------------------------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------+-----------------------------------+------------------------------+
+| Type      | Options                           | Location                     |
++-----------+-----------------------------------+------------------------------+
+| unroll    | off=true                          | top.cpp:61 in kernel_gesummv |
+| unroll    | off=true                          | top.cpp:63 in kernel_gesummv |
+| unroll    | off=true                          | top.cpp:74 in kernel_gesummv |
+| unroll    | off=true                          | top.cpp:76 in kernel_gesummv |
+| unroll    | off=true                          | top.cpp:87 in kernel_gesummv |
+| interface | s_axilite port=return bundle=ctrl | top.cpp:106 in top, return   |
+| interface | s_axilite port=v28 bundle=ctrl    | top.cpp:107 in top, v28      |
+| interface | s_axilite port=v29 bundle=ctrl    | top.cpp:108 in top, v29      |
++-----------+-----------------------------------+------------------------------+
+
+
